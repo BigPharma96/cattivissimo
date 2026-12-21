@@ -1,30 +1,37 @@
-/* Cattivissimo Impostor — logica dell'app */
+/* Cattivissimo Impostor: logica dell'app */
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
-  getDatabase, ref, get, set, update, remove, onValue, onDisconnect
+  getDatabase, ref, get, set, update, remove, onValue, onDisconnect,
+  runTransaction, serverTimestamp, goOffline, goOnline
 } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
 
 /* ---------------- stato ---------------- */
 
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('ci_' + k); return v === null ? d : v; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('ci_' + k, v); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem('ci_' + k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('ci_' + k); } catch (e) {} }
 };
 
 const S = {
   screen: 'splash',
   pid: LS.get('pid', ''),
   nick: LS.get('nick', ''),
-  code: '',
-  room: null,
-  stop: null,
-  ready: false,
-  outcomeShownFor: '',
-  doneRound: ''      // giro che ho già chiuso: mi tiene in lobby fino al prossimo
+  code: '',          // stanza in cui sono (vuoto = nessuna)
+  room: null,        // ultima copia della stanza
+  scores: null,      // punti legati al nome della stanza
+  stops: [],         // ascolti da chiudere all'uscita
+  seat: null,        // { ts, r }: quando sono entrato e per quale giro sono pronto
+  connected: false,
+  connId: '',        // identificativo della connessione corrente
+  seen: '',          // ultimo esito mostrato (giro + risultato)
+  declared: null,    // { id, outcome }: esito dichiarato da me, valido subito in locale
+  starting: ''
 };
 
-if (!S.pid) { S.pid = 'p' + Math.random().toString(36).slice(2, 10); LS.set('pid', S.pid); }
+const rand = () => Math.random().toString(36).slice(2, 10);
+if (!S.pid) { S.pid = 'p' + rand(); LS.set('pid', S.pid); }
 window.APP_LANG = LS.get('lang', 'en');
 
 const $ = (s) => document.querySelector(s);
@@ -88,23 +95,98 @@ if (configured) {
   catch (err) { console.error(err); }
 }
 
-const roomRef = (code) => ref(db, 'rooms/' + code);
+const at = (path) => ref(db, 'rooms/' + path);
+const quiet = (p) => { Promise.resolve(p).catch(err => console.warn(err)); };
+
+/* senza rete Firebase aspetta all'infinito: qui dopo un po' si rinuncia */
+function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+}
+
+/* ---------------- memoria legata al NOME della stanza ----------------
+   Punti e indizi già usati stanno in un ramo ricavato dal nome, non dal codice:
+   stessa stanza "Casa" con un codice diverso = stessi punti.
+   La chiave è minuscola e inizia con "_", quindi non può coincidere con un codice. */
+
+function plain(s) {
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+}
+function nameKey(name) {
+  let h1 = 0x811c9dc5, h2 = 0x1234567;
+  for (const ch of plain(name)) {
+    const c = ch.codePointAt(0);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 + c, 0x5bd1e995) >>> 0;
+    h2 ^= h2 >>> 13;
+  }
+  const n = ((h1 % 7776) * 7776 + ((h2 >>> 0) % 7776));
+  return '_' + n.toString(36).padStart(5, '0').slice(-5);
+}
+function nickKey(nick) {
+  const k = plain(nick).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return k || 'u' + Array.from(plain(nick)).map(c => c.codePointAt(0).toString(16)).join('_');
+}
+
+/* ---------------- sessione: sopravvive a schermo spento e ricaricamenti ---------------- */
+
+const SESSION_MS = 3 * 60 * 60 * 1000;
+
+function saveSession() {
+  if (!S.code || !S.seat) return;
+  LS.set('session', JSON.stringify({
+    code: S.code, name: (S.room && S.room.meta && S.room.meta.name) || '',
+    ts: S.seat.ts, r: S.seat.r, seen: S.seen, at: Date.now()
+  }));
+}
+function loadSession() {
+  try {
+    const s = JSON.parse(LS.get('session', 'null'));
+    return s && s.code && Date.now() - s.at < SESSION_MS ? s : null;
+  } catch (e) { return null; }
+}
 
 /* ---------------- avvio ---------------- */
 
 const started = Date.now();
-function bootDone() {
-  const wait = Math.max(0, 1000 - (Date.now() - started));
-  setTimeout(() => {
-    applyLang();
-    if (!configured || !db) { show('setup'); return; }
-    $('#nick').value = S.nick;
-    $('#lang').value = window.APP_LANG;
-    show('profile');
-  }, wait);
+async function bootDone() {
+  applyLang();
+  const wait = new Promise(r => setTimeout(r, Math.max(0, 1000 - (Date.now() - started))));
+  if (!configured || !db) { await wait; show('setup'); return; }
+  $('#nick').value = S.nick;
+  $('#lang').value = window.APP_LANG;
+  onValue(ref(db, '.info/connected'), (snap) => onConnection(snap.val() === true));
+
+  // se ero in una stanza (il telefono ha chiuso la pagina), ci torno da solo
+  const s = loadSession();
+  if (s && S.nick) {
+    const back = resume(s);
+    await wait;
+    if (await back) return;
+    show('home');
+    return;
+  }
+  await wait;
+  show('profile');
 }
-if (document.readyState === 'complete') bootDone();
-else window.addEventListener('load', bootDone);
+
+async function resume(s) {
+  try {
+    const err = await joinRoom(s.code, s);
+    if (err === 'errNotFound') LS.del('session');
+    refreshResume();
+    return !err;
+  } catch (e) { refreshResume(); return false; }
+}
+
+function refreshResume() {
+  const s = loadSession(), b = $('#btnResume');
+  b.style.display = s && !S.code ? '' : 'none';
+  if (s) b.textContent = t('resume', { r: s.name || s.code });
+}
+$('#btnResume').addEventListener('click', async () => {
+  const s = loadSession();
+  if (!s || !(await resume(s))) toast(t(s ? 'errNet' : 'errNotFound'));
+});
 
 /* ---------------- profilo ---------------- */
 
@@ -120,11 +202,13 @@ $('#goProfile').addEventListener('click', () => {
   setErr('#profileErr', '');
   S.nick = n; LS.set('nick', n);
   $('#hello').textContent = t('hello', { n: S.nick });
-  show('home');
+  goHome();
 });
 
 $('#editProfile').addEventListener('click', () => show('profile'));
-$$('[data-back]').forEach(b => b.addEventListener('click', () => show('home')));
+$$('[data-back]').forEach(b => b.addEventListener('click', () => goHome()));
+
+function goHome() { refreshResume(); show('home'); }
 
 /* ---------------- home ---------------- */
 
@@ -161,18 +245,19 @@ function fillSelects() {
   fillImpostors();
 }
 
+const impostorCap = (max) => Math.max(1, Math.min(4, max - 2));
+
 function fillImpostors() {
-  const max = parseInt($('#maxPlayers').value, 10) || 4;
-  const cap = Math.max(1, Math.min(4, max - 2));
+  const top = impostorCap(parseInt($('#maxPlayers').value, 10) || 4);
   const sel = $('#numImp');
   const prev = parseInt(sel.value, 10) || 1;
   sel.innerHTML = '';
-  for (let i = 1; i <= cap; i++) {
+  for (let i = 1; i <= top; i++) {
     const o = document.createElement('option');
     o.value = String(i); o.textContent = String(i);
     sel.appendChild(o);
   }
-  sel.value = String(Math.min(prev, cap));
+  sel.value = String(Math.min(prev, top));
 }
 
 $('#knowToggle').addEventListener('click', () => {
@@ -180,249 +265,354 @@ $('#knowToggle').addEventListener('click', () => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
 });
 
+/* ---------------- letture sulla stanza ---------------- */
+
+const online = (p) => !!(p.conn && Object.keys(p.conn).length);
+const categoryOf = (meta) => meta.cat || meta.category || 'animals';
+
+function playersOf(room) {
+  const p = (room && room.players) || {};
+  return Object.keys(p).filter(id => p[id] && p[id].nick)
+    .map(id => Object.assign({ id }, p[id]))
+    .sort((a, b) => (a.ts || 0) - (b.ts || 0) || (a.id < b.id ? -1 : 1));
+}
+/* il giro in corso, se qualcuno di chi lo giocava è ancora qui */
+function activeRound(room) {
+  const r = room && room.round;
+  if (!r || r.outcome) return null;
+  return playersOf(room).some(p => r.roster && r.roster[p.id]) ? r : null;
+}
+const nextRound = (room) => ((room.round && room.round.n) || 0) + 1;
+
+/* il capo stanza, oppure chi lo sostituisce mentre ha lo schermo spento */
+function hostOf(room) {
+  const list = playersOf(room), owner = list.find(p => p.id === room.meta.host);
+  return (owner && online(owner) && owner) || list.find(online) || owner || list[0] || null;
+}
+function canStart(room) {
+  if (!room || !room.meta || activeRound(room)) return false;
+  const list = playersOf(room), n = nextRound(room);
+  return list.length >= Math.max(3, room.meta.max) && list.every(p => p.r === n);
+}
+function lastSign(room) {
+  return Math.max((room.meta && room.meta.at) || 0, (room.round && room.round.at) || 0,
+    ...playersOf(room).map(p => Math.max(p.off || 0, p.ts || 0)));
+}
+
 /* ---------------- creazione stanza ---------------- */
 
-$('#doCreate').addEventListener('click', async () => {
+let busy = false;
+async function guarded(button, errBox, job) {
+  if (busy) return;
+  busy = true; $(button).disabled = true; setErr(errBox, '');
+  try {
+    const err = await job();
+    if (err) setErr(errBox, t(err));
+  } catch (err) {
+    console.error(err);
+    setErr(errBox, t('errNet'));
+  } finally { busy = false; $(button).disabled = false; }
+}
+
+$('#doCreate').addEventListener('click', () => guarded('#doCreate', '#createErr', async () => {
   const name = $('#roomName').value.trim();
   const code = $('#code').value.trim().toUpperCase();
   const max = parseInt($('#maxPlayers').value, 10);
   const imp = parseInt($('#numImp').value, 10);
-  const know = $('#knowToggle').getAttribute('aria-pressed') === 'true';
-  const category = $('#category').value;
+  if (!name) return 'errName';
+  if (!/^[A-Z0-9]{6}$/.test(code)) return 'errCode';
+  if (imp >= max) return 'errImp';
 
-  if (!name) return setErr('#createErr', t('errName'));
-  if (!/^[A-Z0-9]{6}$/.test(code)) return setErr('#createErr', t('errCode'));
-  if (imp >= max) return setErr('#createErr', t('errImp'));
-  setErr('#createErr', '');
-  $('#doCreate').disabled = true;
-
-  try {
-    const snap = await get(roomRef(code));
-    if (snap.exists()) {
-      const old = snap.val() || {};
-      const alive = old.players ? Object.keys(old.players).length : 0;
-      const age = Date.now() - ((old.meta && old.meta.at) || 0);
-      // una stanza senza più nessuno dentro (o dimenticata da mezza giornata)
-      // non tiene occupato il codice: la si butta e si ricomincia
-      if (alive === 0 || age > 12 * 60 * 60 * 1000) await remove(roomRef(code));
-      else { setErr('#createErr', t('errExists')); return; }
-    }
-    await set(roomRef(code), {
-      meta: { name, host: S.pid, max, impostors: imp, know, category, at: Date.now() },
-      state: 'lobby'
-    });
-    await enterRoom(code);
-  } catch (err) {
-    console.error(err);
-    setErr('#createErr', t('errNet'));
-  } finally {
-    $('#doCreate').disabled = false;
+  const snap = await withTimeout(get(at(code)), 10000);
+  if (snap.exists()) {
+    // il codice è occupato se c'è qualcuno collegato, o se se ne sono andati
+    // tutti da meno di dieci minuti (magari hanno solo lo schermo spento)
+    const old = snap.val() || {}, people = playersOf(old);
+    if (old.meta && people.length && (people.some(online) || Date.now() - lastSign(old) < 10 * 60 * 1000)) return 'errExists';
   }
-});
+  await withTimeout(set(at(code), {
+    meta: {
+      name, host: S.pid, max, impostors: imp,
+      know: $('#knowToggle').getAttribute('aria-pressed') === 'true',
+      cat: $('#category').value, at: Date.now()
+    }
+  }), 10000);
+  return joinRoom(code);
+}));
 
 /* ---------------- accesso stanza ---------------- */
 
 $('#joinCode').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase(); });
 $('#code').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase(); });
 
-$('#doJoin').addEventListener('click', async () => {
+$('#doJoin').addEventListener('click', () => guarded('#doJoin', '#joinErr', async () => {
   const code = $('#joinCode').value.trim().toUpperCase();
-  if (!/^[A-Z0-9]{6}$/.test(code)) return setErr('#joinErr', t('errCode'));
-  setErr('#joinErr', '');
-  $('#doJoin').disabled = true;
-  try {
-    const snap = await get(roomRef(code));
-    if (!snap.exists()) { setErr('#joinErr', t('errNotFound')); return; }
-    const room = snap.val();
-    const players = room.players || {};
-    const mine = !!players[S.pid];
-    // chi era già nel giro in corso può sempre rientrare: è uscito per sbaglio
-    const wasHere = !!(room.round && room.round.roster && room.round.roster[S.pid]);
-    if (!mine && !wasHere && Object.keys(players).length >= room.meta.max) { setErr('#joinErr', t('errFull')); return; }
-    if (!mine && !wasHere && room.state === 'playing') { setErr('#joinErr', t('errStarted')); return; }
-    await enterRoom(code, room.state === 'playing' && wasHere);
-  } catch (err) {
-    console.error(err);
-    setErr('#joinErr', t('errNet'));
-  } finally {
-    $('#doJoin').disabled = false;
+  if (!/^[A-Z0-9]{6}$/.test(code)) return 'errCode';
+  const s = loadSession();
+  return joinRoom(code, s && s.code === code ? s : null);
+}));
+
+/* Entra o rientra. Restituisce il codice di un errore, oppure niente. */
+async function joinRoom(code, session) {
+  const snap = await withTimeout(get(at(code)), 10000);
+  const room = snap.val();
+  if (!room || !room.meta) return 'errNotFound';
+
+  const list = playersOf(room), roster = (activeRound(room) && room.round.roster) || {};
+  if (!list.some(p => p.id === S.pid)) {
+    // stesso nickname ma browser "nuovo" (dati cancellati, incognito): riprende il suo posto
+    const twin = list.find(p => nickKey(p.nick) === nickKey(S.nick));
+    if (twin && online(twin)) return 'errNickUsed';
+    const gone = Object.keys(roster).find(id => !list.some(p => p.id === id) && nickKey(String(roster[id])) === nickKey(S.nick));
+    const id = twin ? twin.id : (!roster[S.pid] && gone);
+    if (id) { S.pid = id; LS.set('pid', id); }
+    if (!twin && !roster[S.pid] && !session && list.length >= room.meta.max) return 'errFull';
   }
-});
+  const mine = list.find(p => p.id === S.pid);
+  S.seat = { ts: (mine && mine.ts) || (session && session.ts) || Date.now(), r: (mine && mine.r) || 0 };
+  const last = room.round;
+  S.seen = session ? session.seen || '' : last && last.outcome ? last.id + ':' + last.outcome : '';
+  S.declared = null; S.starting = ''; S.scores = null;
+  S.code = code; S.room = room;
+  if (!mine && list.length >= room.meta.max) quiet(update(at(code + '/meta'), { max: Math.min(12, list.length + 1) }));
 
-/* ---------------- ciclo di vita della stanza ---------------- */
-
-async function enterRoom(code, resumeGame) {
-  S.code = code;
-  S.doneRound = '';
-  const me = ref(db, 'rooms/' + code + '/players/' + S.pid);
-  // chi rientra a partita in corso torna dentro già "pronto", così non blocca gli altri
-  await set(me, { nick: S.nick, lang: window.APP_LANG, ready: !!resumeGame, ts: Date.now() });
-  onDisconnect(me).remove();
-  if (S.stop) S.stop();
-  S.stop = onValue(roomRef(code), (snap) => { S.room = snap.val(); onRoom(); });
+  sit();
+  S.stops = [
+    onValue(at(code), (sn) => { if (S.code === code) { S.room = sn.val(); onRoom(); } }),
+    onValue(at(nameKey(room.meta.name) + '/score'), (sn) => { if (S.code === code) { S.scores = sn.val() || {}; renderScores(); } })
+  ];
   show('lobby');
-  // rivaluto subito: se la partita è già in corso e sto rientrando, vado alla parola
-  if (S.room) onRoom(); else renderLobby();
+  onRoom();
+  saveSession();
 }
 
-async function leaveRoom() {
+/* ---------------- presenza ----------------
+   Chi perde la connessione NON viene più tolto dalla stanza: resta al suo posto,
+   segnato come assente, e quando torna riprende da dov'era. */
+
+function sit() {
+  if (!S.code) return;
+  const base = S.code + '/players/' + S.pid;
+  if (S.connected && !S.connId) S.connId = 'c' + rand();
+  const me = { nick: S.nick, lang: window.APP_LANG, ts: S.seat.ts, r: S.seat.r };
+  if (S.connId) {
+    quiet(onDisconnect(at(base + '/conn/' + S.connId)).remove());
+    quiet(onDisconnect(at(base + '/off')).set(serverTimestamp()));
+    me['conn/' + S.connId] = true;
+  }
+  // si scrive sempre il posto completo: mai un giocatore a metà
+  quiet(update(at(base), me));
+}
+
+async function onConnection(ok) {
+  S.connected = ok;
+  if (!ok) { S.connId = ''; netBanner(); return; }
+  netBanner();
   const code = S.code;
-  if (S.stop) { S.stop(); S.stop = null; }
-  S.room = null; S.code = ''; S.doneRound = '';
   if (!code) return;
   try {
-    const me = ref(db, 'rooms/' + code + '/players/' + S.pid);
-    await onDisconnect(me).cancel();
-    await remove(me);
-    // se ero l'ultimo, la stanza sparisce e il codice torna disponibile
-    const snap = await get(ref(db, 'rooms/' + code + '/players'));
-    const left = snap.exists() ? Object.keys(snap.val() || {}).length : 0;
-    if (left === 0) await remove(roomRef(code));
-  } catch (err) { console.error(err); }
+    const meta = await withTimeout(get(at(code + '/meta')), 10000);
+    if (S.code !== code) return;
+    if (!meta.exists()) { roomGone(); return; }
+  } catch (e) { /* si riprova al prossimo giro di controllo */ }
+  if (S.code === code) { sit(); settle(); }
 }
 
-function playerList() {
-  const p = (S.room && S.room.players) || {};
-  return Object.keys(p).map(id => Object.assign({ id }, p[id])).sort((a, b) => a.ts - b.ts);
+let netTimer;
+function netBanner() {
+  clearTimeout(netTimer);
+  if (S.connected || !S.code) { $('#net').classList.remove('on'); return; }
+  netTimer = setTimeout(() => { if (!S.connected && S.code) $('#net').classList.add('on'); }, 1500);
 }
+
+/* al risveglio la vecchia connessione può sembrare viva ma essere morta:
+   se la pausa è stata lunga se ne apre subito una nuova */
+let hiddenAt = 0;
+function wake() {
+  const slept = hiddenAt ? Date.now() - hiddenAt : 0;
+  hiddenAt = 0;
+  keepAwake();
+  if (!db || !S.code) return;
+  if (slept > 15000 || !S.connected) { goOffline(db); goOnline(db); }
+  onRoom();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); saveSession(); }
+  else wake();
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) wake(); });
+window.addEventListener('online', wake);
+
+/* finché sei in una stanza lo schermo non si spegne da solo (dove il browser lo permette) */
+let lock = null;
+async function keepAwake() {
+  const want = !!S.code && document.visibilityState === 'visible';
+  try {
+    if (want && !lock && navigator.wakeLock) {
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', () => { lock = null; });
+    } else if (!want && lock) { const l = lock; lock = null; await l.release(); }
+  } catch (e) { lock = null; }
+}
+document.addEventListener('click', () => { if (S.code && !lock) keepAwake(); });
+
+/* controllo periodico: se un aggiornamento si è perso, si rimette tutto in pari */
+setInterval(() => { if (S.code && document.visibilityState === 'visible') onRoom(); }, 3000);
+
+/* ---------------- uscita ---------------- */
+
+function closeRoom() {
+  const code = S.code;
+  S.stops.forEach(stop => stop());
+  S.stops = []; S.code = ''; S.room = null; S.scores = null; S.declared = null; S.starting = '';
+  LS.del('session');
+  netBanner(); keepAwake();
+  return code;
+}
+
+function leaveRoom() {
+  const pid = S.pid, conn = S.connId, code = closeRoom();
+  // la schermata cambia subito, la rete lavora dietro
+  closeConfirm();
+  goHome();
+  if (!code) return;
+  const base = code + '/players/' + pid;
+  if (conn) quiet(onDisconnect(at(base + '/conn/' + conn)).cancel());
+  quiet(onDisconnect(at(base + '/off')).cancel());
+  quiet((async () => {
+    await remove(at(base));
+    const snap = await get(at(code));
+    if (S.code !== code && snap.exists() && playersOf(snap.val()).length === 0) await remove(at(code));
+  })());
+}
+
+function roomGone() { closeRoom(); goHome(); toast(t('roomClosed')); }
+
+/* ---------------- ciclo della stanza ----------------
+   La schermata si ricava sempre dallo stato attuale, mai da passaggi intermedi:
+   chi si perde qualche aggiornamento si riallinea al primo che riceve. */
 
 function onRoom() {
-  if (!S.room || !S.room.meta) {
-    if (GUARDED.has(S.screen)) { S.code = ''; if (S.stop) { S.stop(); S.stop = null; } show('home'); }
-    return;
-  }
-  const list = playerList();
-  const me = list.find(p => p.id === S.pid);
-  if (!me) {
-    if (GUARDED.has(S.screen)) { leaveRoom(); show('home'); }
-    return;
-  }
-  S.ready = !!me.ready;
+  if (!S.code) return;
+  if (!S.room || !S.room.meta) { if (S.connected) roomGone(); return; }
+  const me = S.room.players && S.room.players[S.pid];
+  if (!me || !me.nick || (S.connId && !(me.conn && me.conn[S.connId]))) sit();
 
-  hostDuties(list);
+  const r = S.room.round;
+  const inRound = !!(r && r.roster && r.roster[S.pid]);
+  const outcome = r && (r.outcome || (S.declared && S.declared.id === r.id && S.declared.outcome));
 
-  if (S.room.state === 'playing' && S.room.round) {
-    const r = S.room.round;
-    const key = roundKey(r);
-    if (S.doneRound === key) {
-      // questo giro l'ho già chiuso: aspetto in lobby che ricominci
-      if (S.screen !== 'lobby') show('lobby');
-    } else if (r.outcome) {
-      if (S.outcomeShownFor !== key) applyOutcome(r);
-    } else {
-      if (S.screen === 'lobby') { renderGame(); show('game'); }
-      else if (S.screen === 'game') renderGame();
-    }
-  } else if (S.screen === 'game' || S.screen === 'result' || S.screen === 'again') {
+  if (r && inRound && !outcome) {
+    renderGame();
+    if (S.screen !== 'game' && S.screen !== 'result') show('game');
+  } else if (r && inRound && S.seen !== r.id + ':' + outcome) {
+    showOutcome(r, outcome);
+  } else if (S.screen === 'game' || S.screen === 'result') {
     show('lobby');
   }
   if (S.screen === 'lobby') renderLobby();
+  retryDeclare();
+  settle();
+  maybeStart();
 }
 
-function hostDuties(list) {
-  if (!list.length) return;
-  const meta = S.room.meta;
-  const hostAlive = list.some(p => p.id === meta.host);
-  if (!hostAlive) {
-    if (list[0].id === S.pid) update(ref(db, 'rooms/' + S.code + '/meta'), { host: S.pid }).catch(() => {});
-    return;
-  }
-  if (meta.host !== S.pid) return;
-
-  if (S.room.state === 'lobby') {
-    if (list.length >= meta.max && list.every(p => p.ready)) startRound(list);
-  } else if (S.room.state === 'playing') {
-    if (list.every(p => !p.ready)) update(roomRef(S.code), { state: 'lobby' }).catch(() => {});
-  }
-}
-
-/* nazione di riferimento: lingua scelta dalla maggioranza, in caso di parità l'Italia */
+/* nazione di riferimento: lingua della maggioranza, in caso di parità l'Italia */
 function mainNation(list) {
   const count = {};
   list.forEach(p => { count[p.lang] = (count[p.lang] || 0) + 1; });
-  let best = 'it', bestN = -1;
-  ['it', 'en', 'fr', 'es'].forEach(l => {
-    const n = count[l] || 0;
-    if (n > bestN) { best = l; bestN = n; }
-  });
-  const tied = ['it', 'en', 'fr', 'es'].filter(l => (count[l] || 0) === bestN);
-  return tied.length > 1 ? 'it' : best;
+  const top = Math.max(...Object.values(count));
+  const first = Object.keys(count).filter(l => count[l] === top);
+  return first.length === 1 ? first[0] : 'it';
 }
 
-function toLangObject(item) {
-  if (typeof item === 'string') return { it: item, en: item, fr: item, es: item };
-  return { it: item[0], en: item[1], fr: item[2], es: item[3] };
+/* Quando tutti sono pronti il giro lo avvia il capo stanza; se il suo telefono dorme
+   ci pensa il successivo. La transazione garantisce che ne parta uno solo. */
+function maybeStart() {
+  if (!canStart(S.room)) return;
+  const tag = S.code + ':' + nextRound(S.room);
+  if (S.starting === tag) return;
+  S.starting = tag;
+  const host = hostOf(S.room), list = playersOf(S.room).filter(online);
+  const turn = host && host.id === S.pid ? 0 : 1 + Math.max(0, list.findIndex(p => p.id === S.pid));
+  setTimeout(async () => {
+    try { if (S.starting === tag && canStart(S.room)) await withTimeout(startRound(), 10000); }
+    catch (e) { console.warn(e); }
+    if (S.starting === tag) S.starting = '';
+  }, turn * 900);
 }
 
-function startRound(list) {
-  const meta = S.room.meta;
-  const nation = mainNation(list);
-  const recent = Array.isArray(S.room.recent) ? S.room.recent : [];
-  const pair = window.pickWordPair(meta.category, nation, recent);
-  if (!pair) return;
-  const ids = list.map(p => p.id);
-  for (let i = ids.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [ids[i], ids[j]] = [ids[j], ids[i]];
+async function startRound() {
+  const code = S.code, room = S.room, n = nextRound(room), store = nameKey(room.meta.name);
+  const cat = categoryOf(room.meta), nation = mainNation(playersOf(room));
+  const recent = (await get(at(store + '/hist/recent'))).val() || [];
+  const pick = pickWord(cat, nation, recent);
+  const past = (await get(at(store + '/hist/w/' + pick.id))).val() || [];
+
+  let history = null;
+  const res = await runTransaction(at(code), (cur) => {
+    if (!canStart(cur) || nextRound(cur) !== n) return undefined;
+    const list = playersOf(cur), ids = list.map(p => p.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    const bad = ids.slice(0, Math.min(cur.meta.impostors, impostorCap(ids.length)));
+    const drawn = pickClues(pick.word, bad.map(id => cur.players[id].lang), past);
+    history = drawn.history;
+    const clues = {}, roster = {};
+    bad.forEach((id, i) => { clues[id] = langObject(l => hintLabel(drawn.clues[i], l)); });
+    list.forEach(p => { roster[p.id] = p.nick; });
+    cur.round = {
+      id: Date.now().toString(36) + rand(), n, at: Date.now(),
+      word: langObject(l => wordLabel(pick.word.labels, l)), clues, roster
+    };
+    return cur;
+  }, { applyLocally: false });
+
+  if (res.committed) {
+    quiet(update(at(store), {
+      'hist/recent': [pick.id].concat(recent).slice(0, 40),
+      ['hist/w/' + pick.id]: history
+    }));
   }
-  const impostors = {};
-  ids.slice(0, Math.min(meta.impostors, ids.length - 1)).forEach(id => { impostors[id] = true; });
-  const roster = {};
-  ids.forEach(id => { roster[id] = true; });
-
-  update(roomRef(S.code), {
-    state: 'playing',
-    round: {
-      n: ((S.room.round && S.room.round.n) || 0) + 1,
-      main: toLangObject(pair.main),
-      decoy: toLangObject(pair.decoy),
-      impostors, roster, nation, at: Date.now()
-    },
-    // memoria delle ultime parole uscite, per non ripeterle a giri ravvicinati
-    recent: [pair.key].concat(recent).slice(0, 15)
-  }).catch(err => console.error(err));
 }
 
 /* ---------------- lobby ---------------- */
 
+const pointsOf = (nick) => { const p = S.scores && S.scores.p && S.scores.p[nickKey(nick)]; return p ? p.w || 0 : 0; };
+
 function renderLobby() {
   if (!S.room || !S.room.meta) return;
-  const list = playerList();
-  const meta = S.room.meta;
+  const room = S.room, meta = room.meta, list = playersOf(room), host = hostOf(room);
+  const amHost = !!host && host.id === S.pid, n = nextRound(room), playing = activeRound(room);
   $('#counter').textContent = list.length + '/' + meta.max;
   $('#roomTag').textContent = t('roomTag', { r: meta.name });
   $('#codeChip').textContent = S.code;
 
-  const amHost = meta.host === S.pid;
   const catSel = $('#lobbyCategory');
-  if (document.activeElement !== catSel) catSel.value = meta.category;
+  if (document.activeElement !== catSel) catSel.value = categoryOf(meta);
   catSel.disabled = !amHost;
-  const hostPlayer = list.find(p => p.id === meta.host);
-  $('#catHint').textContent = amHost ? '' : t('catHostOnly', { h: (hostPlayer && hostPlayer.nick) || t('host') });
+  $('#catHint').textContent = amHost ? '' : t('catHostOnly', { h: (host && host.nick) || t('host') });
 
-  $('#players').innerHTML = list.map(p =>
-    '<li>' + escapeHtml(p.nick) +
-    (p.id === meta.host ? ' <small style="font-weight:600;opacity:.8">(' + t('host') + ')</small>' : '') +
-    '<span class="tick">' + (p.ready ? '✅' : '⏳') + '</span></li>'
-  ).join('');
+  const html = list.map(p => {
+    const here = online(p) || p.id === S.pid, ok = p.r === n && !playing;
+    return '<li' + (here ? '' : ' class="away"') + '><span>' + escapeHtml(p.nick) +
+      (p.id === meta.host ? ' <small>(' + t('host') + ')</small>' : '') + '</span>' +
+      '<span class="pts">⭐ ' + pointsOf(p.nick) + '</span>' +
+      '<span class="tick">' + (ok ? '✅' : here ? '⏳' : '💤') + '</span>' +
+      (amHost && !here ? '<button class="kick" data-kick="' + escapeHtml(p.id) + '" aria-label="' + t('kick') + '">✕</button>' : '') + '</li>';
+  }).join('');
+  if ($('#players').innerHTML !== html) $('#players').innerHTML = html;
 
-  const full = list.length >= meta.max;
-  const btn = $('#readyBtn');
-  if (S.room.state === 'playing') {
-    // sto aspettando che gli altri chiudano il giro: premere "pronto" adesso
-    // bloccherebbe la riapertura della stanza
-    btn.style.display = 'none';
-    $('#lobbyMsg').textContent = t('waitingRoundEnd');
-  } else if (full && !S.ready) {
-    btn.style.display = ''; btn.disabled = false; btn.textContent = t('ready');
-    $('#lobbyMsg').textContent = t('allHere');
-  } else if (full && S.ready) {
-    btn.style.display = 'none';
-    $('#lobbyMsg').textContent = list.every(p => p.ready) ? t('starting') : t('youAreReady');
-  } else {
-    btn.style.display = 'none';
-    $('#lobbyMsg').textContent = t('waitingPlayers');
-  }
+  const full = list.length >= meta.max, me = list.find(p => p.id === S.pid), ready = !!me && me.r === n;
+  const missing = list.filter(p => p.r !== n).map(p => p.nick + (online(p) ? '' : ' 💤'));
+  $('#readyBtn').style.display = !playing && full && !ready ? '' : 'none';
+  $('#shrinkBtn').style.display = !playing && !full && amHost && list.length >= 3 ? '' : 'none';
+  $('#shrinkBtn').textContent = t('playWith', { n: list.length });
+  $('#lobbyMsg').textContent = playing ? t('waitingRoundEnd')
+    : !full ? t('waitingPlayers')
+    : !ready ? t('allHere')
+    : missing.length ? t('missing', { n: missing.join(', ') }) : t('starting');
 }
 
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -431,16 +621,28 @@ function escapeHtml(s) {
 }
 
 $('#readyBtn').addEventListener('click', () => {
-  $('#readyBtn').disabled = true;
-  update(ref(db, 'rooms/' + S.code + '/players/' + S.pid), { ready: true }).catch(() => {});
+  if (!S.room || !S.room.meta) return;
+  S.seat.r = nextRound(S.room);
+  sit(); saveSession();
+  onRoom();
+});
+
+/* se qualcuno se n'è andato davvero, si gioca con chi è rimasto */
+$('#shrinkBtn').addEventListener('click', () => {
+  const n = playersOf(S.room).length;
+  if (n >= 3) quiet(update(at(S.code + '/meta'), { max: n, impostors: Math.min(S.room.meta.impostors, impostorCap(n)) }));
+});
+$('#players').addEventListener('click', (e) => {
+  const id = e.target.dataset && e.target.dataset.kick;
+  if (id) quiet(remove(at(S.code + '/players/' + id)));
 });
 
 $('#lobbyCategory').addEventListener('change', (e) => {
-  if (!S.room || S.room.meta.host !== S.pid) return;
+  if (!S.room) return;
   const value = e.target.value;
-  update(ref(db, 'rooms/' + S.code + '/meta'), { category: value })
-    .then(() => toast(t('catChanged', { c: t('cat' + cap(value)) })))
-    .catch(() => {});
+  e.target.blur();
+  quiet(update(at(S.code + '/meta'), { cat: value }));
+  toast(t('catChanged', { c: t('cat' + cap(value)) }));
 });
 
 $('#codeChip').addEventListener('click', async () => {
@@ -448,27 +650,25 @@ $('#codeChip').addEventListener('click', async () => {
   catch (e) { toast(t('tapCode')); }
 });
 
-$('#leaveLobby').addEventListener('click', async () => { await leaveRoom(); show('home'); });
+$('#leaveLobby').addEventListener('click', leaveRoom);
 
 /* ---------------- gioco ---------------- */
 
 function renderGame() {
-  const r = S.room.round;
-  if (!r) return;
-  const amImpostor = !!(r.impostors && r.impostors[S.pid]);
-  const box = (amImpostor ? r.decoy : r.main) || {};
+  const r = S.room.round, clue = r.clues && r.clues[S.pid], box = clue || r.word || {};
   const word = box[window.APP_LANG] || box.en || box.it || '???';
 
   const el = $('#theWord');
   el.textContent = word;
-  el.classList.toggle('impostor', amImpostor);
+  el.classList.toggle('impostor', !!clue);
   const longest = word.split(/[\s\-']/).reduce((m, p) => Math.max(m, p.length), 0);
   el.classList.toggle('long', longest > 11 && longest <= 16);
   el.classList.toggle('xlong', longest > 16);
+  $('#wordLabel').textContent = t(clue ? 'yourClue' : 'yourWord');
 
   const mates = $('#mates');
-  if (amImpostor && S.room.meta.know) {
-    const others = playerList().filter(p => r.impostors[p.id] && p.id !== S.pid).map(p => p.nick);
+  if (clue && S.room.meta.know) {
+    const others = Object.keys(r.clues).filter(id => id !== S.pid).map(id => r.roster[id]);
     mates.style.display = '';
     mates.textContent = others.length === 0 ? t('aloneImpostor')
       : others.length === 1 ? t('matesOne', { n: others[0] })
@@ -478,69 +678,91 @@ function renderGame() {
   }
 }
 
-$('#homeCorner').addEventListener('click', async () => { await leaveRoom(); show('home'); });
+$('#homeCorner').addEventListener('click', leaveRoom);
 $('#nextCorner').addEventListener('click', () => show('result'));
 
-/* ---------------- esito e nuova partita ---------------- */
-
-/* Chi risponde per primo fissa l'esito del giro: da lì l'app deduce il risultato
-   di tutti gli altri in base al ruolo che avevano, e li porta subito alla schermata
-   finale senza farli rispondere di nuovo. */
-
-function roundKey(r) { return S.code + ':' + (r && r.n ? r.n : 0); }
+/* ---------------- esito ----------------
+   Il primo che risponde decide per tutti. In locale la schermata cambia subito;
+   la transazione scarta le risposte arrivate dopo. */
 
 function declare(iWon) {
   const r = S.room && S.room.round;
-  if (!r) { show('home'); return; }
-
-  // se qualcun altro ha già risposto, vale la sua risposta
-  if (r.outcome) { applyOutcome(r); return; }
-
-  const amImpostor = !!(r.impostors && r.impostors[S.pid]);
-  const outcome = (amImpostor === iWon) ? 'impostors' : 'crew';
-
-  // la schermata cambia subito: non deve dipendere dalla rete
-  applyOutcome(Object.assign({}, r, { outcome }));
-  update(ref(db, 'rooms/' + S.code + '/round'), { outcome }).catch(() => {});
+  if (!r) { onRoom(); return; }
+  if (!r.outcome) {
+    S.declared = { id: r.id, outcome: (!!(r.clues && r.clues[S.pid]) === iWon) ? 'impostors' : 'crew', sending: false };
+  }
+  onRoom();
 }
 
-/* Vale sia per chi risponde sia per chi riceve l'esito dagli altri.
-   La chiave del giro garantisce che il punteggio si conti una volta sola. */
-function applyOutcome(r) {
-  const key = roundKey(r);
-  if (S.outcomeShownFor === key) return;
-  S.outcomeShownFor = key;
+async function retryDeclare() {
+  const d = S.declared, r = S.room && S.room.round;
+  if (!d || !r || d.sending) return;
+  if (r.id !== d.id || r.outcome) { S.declared = null; return; }
+  d.sending = true;
+  try {
+    await withTimeout(runTransaction(at(S.code + '/round'), (cur) => {
+      if (!cur || cur.id !== d.id || cur.outcome) return undefined;
+      cur.outcome = d.outcome;
+      return cur;
+    }, { applyLocally: false }), 10000);
+  } catch (e) { console.warn(e); }
+  d.sending = false;
+}
 
-  const amImpostor = !!(r.impostors && r.impostors[S.pid]);
-  const iWon = (r.outcome === 'impostors') === amImpostor;
+/* Punti: 1 a chi vince, 0 a chi perde, sommati nel ramo del nome della stanza.
+   Li può scrivere chiunque, ma ogni giro viene registrato una volta sola. */
+let settling = '';
+function settle() {
+  const r = S.room && S.room.round;
+  if (!r || !r.outcome || !S.scores || settling === r.id) return;
+  if ((S.scores.done || []).includes(r.id)) return;
+  settling = r.id;
+  quiet(runTransaction(at(nameKey(S.room.meta.name) + '/score'), (cur) => {
+    cur = cur || {};
+    const done = cur.done || [];
+    if (done.includes(r.id)) return undefined;
+    cur.p = cur.p || {};
+    Object.keys(r.roster).forEach(id => {
+      const k = nickKey(r.roster[id]), p = cur.p[k] || { w: 0, l: 0 };
+      const won = !!(r.clues && r.clues[id]) === (r.outcome === 'impostors');
+      p.n = r.roster[id]; p.w = (p.w || 0) + (won ? 1 : 0); p.l = (p.l || 0) + (won ? 0 : 1);
+      cur.p[k] = p;
+    });
+    cur.done = done.concat([r.id]).slice(-30);
+    return cur;
+  }, { applyLocally: false }).finally(() => { if (settling === r.id) settling = ''; }));
+}
 
-  // un solo punto per giocatore per giro: la chiave del giro resta scritta anche
-  // su disco, così nemmeno un ricaricamento della pagina può contarlo due volte
-  if (LS.get('scored', '') !== key) {
-    LS.set('scored', key);
-    const k = iWon ? 'wins' : 'losses';
-    LS.set(k, String((parseInt(LS.get(k, '0'), 10) || 0) + 1));
-  }
-
+function showOutcome(r, outcome) {
+  S.seen = r.id + ':' + outcome;
+  saveSession();
+  const iWon = !!(r.clues && r.clues[S.pid]) === (outcome === 'impostors');
   const v = $('#verdict');
   v.textContent = t(iWon ? 'verdictWon' : 'verdictLost');
   v.classList.toggle('verdict-lost', !iWon);
-  $('#outcomeLine').textContent = t(r.outcome === 'impostors' ? 'impostorsWon' : 'crewWon');
-  $('#scoreLine').textContent = t('scoreLine', { w: LS.get('wins', '0'), l: LS.get('losses', '0') });
+  $('#outcomeLine').textContent = t(outcome === 'impostors' ? 'impostorsWon' : 'crewWon');
+  const lang = window.APP_LANG, word = r.word[lang] || r.word.en;
+  const bad = Object.keys(r.clues || {}).map(id => r.roster[id] + ' (' + (r.clues[id][lang] || r.clues[id].en) + ')');
+  $('#recap').textContent = t('recap', { w: word, i: bad.join(', ') });
+  renderScores();
   show('again');
+}
+
+function renderScores() {
+  if (!S.room || !S.room.meta) return;
+  const all = Object.values((S.scores && S.scores.p) || {}).sort((a, b) => b.w - a.w || a.l - b.l);
+  $('#boardTitle').textContent = t('board', { r: S.room.meta.name });
+  $('#board').innerHTML = all.slice(0, 12).map(p =>
+    '<li><span>' + escapeHtml(p.n) + '</span><span class="pts">⭐ ' + p.w + ' <small>/ ' + (p.w + p.l) + '</small></span></li>').join('');
+  if (S.screen === 'lobby') renderLobby();
 }
 
 $('#btnWon').addEventListener('click', () => declare(true));
 $('#btnLost').addEventListener('click', () => declare(false));
+$('#btnAgain').addEventListener('click', () => { show('lobby'); onRoom(); });
+$('#btnHome').addEventListener('click', leaveRoom);
 
-$('#btnAgain').addEventListener('click', () => {
-  S.doneRound = roundKey(S.room && S.room.round);
-  update(ref(db, 'rooms/' + S.code + '/players/' + S.pid), { ready: false }).catch(() => {});
-  show('lobby');
-});
-$('#btnHome').addEventListener('click', async () => { await leaveRoom(); show('home'); });
-
-$('#confirmYes').addEventListener('click', async () => { closeConfirm(); await leaveRoom(); show('home'); });
+$('#confirmYes').addEventListener('click', leaveRoom);
 $('#confirmNo').addEventListener('click', closeConfirm);
 
 /* ---------------- tastiera ---------------- */
@@ -556,5 +778,10 @@ onEnter('#roomName', '#doCreate');
 /* ---------------- service worker ---------------- */
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (document.readyState === 'complete') reg();
+  else window.addEventListener('load', reg);
 }
+
+if (document.readyState === 'complete') bootDone();
+else window.addEventListener('load', bootDone);

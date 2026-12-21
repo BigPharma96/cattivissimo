@@ -66,55 +66,49 @@ già preparata con i margini giusti.
 
 1. Ognuno apre l'app, scrive il nickname e sceglie la lingua.
 2. Uno crea la stanza: nome, numero di giocatori, numero di impostori, se gli impostori
-   si riconoscono tra loro, categoria e un codice di 6 caratteri.
-3. Gli altri scelgono *Entra in una stanza* e digitano lo stesso codice. Il codice resta
-   occupato solo finché qualcuno è dentro: quando esce l'ultimo giocatore la stanza
-   sparisce e quel codice torna libero per un'altra volta. Chi esce per sbaglio a
-   partita in corso può rientrare con lo stesso codice e ritrova la sua parola e il
-   suo ruolo.
-4. Quando il contatore in alto arriva a `4/4` compare il pulsante **Sono pronto/a**.
-   Appena tutti hanno premuto, la partita parte.
-5. In lobby il capo stanza può cambiare categoria quando vuole: il cambio vale dal
-   giro successivo, senza uscire e rifare la stanza.
-6. Chi non è impostore vede la parola in bianco. Gli impostori vedono, in rosso, una
-   parola diversa ma dello stesso ambito: se i giocatori hanno *Leone*, gli impostori
-   hanno *Tigre*; se hanno *Baggio*, gli impostori hanno *Totti*.
-7. Si gioca dal vivo. Alla fine: la casetta in basso a sinistra torna al menu, la freccia
-   in basso a destra porta alla schermata dell'esito e poi alla scelta se rigiocare.
-8. All'esito risponde una persona sola: dice se ha vinto o perso, e l'app deduce da lì il
-   risultato di tutti gli altri in base al ruolo che avevano. Se un giocatore normale dice
-   di aver vinto, gli impostori risultano sconfitti e gli altri giocatori vincitori.
-   Appena qualcuno risponde, tutti gli altri passano direttamente alla schermata
-   "un'altra partita / torna alla home" con il proprio verdetto già calcolato: nessuno
-   deve rispondere due volte e ogni partita viene conteggiata una volta sola.
+   si riconoscono tra loro, categoria (calcio, città, animali, sport, nomi comuni) e un
+   codice di 6 caratteri.
+3. Gli altri scelgono *Entra in una stanza* e digitano lo stesso codice.
+4. Quando ci sono tutti compare **Sono pronto/a**. Appena tutti hanno premuto, si parte.
+5. In lobby il capo stanza può cambiare categoria quando vuole: vale dal giro successivo.
+6. Chi non è impostore vede la parola in bianco. Ogni impostore vede in rosso un
+   **indizio**: con *Buffon* può essere "Portiere", "Superman" o "Juventus".
+   Un indizio già uscito per una parola torna disponibile solo dalla quinta volta
+   successiva in cui quella parola esce nelle stanze con lo stesso nome.
+7. Alla fine risponde una persona sola: l'app calcola il risultato di tutti gli altri e
+   mostra parola, impostori, indizi e classifica.
 
-La nazione di riferimento per le parole (capoluoghi, campionato, atleti nazionali) è
-quella della lingua scelta dalla maggioranza dei giocatori; in caso di parità è l'Italia.
+### Punti
+
+I punti sono legati al **nome della stanza**, non al codice: se la prossima volta ricreate
+"Casa" con un altro codice, la classifica riparte da dove era. Maiuscole e accenti non
+contano. Ogni giocatore viene riconosciuto dal nickname, quindi va usato sempre lo stesso.
+
+### Schermo spento, rete persa, uscite
+
+- Se lo schermo si spegne o la rete cade, il posto resta e l'app si ricollega da sola.
+- Se il telefono chiude la pagina, riaprendola si torna in partita; altrimenti c'è il
+  pulsante *Rientra in «nome stanza»* nella home.
+- Chi è assente compare con 💤. Il capo stanza può toglierlo con ✕ e giocare in meno.
+- Il codice torna libero quando esce l'ultimo giocatore, o dopo 10 minuti senza nessuno
+  collegato.
+
+La nazione di riferimento per le parole è quella della lingua scelta dalla maggioranza
+dei giocatori; in caso di parità è l'Italia.
 
 ---
 
-## Modificare le parole
+## Modificare parole e indizi
 
-Tutto sta in `words.js`. Ogni categoria contiene dei **gruppi stretti e sovrapposti**:
-la stessa parola compare di proposito in più gruppi, e la parola dell'impostore viene
-pescata dall'unione dei gruppi che contengono la parola dei giocatori. È questo che
-tiene alta la varietà senza perdere la pertinenza: "Leone" può fare coppia con Tigre,
-Ghepardo, Leopardo, Giaguaro, Puma, Iena o Sciacallo, ma mai con Ippopotamo.
+Tutto sta in `words.js`, una parola per riga. Il formato è spiegato nelle prime righe del
+file. Due esempi:
 
-Se aggiungi parole, tieni i gruppi **stretti**: meglio "grandi erbivori africani" che
-"animali della savana". Per dare più compagni possibili a una parola, inseriscila in
-più gruppi invece di allargarne uno.
+- Nomi comuni: `casa|house|maison|casa:tetto,mutuo,indirizzo,chiave`
+- Altre categorie: `Nome @gruppo: indizio, indizio`, dove `@gruppo` richiama una lista di
+  indizi condivisi.
 
-La stanza ricorda le ultime quindici parole uscite e le esclude, così lo stesso termine
-non ricapita a giri ravvicinati.
+Gli indizi si scrivono in italiano; la traduzione va nella sezione `dict`
+(`italiano|inglese|francese|spagnolo`). Tieni almeno 15 indizi per parola.
 
-- Nome proprio uguale in tutte le lingue → una stringa: `'Del Piero'`
-- Parola da tradurre → un array nell'ordine `[italiano, inglese, francese, spagnolo]`:
-  `['Volpe', 'Fox', 'Renard', 'Zorro']`
-
-I gruppi sotto `base` valgono sempre; quelli sotto `it`, `en`, `fr`, `es` si aggiungono
-solo quando quella è la nazione di riferimento della partita.
-
-Dopo ogni modifica ai file, alza `CACHE_VERSION` in `sw.js` (per esempio da
-`cattivissimo-v1` a `cattivissimo-v2`), altrimenti chi ha già installato l'app continua
-a vedere la versione vecchia.
+Dopo una modifica basta caricare il file su GitHub: chi riapre l'app riceve da solo la
+versione nuova.

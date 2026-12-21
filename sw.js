@@ -1,9 +1,10 @@
 /* Cattivissimo Impostor — service worker.
-   Alza CACHE_VERSION a ogni deploy per invalidare la cache.
+   I file arrivano prima dalla rete: gli aggiornamenti si vedono da soli.
+   La copia salvata serve solo quando la rete manca o è lenta.
    config.js NON viene mai messo in cache: così le chiavi Firebase
    aggiornate vengono lette subito senza svuotare la cache a mano. */
 
-const CACHE_VERSION = 'cattivissimo-v5';
+const CACHE_VERSION = 'cattivissimo-v6';
 
 const SHELL = [
   './',
@@ -37,11 +38,17 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.endsWith('/config.js')) return;          // mai in cache
   if (url.origin !== self.location.origin) return;          // Firebase e font: sempre dalla rete
 
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE_VERSION).then(c => c.put(e.request, copy)).catch(() => {});
+  // prima la rete, così un aggiornamento su GitHub arriva subito;
+  // la copia salvata serve se la rete manca o è troppo lenta
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    const saved = await cache.match(e.request, { ignoreSearch: true });
+    const live = fetch(e.request, { cache: 'no-cache' }).then(res => {
+      if (res.ok) cache.put(e.request.url.split('?')[0], res.clone()).catch(() => {});
       return res;
-    }).catch(() => caches.match('./index.html')))
-  );
+    });
+    live.catch(() => {});
+    if (!saved) return live.catch(() => cache.match('./index.html'));
+    return Promise.race([live, new Promise(r => setTimeout(r, 4000, saved))]).catch(() => saved);
+  })());
 });

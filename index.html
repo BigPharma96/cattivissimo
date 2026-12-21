@@ -154,7 +154,18 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .verdict-lost{color:var(--rosso)}
 .plist{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px;width:100%;max-width:400px}
 .plist li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:3px solid rgba(11,27,51,.55);border-radius:13px;padding:9px 13px;font-size:17px}
-.plist li .tick{margin-left:auto;font-size:18px}
+.plist li .pts{margin-left:auto;white-space:nowrap}
+.plist li small{font-weight:600;opacity:.8}
+.plist li .tick{font-size:18px}
+.plist li.away{opacity:.65}
+.kick{font:inherit;color:var(--bianco);background:rgba(11,27,51,.45);border:2px solid var(--nero);border-radius:9px;width:32px;height:32px;padding:0;cursor:pointer}
+.board{background:rgba(11,27,51,.3);border:3px solid rgba(11,27,51,.6);border-radius:16px;padding:10px 12px 12px}
+.board p{margin:0;text-align:center;font-size:16px}
+.board .plist{max-width:none;max-height:34vh;overflow-y:auto}
+.board .plist li{padding:5px 12px}
+.net{position:fixed;top:0;left:0;right:0;background:var(--nero);color:var(--giallo);text-align:center;font-size:15px;
+  padding:calc(6px + env(safe-area-inset-top)) 12px 6px;transform:translateY(-110%);transition:transform .2s;z-index:70}
+.net.on{transform:none}
 .spacer{flex:1}
 
 /* ---------- gioco ---------- */
@@ -300,6 +311,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
         <span data-t="join"></span>
       </button>
     </div>
+    <button class="btn white" id="btnResume" style="display:none"></button>
     <button class="btn ghost" id="editProfile" data-t="changeName"></button>
   </section>
 
@@ -328,6 +340,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
           <option value="cities" data-t="catCities"></option>
           <option value="animals" data-t="catAnimals"></option>
           <option value="sports" data-t="catSports"></option>
+        <option value="nouns" data-t="catNouns"></option>
         </select>
       </label>
       <label class="field"><span data-t="codeLabel"></span>
@@ -364,19 +377,21 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
         <option value="cities" data-t="catCities"></option>
         <option value="animals" data-t="catAnimals"></option>
         <option value="sports" data-t="catSports"></option>
+        <option value="nouns" data-t="catNouns"></option>
       </select>
     </label>
     <p class="hint" id="catHint"></p>
     <ul class="plist" id="players"></ul>
     <div class="spacer"></div>
     <p class="sub" id="lobbyMsg"></p>
+    <button class="btn white" id="shrinkBtn" style="display:none"></button>
     <button class="btn" id="readyBtn" style="display:none;min-width:250px" data-t="ready"></button>
     <button class="btn ghost" id="leaveLobby" data-t="leave"></button>
   </section>
 
   <!-- ============ GIOCO ============ -->
   <section id="game" class="screen">
-    <p class="wordlabel ol" data-t="yourWord"></p>
+    <p class="wordlabel ol" id="wordLabel"></p>
     <h1 class="word ol-big" id="theWord"></h1>
     <p class="mates" id="mates" style="display:none"></p>
     <button class="corner left" id="homeCorner" aria-label="home">
@@ -402,7 +417,8 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     <div class="wrap">
       <h1 class="head ol" id="verdict"></h1>
       <p class="sub" id="outcomeLine"></p>
-      <p class="sub" id="scoreLine" style="opacity:.8"></p>
+      <p class="sub" id="recap"></p>
+      <div class="board"><p id="boardTitle"></p><ul class="plist" id="board"></ul></div>
       <button class="btn" id="btnAgain" data-t="again"></button>
       <button class="btn white" id="btnHome" data-t="home"></button>
     </div>
@@ -427,11 +443,12 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     </div>
   </div>
 </div>
+<div class="net" id="net" data-t="reconnecting" role="status"></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=5"></script>
-<script src="words.js"></script>
-<script src="i18n.js"></script>
-<script type="module" src="app.js"></script>
+<script src="config.js?v=6"></script>
+<script src="words.js?v=6"></script>
+<script src="i18n.js?v=6"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
