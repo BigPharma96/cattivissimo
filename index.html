@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>Cattivissimo Impostor</title>
+<title>Cattivissimo Impostor 7.0</title>
 <meta name="theme-color" content="#1663CE">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,6 +23,7 @@
   --azzurro-chiaro:#5FBEFA;
   --giallo:#FFD23F;
   --rosso:#FF3B3B;
+  --giullare:#E0A000;
   --nero:#0B1B33;
   --bianco:#FFFFFF;
   --ombra:0 6px 0 var(--nero);
@@ -52,6 +53,12 @@ body{
   text-shadow:0 7px 0 rgba(11,27,51,.45);
 }
 
+/* ruoli: stesso colore della parola che si vedrà in partita */
+.c-imp,.c-jes{font-weight:800;font-size:1.08em;letter-spacing:.5px;text-shadow:1px 0 0 var(--nero),-1px 0 0 var(--nero),0 1px 0 var(--nero),0 -1px 0 var(--nero),
+  1px 1px 0 var(--nero),-1px 1px 0 var(--nero),1px -1px 0 var(--nero),-1px -1px 0 var(--nero)}
+.c-imp{color:var(--rosso)}
+.c-jes{color:var(--giullare)}
+
 /* ---------- schermate ---------- */
 .screen{
   display:none;
@@ -78,6 +85,11 @@ body{
 #splash .logo svg{width:100%;height:auto;display:block;border-radius:28%;border:5px solid var(--nero)}
 .title-top{font-size:clamp(30px,9vw,58px);line-height:.95;letter-spacing:.5px;margin:0}
 .title-bottom{font-size:clamp(38px,12vw,76px);line-height:.95;color:var(--giallo);margin:0}
+.ver{display:inline-block;background:var(--rosso);color:var(--bianco);border:4px solid var(--nero);border-radius:14px;
+  padding:0 14px;font-size:26px;line-height:1.35;transform:rotate(-4deg);box-shadow:0 4px 0 rgba(11,27,51,.55)}
+.brand{margin:0;text-align:center;font-size:clamp(25px,7.4vw,44px);line-height:1.05}
+.brand b{color:var(--giallo)}
+.brand .ver{font-size:.72em;margin-left:4px;padding:0 10px;border-width:3px}
 .dots{margin-top:18px;display:flex;gap:10px}
 .dots i{width:13px;height:13px;border-radius:50%;background:var(--bianco);border:3px solid var(--nero);animation:bounce 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}
@@ -114,9 +126,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .row>*{flex:1}
 
 /* toggle */
-.toggle{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.13);border:3px solid var(--nero);border-radius:16px;padding:12px 14px;cursor:pointer}
-.toggle .txt{flex:1;font-size:16px;line-height:1.25;text-align:left}
-.toggle .txt small{display:block;font-weight:600;font-size:13.5px;opacity:.85;margin-top:2px}
+.toggle{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.13);border:3px solid var(--nero);border-radius:16px;padding:12px 14px;cursor:pointer;font-family:inherit;font-weight:700;color:var(--bianco)}
+.toggle .txt{flex:1;font-size:18px;line-height:1.25;text-align:left}
+.toggle .txt small{display:block;font-weight:600;font-size:14.5px;opacity:.95;margin-top:2px}
 .sw{width:62px;height:34px;flex:none;border:4px solid var(--nero);border-radius:20px;background:#8FA9C9;position:relative;transition:background .15s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--bianco);border:3px solid var(--nero);transition:transform .15s}
 .toggle[aria-pressed=true] .sw{background:var(--giallo)}
@@ -178,6 +190,33 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .word.long{font-size:clamp(32px,9.5vw,68px)}
 .word.xlong{font-size:clamp(26px,7.5vw,54px)}
 .word.impostor{color:var(--rosso)}
+.word.jester{color:var(--giullare)}
+#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.secret{display:none;flex-direction:column;align-items:center}
+.envelope{display:flex;flex-direction:column;align-items:center;gap:22px;pointer-events:none}
+.envelope svg{width:min(62vw,270px);height:auto;filter:drop-shadow(0 9px 0 rgba(11,27,51,.45))}
+.envelope p{margin:0;font-size:19px;text-align:center}
+#game.open .secret{display:flex}
+#game.open .envelope{display:none}
+
+/* ---------- ultima chance ---------- */
+#chance{background:radial-gradient(circle at 50% 45%,#2B7DE6 0%,var(--blu) 50%,var(--blu-scuro) 100%)}
+.chance-title{font-size:clamp(46px,15vw,104px);line-height:1;color:var(--giallo);margin:0;text-align:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.timer{display:none;position:relative;width:min(70vw,300px)}
+.timer svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
+.timer circle{fill:none}
+.timer .back{fill:rgba(11,27,51,.4);stroke:var(--nero);stroke-width:22}
+#chanceRing{stroke:var(--giallo);stroke-width:13}
+#chance.hurry #chanceRing{stroke:var(--rosso)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(76px,24vw,112px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.chance-sub,#btnSkip{display:none}
+#btnSkip{margin-top:26px;min-width:200px}
+#chance.counting .chance-title{display:none}
+#chance.counting .timer,#chance.counting .chance-sub,#chance.counting #btnSkip{display:block}
+@media (prefers-reduced-motion:reduce){.chance-title{animation:none}}
+.btn.imp{background:var(--rosso);color:var(--bianco)}
+.btn.jes{background:var(--giullare)}
 .mates{margin:22px 0 0;font-size:17px;text-align:center;font-weight:600;background:rgba(11,27,51,.3);border:3px solid rgba(11,27,51,.6);border-radius:14px;padding:10px 16px}
 .corner{
   position:fixed;width:62px;height:62px;border-radius:16px;border:4px solid var(--nero);
@@ -275,6 +314,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   </g>
 </svg></div>
     <h2 class="title-bottom ol-big">Impostor</h2>
+    <span class="ver">7.0</span>
     <div class="dots"><i></i><i></i><i></i></div>
   </section>
 
@@ -300,7 +340,8 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 
   <!-- ============ HOME ============ -->
   <section id="home" class="screen">
-    <h1 class="head ol" id="hello"></h1>
+    <h1 class="brand ol">Cattivissimo <b>Impostor</b> <span class="ver">7.0</span></h1>
+    <p class="sub" id="hello"></p>
     <div class="choices">
       <button class="choice" id="btnCreate">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10v28M10 24h28"/><rect x="5" y="5" width="38" height="38" rx="9"/></svg>
@@ -326,12 +367,16 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
         <label class="field"><span data-t="players"></span>
           <select id="maxPlayers"></select>
         </label>
-        <label class="field"><span data-t="impostors"></span>
+        <label class="field"><span class="c-imp" data-t="impostors"></span>
           <select id="numImp"></select>
         </label>
       </div>
       <button class="toggle" id="knowToggle" aria-pressed="false">
-        <span class="txt"><span data-t="knowEachOther"></span><small data-t="knowHint"></small></span>
+        <span class="txt"><span data-h="knowEachOther"></span><small data-h="knowHint"></small></span>
+        <span class="sw"></span>
+      </button>
+      <button class="toggle" id="jesterToggle" aria-pressed="false" style="display:none">
+        <span class="txt"><span data-h="jesterOn"></span><small data-h="jesterHint"></small></span>
         <span class="sw"></span>
       </button>
       <label class="field"><span data-t="category"></span>
@@ -340,7 +385,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
           <option value="cities" data-t="catCities"></option>
           <option value="animals" data-t="catAnimals"></option>
           <option value="sports" data-t="catSports"></option>
-        <option value="nouns" data-t="catNouns"></option>
+          <option value="nouns" data-t="catNouns"></option>
         </select>
       </label>
       <label class="field"><span data-t="codeLabel"></span>
@@ -370,6 +415,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   <section id="lobby" class="screen">
     <h1 class="counter ol" id="counter">0/0</h1>
     <p class="roomtag" id="roomTag"></p>
+    <p class="roomtag" id="roles"></p>
     <button class="codechip" id="codeChip"></button>
     <label class="field catbox"><span data-t="category"></span>
       <select id="lobbyCategory">
@@ -391,9 +437,22 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 
   <!-- ============ GIOCO ============ -->
   <section id="game" class="screen">
-    <p class="wordlabel ol" id="wordLabel"></p>
-    <h1 class="word ol-big" id="theWord"></h1>
-    <p class="mates" id="mates" style="display:none"></p>
+    <div class="envelope">
+      <svg viewBox="0 0 240 172" stroke="#0B1B33" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <rect x="6" y="6" width="228" height="160" rx="16" fill="#FFFFFF"/>
+        <path d="M12 158L92 88M228 158L148 88" fill="none"/>
+        <path d="M10 15L108 100C115 106 125 106 132 100L230 15" fill="#DCEBFB"/>
+        <circle cx="120" cy="98" r="24" fill="#FFD23F"/>
+        <path d="M113 92C113 82 128 82 128 91C128 97 120.5 97 120.5 103" fill="none" stroke-width="5.5"/>
+        <circle cx="120.5" cy="111" r="1.3" fill="#0B1B33" stroke-width="3.5"/>
+      </svg>
+      <p class="ol" data-t="holdToSee"></p>
+    </div>
+    <div class="secret">
+      <p class="wordlabel ol" id="wordLabel"></p>
+      <h1 class="word ol-big" id="theWord"></h1>
+      <p class="mates" id="mates" style="display:none"></p>
+    </div>
     <button class="corner left" id="homeCorner" aria-label="home">
       <svg viewBox="0 0 32 32" fill="none" stroke="#0B1B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15L16 5l12 10"/><path d="M7 14v12h18V14"/><path d="M13 26v-7h6v7"/></svg>
     </button>
@@ -402,13 +461,27 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     </button>
   </section>
 
+  <!-- ============ ULTIMA CHANCE ============ -->
+  <section id="chance" class="screen">
+    <h1 class="chance-title ol-big" data-t="lastChance"></h1>
+    <div class="timer" role="timer">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="back" cx="100" cy="100" r="88"/><circle id="chanceRing" cx="100" cy="100" r="88"/></svg>
+      <b class="ol" id="chanceNum">30</b>
+    </div>
+    <p class="sub chance-sub" data-h="chanceSub"></p>
+    <button class="btn white" id="btnSkip" data-t="skip"></button>
+  </section>
+
   <!-- ============ ESITO ============ -->
   <section id="result" class="screen">
     <div class="wrap">
-      <h1 class="head ol" data-t="resultQ"></h1>
-      <p class="sub" data-t="resultHint"></p>
+      <h1 class="head ol" id="resultQ"></h1>
+      <p class="sub" id="resultHint"></p>
       <button class="btn" id="btnWon" data-t="won"></button>
       <button class="btn white" id="btnLost" data-t="lost"></button>
+      <button class="btn white" id="btnCrew" data-t="teamCrew"></button>
+      <button class="btn imp ol" id="btnImp" data-t="teamImp"></button>
+      <button class="btn jes" id="btnJester" data-t="teamJester"></button>
     </div>
   </section>
 
@@ -446,9 +519,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 <div class="net" id="net" data-t="reconnecting" role="status"></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=6"></script>
-<script src="words.js?v=6"></script>
-<script src="i18n.js?v=6"></script>
-<script type="module" src="app.js?v=6"></script>
+<script src="config.js?v=7.0.1"></script>
+<script src="words.js?v=7.0.1"></script>
+<script src="i18n.js?v=7.0.1"></script>
+<script type="module" src="app.js?v=7.0.1"></script>
 </body>
 </html>

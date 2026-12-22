@@ -26,7 +26,9 @@ const S = {
   connected: false,
   connId: '',        // identificativo della connessione corrente
   seen: '',          // ultimo esito mostrato (giro + risultato)
-  declared: null,    // { id, outcome }: esito dichiarato da me, valido subito in locale
+  declared: null,    // { id, chance, outcome }: risposta data da me, valida subito in locale
+  skipped: '',       // giro di cui ho saltato l'attesa
+  skew: 0,           // differenza fra l'orologio del telefono e quello del server
   starting: ''
 };
 
@@ -42,6 +44,7 @@ const $$ = (s) => Array.from(document.querySelectorAll(s));
 function applyLang() {
   document.documentElement.lang = window.APP_LANG;
   $$('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $$('[data-h]').forEach(el => { el.innerHTML = t(el.dataset.h); });   // testi con le parole colorate
   $('#nick').placeholder = t('nickPh');
   $('#roomName').placeholder = t('roomNamePh');
   $('#hello').textContent = t('hello', { n: S.nick || '' });
@@ -51,9 +54,10 @@ function applyLang() {
 
 /* ---------------- navigazione ---------------- */
 
-const GUARDED = new Set(['lobby', 'game', 'result', 'again']);
+const GUARDED = new Set(['lobby', 'game', 'chance', 'result', 'again']);
 
 function show(id, push = true) {
+  peek(false);
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   S.screen = id;
   if (push) history.pushState({ s: id }, '', '#' + id);
@@ -154,6 +158,7 @@ async function bootDone() {
   if (!configured || !db) { await wait; show('setup'); return; }
   $('#nick').value = S.nick;
   $('#lang').value = window.APP_LANG;
+  onValue(ref(db, '.info/serverTimeOffset'), (snap) => { S.skew = snap.val() || 0; });
   onValue(ref(db, '.info/connected'), (snap) => onConnection(snap.val() === true));
 
   // se ero in una stanza (il telefono ha chiuso la pagina), ci torno da solo
@@ -245,10 +250,16 @@ function fillSelects() {
   fillImpostors();
 }
 
-const impostorCap = (max) => Math.max(1, Math.min(4, max - 2));
+/* restano sempre almeno due giocatori normali, anche con il giullare */
+const JESTER_MIN = 4;
+const impostorCap = (max, jester) => Math.max(1, Math.min(4, max - (jester ? 3 : 2)));
+const pressed = (sel) => $(sel).getAttribute('aria-pressed') === 'true';
+const wantsJester = () => pressed('#jesterToggle') && parseInt($('#maxPlayers').value, 10) >= JESTER_MIN;
 
 function fillImpostors() {
-  const top = impostorCap(parseInt($('#maxPlayers').value, 10) || 4);
+  const max = parseInt($('#maxPlayers').value, 10) || 4;
+  $('#jesterToggle').style.display = max >= JESTER_MIN ? '' : 'none';
+  const top = impostorCap(max, wantsJester());
   const sel = $('#numImp');
   const prev = parseInt(sel.value, 10) || 1;
   sel.innerHTML = '';
@@ -260,10 +271,10 @@ function fillImpostors() {
   sel.value = String(Math.min(prev, top));
 }
 
-$('#knowToggle').addEventListener('click', () => {
-  const b = $('#knowToggle');
-  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-});
+['#knowToggle', '#jesterToggle'].forEach(sel => $(sel).addEventListener('click', () => {
+  $(sel).setAttribute('aria-pressed', String(!pressed(sel)));
+  fillImpostors();
+}));
 
 /* ---------------- letture sulla stanza ---------------- */
 
@@ -333,7 +344,7 @@ $('#doCreate').addEventListener('click', () => guarded('#doCreate', '#createErr'
   await withTimeout(set(at(code), {
     meta: {
       name, host: S.pid, max, impostors: imp,
-      know: $('#knowToggle').getAttribute('aria-pressed') === 'true',
+      know: pressed('#knowToggle'), jester: wantsJester(),
       cat: $('#category').value, at: Date.now()
     }
   }), 10000);
@@ -371,7 +382,7 @@ async function joinRoom(code, session) {
   const mine = list.find(p => p.id === S.pid);
   S.seat = { ts: (mine && mine.ts) || (session && session.ts) || Date.now(), r: (mine && mine.r) || 0 };
   const last = room.round;
-  S.seen = session ? session.seen || '' : last && last.outcome ? last.id + ':' + last.outcome : '';
+  S.seen = session ? session.seen || '' : last && last.outcome ? seenKey(last, last.outcome, last.chance) : '';
   S.declared = null; S.starting = ''; S.scores = null;
   S.code = code; S.room = room;
   if (!mine && list.length >= room.meta.max) quiet(update(at(code + '/meta'), { max: Math.min(12, list.length + 1) }));
@@ -500,14 +511,18 @@ function onRoom() {
 
   const r = S.room.round;
   const inRound = !!(r && r.roster && r.roster[S.pid]);
-  const outcome = r && (r.outcome || (S.declared && S.declared.id === r.id && S.declared.outcome));
+  dropStale();
+  const { outcome, chance } = verdictOf(r);
 
-  if (r && inRound && !outcome) {
-    renderGame();
+  if (r && inRound && !outcome && chance) {
+    if (chanceRunning(r)) showChance();
+    else { renderResult(); if (S.screen !== 'result') { resultAt = Date.now(); show('result'); } }
+  } else if (r && inRound && !outcome) {
+    renderGame(); renderResult();
     if (S.screen !== 'game' && S.screen !== 'result') show('game');
-  } else if (r && inRound && S.seen !== r.id + ':' + outcome) {
-    showOutcome(r, outcome);
-  } else if (S.screen === 'game' || S.screen === 'result') {
+  } else if (r && inRound && S.seen !== seenKey(r, outcome, chance)) {
+    showOutcome(r, outcome, chance);
+  } else if (S.screen === 'game' || S.screen === 'result' || S.screen === 'chance') {
     show('lobby');
   }
   if (S.screen === 'lobby') renderLobby();
@@ -556,7 +571,8 @@ async function startRound() {
       const j = Math.floor(Math.random() * (i + 1));
       [ids[i], ids[j]] = [ids[j], ids[i]];
     }
-    const bad = ids.slice(0, Math.min(cur.meta.impostors, impostorCap(ids.length)));
+    const jester = !!cur.meta.jester && ids.length >= JESTER_MIN;
+    const bad = ids.slice(0, Math.min(cur.meta.impostors, impostorCap(ids.length, jester)));
     const drawn = pickClues(pick.word, bad.map(id => cur.players[id].lang), past);
     history = drawn.history;
     const clues = {}, roster = {};
@@ -566,6 +582,7 @@ async function startRound() {
       id: Date.now().toString(36) + rand(), n, at: Date.now(),
       word: langObject(l => wordLabel(pick.word.labels, l)), clues, roster
     };
+    if (jester) cur.round.jester = ids[bad.length];
     return cur;
   }, { applyLocally: false });
 
@@ -579,7 +596,9 @@ async function startRound() {
 
 /* ---------------- lobby ---------------- */
 
-const pointsOf = (nick) => { const p = S.scores && S.scores.p && S.scores.p[nickKey(nick)]; return p ? p.w || 0 : 0; };
+/* s = punti, w = vittorie, l = sconfitte; prima della 7.0 ogni vittoria valeva un punto */
+const starsOf = (p) => !p ? 0 : p.s != null ? p.s : p.w || 0;
+const pointsOf = (nick) => starsOf(S.scores && S.scores.p && S.scores.p[nickKey(nick)]);
 
 function renderLobby() {
   if (!S.room || !S.room.meta) return;
@@ -588,6 +607,8 @@ function renderLobby() {
   $('#counter').textContent = list.length + '/' + meta.max;
   $('#roomTag').textContent = t('roomTag', { r: meta.name });
   $('#codeChip').textContent = S.code;
+  const roles = t('rolesImp', { n: meta.impostors }) + (meta.jester && meta.max >= JESTER_MIN ? ' · ' + t('rolesJester') : '');
+  if ($('#roles').dataset.now !== roles) { $('#roles').innerHTML = roles; $('#roles').dataset.now = roles; }
 
   const catSel = $('#lobbyCategory');
   if (document.activeElement !== catSel) catSel.value = categoryOf(meta);
@@ -630,7 +651,7 @@ $('#readyBtn').addEventListener('click', () => {
 /* se qualcuno se n'è andato davvero, si gioca con chi è rimasto */
 $('#shrinkBtn').addEventListener('click', () => {
   const n = playersOf(S.room).length;
-  if (n >= 3) quiet(update(at(S.code + '/meta'), { max: n, impostors: Math.min(S.room.meta.impostors, impostorCap(n)) }));
+  if (n >= 3) quiet(update(at(S.code + '/meta'), { max: n, impostors: Math.min(S.room.meta.impostors, impostorCap(n, S.room.meta.jester && n >= JESTER_MIN)) }));
 });
 $('#players').addEventListener('click', (e) => {
   const id = e.target.dataset && e.target.dataset.kick;
@@ -660,11 +681,13 @@ function renderGame() {
 
   const el = $('#theWord');
   el.textContent = word;
+  const jester = r.jester === S.pid;
   el.classList.toggle('impostor', !!clue);
+  el.classList.toggle('jester', jester);
   const longest = word.split(/[\s\-']/).reduce((m, p) => Math.max(m, p.length), 0);
   el.classList.toggle('long', longest > 11 && longest <= 16);
   el.classList.toggle('xlong', longest > 16);
-  $('#wordLabel').textContent = t(clue ? 'yourClue' : 'yourWord');
+  $('#wordLabel').textContent = t(clue ? 'yourClue' : jester ? 'yourJester' : 'yourWord');
 
   const mates = $('#mates');
   if (clue && S.room.meta.know) {
@@ -678,38 +701,129 @@ function renderGame() {
   }
 }
 
+/* la parola sta in una busta: si vede solo finché si tiene premuto lo schermo */
+function peek(open) { $('#game').classList.toggle('open', open); }
+const onButton = (e) => !!(e.target.closest && e.target.closest('button'));
+$('#game').addEventListener('pointerdown', (e) => { if (!onButton(e)) peek(true); });
+['pointerup', 'pointercancel', 'blur'].forEach(ev => window.addEventListener(ev, () => peek(false)));
+document.addEventListener('visibilitychange', () => peek(false));
+/* niente menu, selezione o lente d'ingrandimento durante la pressione lunga */
+$('#game').addEventListener('touchstart', (e) => { if (!onButton(e)) e.preventDefault(); }, { passive: false });
+$('#game').addEventListener('contextmenu', (e) => e.preventDefault());
+window.addEventListener('keydown', (e) => { if (e.key === ' ' && S.screen === 'game' && !onButton(e)) { e.preventDefault(); peek(true); } });
+window.addEventListener('keyup', (e) => { if (e.key === ' ') peek(false); });
+
 $('#homeCorner').addEventListener('click', leaveRoom);
-$('#nextCorner').addEventListener('click', () => show('result'));
+$('#nextCorner').addEventListener('click', () => { renderResult(); show('result'); });
 
 /* ---------------- esito ----------------
    Il primo che risponde decide per tutti. In locale la schermata cambia subito;
-   la transazione scarta le risposte arrivate dopo. */
+   la transazione scarta le risposte arrivate dopo.
+   Se gli impostori vengono scoperti il giro non finisce: parte l'ultima chance
+   (round.chance = ora del server in cui è iniziata), poi si risponde di nuovo. */
 
-function declare(iWon) {
+const INTRO_MS = 3000;
+const CHANCE_MS = 30000;
+const RING = 2 * Math.PI * 88;
+const serverNow = () => Date.now() + S.skew;
+
+const roleOf = (r, id) => r.clues && r.clues[id] ? 'impostors' : r.jester === id ? 'jester' : 'crew';
+const seenKey = (r, outcome, chance) => r.id + ':' + outcome + (chance ? ':c' : '');
+const prizeOf = (outcome, chance) => outcome === 'impostors' && !chance ? 2 : 1;
+
+/* stato dell'esito: quello della stanza, o la mia risposta non ancora arrivata */
+function verdictOf(r) {
+  if (!r) return {};
+  const d = S.declared && S.declared.id === r.id ? S.declared : {};
+  return { outcome: r.outcome || d.outcome, chance: r.chance || (r.outcome ? null : d.chance) };
+}
+
+/* l'attesa finisce allo scadere del tempo o quando qualcuno preme "salta" */
+function chanceRunning(r) {
+  const { outcome, chance } = verdictOf(r);
+  return !!chance && !outcome && r.skip !== r.id && S.skipped !== r.id && serverNow() - chance < INTRO_MS + CHANCE_MS;
+}
+
+/* la mia risposta non serve più se è già registrata o se qualcuno è arrivato prima */
+function dropStale() {
+  const d = S.declared, r = S.room && S.room.round;
+  if (d && r && (r.id !== d.id || r.outcome || (r.chance && !(d.chance && d.outcome)))) S.declared = null;
+}
+
+/* Con il giullare "ho perso" non basterebbe a capire chi ha vinto: si sceglie la squadra. */
+function renderResult() {
   const r = S.room && S.room.round;
-  if (!r) { onRoom(); return; }
-  if (!r.outcome) {
-    S.declared = { id: r.id, outcome: (!!(r.clues && r.clues[S.pid]) === iWon) ? 'impostors' : 'crew', sending: false };
+  if (!r) return;
+  const { chance } = verdictOf(r), teams = !!r.jester;
+  $('#resultQ').textContent = t(teams ? 'whoWon' : 'resultQ');
+  $('#resultHint').textContent = t(chance ? 'afterChance' : 'resultHint');
+  ['#btnWon', '#btnLost'].forEach(b => { $(b).style.display = teams ? 'none' : ''; });
+  ['#btnCrew', '#btnImp'].forEach(b => { $(b).style.display = teams ? '' : 'none'; });
+  $('#btnJester').style.display = teams && !chance ? '' : 'none';
+}
+
+/* appena finisce l'attesa i tocchi destinati a "salta" non devono valere come risposta */
+let resultAt = 0;
+function declare(outcome) {
+  if (Date.now() - resultAt < 600) return;
+  const r = S.room && S.room.round;
+  if (r && !r.outcome) {
+    const { chance } = verdictOf(r);
+    if (outcome === 'crew' && !chance) S.declared = { id: r.id, chance: serverNow() };
+    else S.declared = { id: r.id, chance: chance || null, outcome };
   }
   onRoom();
 }
 
 async function retryDeclare() {
-  const d = S.declared, r = S.room && S.room.round;
-  if (!d || !r || d.sending) return;
-  if (r.id !== d.id || r.outcome) { S.declared = null; return; }
+  const d = S.declared;
+  if (!d || d.sending || !S.room || !S.room.round) return;
   d.sending = true;
   try {
     await withTimeout(runTransaction(at(S.code + '/round'), (cur) => {
       if (!cur || cur.id !== d.id || cur.outcome) return undefined;
-      cur.outcome = d.outcome;
+      if (cur.chance && !(d.chance && d.outcome)) return undefined;
+      if (d.chance && !cur.chance) cur.chance = d.chance;
+      if (d.outcome) cur.outcome = d.outcome;
       return cur;
     }, { applyLocally: false }), 10000);
   } catch (e) { console.warn(e); }
   d.sending = false;
 }
 
-/* Punti: 1 a chi vince, 0 a chi perde, sommati nel ramo del nome della stanza.
+/* ---------------- ultima chance ----------------
+   Il tempo si calcola dall'ora del server: tutti vedono lo stesso numero,
+   anche chi riaccende lo schermo a metà. */
+
+let chanceTick = null;
+function showChance() {
+  drawChance();
+  if (S.screen !== 'chance') show('chance');
+  if (!chanceTick) chanceTick = setInterval(() => {
+    if (S.screen === 'chance' && chanceRunning(S.room && S.room.round)) { drawChance(); return; }
+    clearInterval(chanceTick); chanceTick = null;
+    if (S.screen === 'chance') onRoom();
+  }, 100);
+}
+$('#btnSkip').addEventListener('click', () => {
+  const r = S.room && S.room.round;
+  if (!r || S.screen !== 'chance') return;
+  S.skipped = r.id;
+  quiet(set(at(S.code + '/round/skip'), r.id));   // vale solo per questo giro
+  onRoom();
+});
+function drawChance() {
+  const past = Math.max(0, serverNow() - verdictOf(S.room.round).chance);
+  const left = Math.min(CHANCE_MS, INTRO_MS + CHANCE_MS - past);
+  $('#chance').classList.toggle('counting', past >= INTRO_MS);
+  $('#chanceNum').textContent = Math.max(0, Math.ceil(left / 1000));
+  $('#chanceRing').style.strokeDasharray = RING;
+  $('#chanceRing').style.strokeDashoffset = RING * (1 - Math.max(0, left) / CHANCE_MS);
+  $('#chance').classList.toggle('hurry', left <= 10000);
+}
+
+/* Punti: 1 a chi vince, 2 agli impostori mai scoperti, 0 a chi perde.
+   Si sommano nel ramo del nome della stanza.
    Li può scrivere chiunque, ma ogni giro viene registrato una volta sola. */
 let settling = '';
 function settle() {
@@ -724,7 +838,8 @@ function settle() {
     cur.p = cur.p || {};
     Object.keys(r.roster).forEach(id => {
       const k = nickKey(r.roster[id]), p = cur.p[k] || { w: 0, l: 0 };
-      const won = !!(r.clues && r.clues[id]) === (r.outcome === 'impostors');
+      const won = roleOf(r, id) === r.outcome;
+      p.s = starsOf(p) + (won ? prizeOf(r.outcome, r.chance) : 0);
       p.n = r.roster[id]; p.w = (p.w || 0) + (won ? 1 : 0); p.l = (p.l || 0) + (won ? 0 : 1);
       cur.p[k] = p;
     });
@@ -733,32 +848,37 @@ function settle() {
   }, { applyLocally: false }).finally(() => { if (settling === r.id) settling = ''; }));
 }
 
-function showOutcome(r, outcome) {
-  S.seen = r.id + ':' + outcome;
+function showOutcome(r, outcome, chance) {
+  S.seen = seenKey(r, outcome, chance);
   saveSession();
-  const iWon = !!(r.clues && r.clues[S.pid]) === (outcome === 'impostors');
+  const iWon = roleOf(r, S.pid) === outcome;
   const v = $('#verdict');
   v.textContent = t(iWon ? 'verdictWon' : 'verdictLost');
   v.classList.toggle('verdict-lost', !iWon);
-  $('#outcomeLine').textContent = t(outcome === 'impostors' ? 'impostorsWon' : 'crewWon');
+  $('#outcomeLine').textContent = t(outcome === 'jester' ? 'jesterWon' : outcome === 'crew' ? 'crewWon' : chance ? 'impostorsSaved' : 'impostorsWon') +
+    ' · ' + t(prizeOf(outcome, chance) === 2 ? 'plus2' : 'plus1');
   const lang = window.APP_LANG, word = r.word[lang] || r.word.en;
   const bad = Object.keys(r.clues || {}).map(id => r.roster[id] + ' (' + (r.clues[id][lang] || r.clues[id].en) + ')');
-  $('#recap').textContent = t('recap', { w: word, i: bad.join(', ') });
+  $('#recap').textContent = t('recap', { w: word, i: bad.join(', ') }) + (r.jester ? '. ' + t('recapJester', { n: r.roster[r.jester] }) : '');
   renderScores();
   show('again');
 }
 
 function renderScores() {
   if (!S.room || !S.room.meta) return;
-  const all = Object.values((S.scores && S.scores.p) || {}).sort((a, b) => b.w - a.w || a.l - b.l);
+  const all = Object.values((S.scores && S.scores.p) || {}).sort((a, b) => starsOf(b) - starsOf(a) || a.l - b.l);
   $('#boardTitle').textContent = t('board', { r: S.room.meta.name });
   $('#board').innerHTML = all.slice(0, 12).map(p =>
-    '<li><span>' + escapeHtml(p.n) + '</span><span class="pts">⭐ ' + p.w + ' <small>/ ' + (p.w + p.l) + '</small></span></li>').join('');
+    '<li><span>' + escapeHtml(p.n) + '</span><span class="pts">⭐ ' + starsOf(p) + ' <small>· ' + t('played', { n: p.w + p.l }) + '</small></span></li>').join('');
   if (S.screen === 'lobby') renderLobby();
 }
 
-$('#btnWon').addEventListener('click', () => declare(true));
-$('#btnLost').addEventListener('click', () => declare(false));
+const myRole = () => roleOf((S.room && S.room.round) || {}, S.pid);
+$('#btnWon').addEventListener('click', () => declare(myRole()));
+$('#btnLost').addEventListener('click', () => declare(myRole() === 'impostors' ? 'crew' : 'impostors'));
+$('#btnCrew').addEventListener('click', () => declare('crew'));
+$('#btnImp').addEventListener('click', () => declare('impostors'));
+$('#btnJester').addEventListener('click', () => declare('jester'));
 $('#btnAgain').addEventListener('click', () => { show('lobby'); onRoom(); });
 $('#btnHome').addEventListener('click', leaveRoom);
 

@@ -1,4 +1,4 @@
-# Cattivissimo Impostor — come metterlo online
+# Cattivissimo Impostor 7.0: come metterlo online
 
 Due cose da fare, una volta sola: creare il database su Firebase e pubblicare i file su GitHub Pages.
 Servono circa 15 minuti in tutto.
@@ -71,14 +71,26 @@ già preparata con i margini giusti.
 3. Gli altri scelgono *Entra in una stanza* e digitano lo stesso codice.
 4. Quando ci sono tutti compare **Sono pronto/a**. Appena tutti hanno premuto, si parte.
 5. In lobby il capo stanza può cambiare categoria quando vuole: vale dal giro successivo.
-6. Chi non è impostore vede la parola in bianco. Ogni impostore vede in rosso un
-   **indizio**: con *Buffon* può essere "Portiere", "Superman" o "Juventus".
-   Un indizio già uscito per una parola torna disponibile solo dalla quinta volta
-   successiva in cui quella parola esce nelle stanze con lo stesso nome.
-7. Alla fine risponde una persona sola: l'app calcola il risultato di tutti gli altri e
-   mostra parola, impostori, indizi e classifica.
+6. Appare una **busta**: la parola si vede solo finché si tiene premuto lo schermo.
+   I giocatori la vedono in bianco. Ogni impostore vede in rosso un **indizio**: con
+   *Buffon* può essere "Portiere", "Superman" o "Juventus". Un indizio già uscito per una
+   parola torna disponibile solo dalla quinta volta successiva in cui quella parola esce
+   nelle stanze con lo stesso nome.
+7. **Giullare** (facoltativo, da 4 giocatori in su, si attiva creando la stanza): vede la
+   stessa parola dei giocatori, in giallo scuro, e vince se viene votato al posto
+   dell'impostore.
+8. Alla fine risponde una persona sola e vale per tutti. Se gli impostori sono stati
+   scoperti parte l'**ultima chance**: 30 secondi per indovinare la parola, poi si risponde
+   di nuovo. Se l'impostore ha già risposto, chiunque può premere **Salta**. Con il giullare in gioco l'app chiede direttamente chi ha vinto.
 
 ### Punti
+
+| Chi vince | Punti |
+|---|---|
+| Giocatori | 1 |
+| Impostori mai scoperti | 2 |
+| Impostori salvati dall'ultima chance | 1 |
+| Giullare | 1 |
 
 I punti sono legati al **nome della stanza**, non al codice: se la prossima volta ricreate
 "Casa" con un altro codice, la classifica riparte da dove era. Maiuscole e accenti non
