@@ -1,4 +1,4 @@
-# Cattivissimo Impostor 7.0: come metterlo online
+# Cattivissimo Impostor 7.1: come metterlo online
 
 Due cose da fare, una volta sola: creare il database su Firebase e pubblicare i file su GitHub Pages.
 Servono circa 15 minuti in tutto.
@@ -92,9 +92,10 @@ già preparata con i margini giusti.
 | Impostori salvati dall'ultima chance | 1 |
 | Giullare | 1 |
 
-I punti sono legati al **nome della stanza**, non al codice: se la prossima volta ricreate
-"Casa" con un altro codice, la classifica riparte da dove era. Maiuscole e accenti non
-contano. Ogni giocatore viene riconosciuto dal nickname, quindi va usato sempre lo stesso.
+I punti valgono per la stanza in corso: ogni volta che si crea una stanza si riparte da
+zero, anche con lo stesso nome e le stesse persone. Restano se un giocatore esce e rientra
+nella stessa stanza. Parole e indizi già usciti, invece, si ricordano per nome della stanza,
+così non si ripetono subito.
 
 ### Schermo spento, rete persa, uscite
 
@@ -115,12 +116,13 @@ dei giocatori; in caso di parità è l'Italia.
 Tutto sta in `words.js`, una parola per riga. Il formato è spiegato nelle prime righe del
 file. Due esempi:
 
-- Nomi comuni: `casa|house|maison|casa:tetto,mutuo,indirizzo,chiave`
-- Altre categorie: `Nome @gruppo: indizio, indizio`, dove `@gruppo` richiama una lista di
-  indizi condivisi.
+- `casa|house|maison|casa:tetto,mutuo,indirizzo,chiave`
+- `Gennaro Gattuso: Sion, Rangers, Creta, Calabria ~ grinta, barba`
 
+Gli indizi dopo `~` sono di riserva: escono solo quando gli altri sono finiti. Un buon
+indizio fa pensare a poche parole, non a tutta la categoria: "Sion" sì, "calciatore" no.
 Gli indizi si scrivono in italiano; la traduzione va nella sezione `dict`
-(`italiano|inglese|francese|spagnolo`). Tieni almeno 15 indizi per parola.
+(`italiano|inglese|francese|spagnolo`).
 
 Dopo una modifica basta caricare il file su GitHub: chi riapre l'app riceve da solo la
 versione nuova.

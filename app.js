@@ -20,7 +20,7 @@ const S = {
   nick: LS.get('nick', ''),
   code: '',          // stanza in cui sono (vuoto = nessuna)
   room: null,        // ultima copia della stanza
-  scores: null,      // punti legati al nome della stanza
+  scores: null,      // punti di questa stanza
   stops: [],         // ascolti da chiudere all'uscita
   seat: null,        // { ts, r }: quando sono entrato e per quale giro sono pronto
   connected: false,
@@ -108,8 +108,8 @@ function withTimeout(promise, ms) {
 }
 
 /* ---------------- memoria legata al NOME della stanza ----------------
-   Punti e indizi già usati stanno in un ramo ricavato dal nome, non dal codice:
-   stessa stanza "Casa" con un codice diverso = stessi punti.
+   Le parole e gli indizi già usciti stanno in un ramo ricavato dal nome, non dal codice:
+   riaprendo la stanza "Casa" non si ripetono subito. I punti invece ripartono da zero.
    La chiave è minuscola e inizia con "_", quindi non può coincidere con un codice. */
 
 function plain(s) {
@@ -390,7 +390,7 @@ async function joinRoom(code, session) {
   sit();
   S.stops = [
     onValue(at(code), (sn) => { if (S.code === code) { S.room = sn.val(); onRoom(); } }),
-    onValue(at(nameKey(room.meta.name) + '/score'), (sn) => { if (S.code === code) { S.scores = sn.val() || {}; renderScores(); } })
+    onValue(at(code + '/score'), (sn) => { if (S.code === code) { S.scores = sn.val() || {}; renderScores(); } })
   ];
   show('lobby');
   onRoom();
@@ -823,7 +823,7 @@ function drawChance() {
 }
 
 /* Punti: 1 a chi vince, 2 agli impostori mai scoperti, 0 a chi perde.
-   Si sommano nel ramo del nome della stanza.
+   Stanno dentro la stanza: ogni stanza nuova riparte da zero.
    Li può scrivere chiunque, ma ogni giro viene registrato una volta sola. */
 let settling = '';
 function settle() {
@@ -831,7 +831,7 @@ function settle() {
   if (!r || !r.outcome || !S.scores || settling === r.id) return;
   if ((S.scores.done || []).includes(r.id)) return;
   settling = r.id;
-  quiet(runTransaction(at(nameKey(S.room.meta.name) + '/score'), (cur) => {
+  quiet(runTransaction(at(S.code + '/score'), (cur) => {
     cur = cur || {};
     const done = cur.done || [];
     if (done.includes(r.id)) return undefined;

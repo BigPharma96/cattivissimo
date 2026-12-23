@@ -1,2259 +1,2088 @@
 /* Cattivissimo Impostor: vocabolario e indizi.
 
    FORMATO (una parola per riga, si può modificare a mano)
-     nouns                 italiano|inglese|francese|spagnolo:indizio,indizio,...
-                           le righe con * sono indizi comuni a tutte le parole sotto
-     animals, cities,      Nome @gruppo @gruppo: indizio, indizio, ...
-     football, sports      @gruppo: definisce indizi condivisi da più parole
-                           #it, #en, #fr, #es: parole usate solo con quella nazione
+     Nome: indizio, indizio, ... ~ indizi di riserva
+                           Nome può essere "italiano|inglese|francese|spagnolo"
+                           gli indizi dopo ~ escono solo quando gli altri sono finiti
+     #it, #en, #fr, #es    parole usate solo con quella nazione
      dict                  traduzione degli indizi (italiano|inglese|francese|spagnolo)
                            un indizio assente da dict resta uguale in tutte le lingue
                            la riga ! elenca gli indizi mostrati solo a chi gioca in italiano
-   Ogni parola deve avere almeno 15 indizi. */
+   Un buon indizio fa pensare a poche parole, non a tutta la categoria. */
 
 var RAW = {
 nouns: `
-* casa, stanza, arredamento, famiglia, interno, muri, trasloco, comodità
-casa|house|maison|casa:tetto,mutuo,indirizzo,chiave,giardino,affitto,nido,proprietario
-porta|door|porte|puerta:maniglia,chiave,ingresso,serratura,campanello,legno,aprire,bussare
-finestra|window|fenêtre|ventana:vetro,tenda,panorama,luce,balcone,aria,persiana,spiffero
-tetto|roof|toit|tejado:tegola,camino,pioggia,soffitta,antenna,gatto,neve,altezza
-muro|wall|mur|pared:mattone,vernice,quadro,chiodo,cemento,confine,Berlino,graffiti
-pavimento|floor|sol|suelo:piastrella,tappeto,scopa,parquet,piede,marmo,lavare,polvere
-scala|stairs|escalier|escalera:gradino,piano,salire,corrimano,ascensore,altezza,fatica,pompiere
-cucina|kitchen|cuisine|cocina:forno,pentola,cena,fornello,cuoco,odore,ricetta,frigorifero
-bagno|bathroom|salle de bain|baño:doccia,specchio,sapone,acqua,asciugamano,privacy,piastrella,rubinetto
-camera|bedroom|chambre|dormitorio:letto,armadio,sonno,cuscino,notte,comodino,albergo,pigiama
-salotto|living room|salon|salón:divano,televisione,ospite,tappeto,relax,poltrona,camino,conversazione
-giardino|garden|jardin|jardín:erba,fiore,siepe,altalena,albero,annaffiare,nano,cancello
-balcone|balcony|balcon|balcón:ringhiera,vaso,panorama,Giulietta,piano,stendino,fiore,sigaretta
-garage|garage|garage|garaje:automobile,saracinesca,attrezzo,officina,bicicletta,olio,parcheggio,benzina
-cantina|cellar|cave|sótano:vino,buio,umidità,botte,scala,topo,bottiglia,freddo
-corridoio|hallway|couloir|pasillo:porta,lungo,passaggio,albergo,scuola,ospedale,attesa,tappeto
-soffitto|ceiling|plafond|techo:lampadario,altezza,ragno,affresco,crepa,lampadina,ventilatore,bianco
-ascensore|elevator|ascenseur|ascensor:pulsante,piano,grattacielo,silenzio imbarazzante,condominio,claustrofobia,salire,specchio
-appartamento|apartment|appartement|apartamento:affitto,condominio,vicino,piano,coinquilino,ascensore,città,agenzia
-camino|fireplace|cheminée|chimenea:fuoco,legna,cenere,Babbo Natale,fumo,inverno,calore,calza
-cancello|gate|portail|verja:ferro,ingresso,giardino,chiave,villa,telecomando,cane,recinto
-* casa, arredamento, falegname, legno, negozio, trasloco, comodità, soggiorno
-tavolo|table|table|mesa:sedia,cena,tovaglia,quattro gambe,riunione,ping pong,ristorante,apparecchiare
-sedia|chair|chaise|silla:quattro gambe,schienale,sedersi,tavolo,ufficio,scuola,musica,dondolo
-letto|bed|lit|cama:sonno,cuscino,materasso,lenzuolo,sogno,pigrizia,notte,castello
-divano|sofa|canapé|sofá:televisione,cuscino,relax,pigrizia,coperta,telecomando,popcorn,salotto
-armadio|wardrobe|armoire|armario:vestito,gruccia,scheletro,anta,cassetto,ordine,naftalina,mostro
-cassetto|drawer|tiroir|cajón:calzino,segreto,maniglia,scrivania,posata,sogno,disordine,ufficio
-specchio|mirror|miroir|espejo:riflesso,vanità,Biancaneve,sfortuna,trucco,bagno,vampiro,vetro
-lampada|lamp|lampe|lámpara:luce,genio,lampadina,buio,Aladino,comodino,interruttore,lettura
-tappeto|carpet|tapis|alfombra:Persia,volare,polvere,Aladino,pavimento,rosso,aspirapolvere,yoga
-cuscino|pillow|oreiller|almohada:piuma,sonno,battaglia,testa,letto,morbido,federa,divano
-coperta|blanket|couverture|manta:freddo,lana,letto,inverno,Linus,divano,picnic,calore
-materasso|mattress|matelas|colchón:molla,sonno,schiena,soldi nascosti,letto,morbido,acaro,rimbalzare
-scrivania|desk|bureau|escritorio:computer,ufficio,compito,cassetto,penna,studio,sedia,capo
-tenda|curtain|rideau|cortina:finestra,teatro,luce,privacy,sipario,doccia,stoffa,gatto
-quadro|painting|tableau|cuadro:pittore,museo,cornice,chiodo,Monna Lisa,asta,ladro,colore
-scaffale|shelf|étagère|estante:libro,polvere,supermercato,ordine,biblioteca,mensola,Svezia,vite
-poltrona|armchair|fauteuil|sillón:nonno,relax,lettura,velluto,camino,cinema,potere,massaggio
-vaso|vase|vase|jarrón:fiore,ceramica,acqua,fragile,Cina,terra,balcone,regalo
-candela|candle|bougie|vela:cera,fiamma,compleanno,romantico,chiesa,blackout,torta,profumo
-orologio|clock|horloge|reloj:ora,lancetta,Svizzera,ritardo,polso,sveglia,puntualità,pendolo
-sveglia|alarm clock|réveil|despertador:mattina,suono,ritardo,odio,lunedì,sonno,rimandare,telefono
-* casa, elettricità, cucina, bucato, spina, bolletta, garanzia, casalinga
-frigorifero|fridge|réfrigérateur|frigorífico:freddo,latte,calamita,spuntino di notte,luce,yogurt,congelatore,avanzi
-forno|oven|four|horno:pizza,torta,calore,teglia,pane,arrosto,Hansel e Gretel,temperatura
-lavatrice|washing machine|machine à laver|lavadora:calzino,detersivo,centrifuga,oblò,macchia,bianco,rumore,acqua
-doccia|shower|douche|ducha:acqua,shampoo,cantare,vapore,mattina,Psycho,vetro,sudore
-vasca|bathtub|baignoire|bañera:schiuma,paperella,acqua,relax,Archimede,tappo,rubinetto,candela
-rubinetto|tap|robinet|grifo:goccia,acqua,idraulico,caldo,lavandino,spreco,perdita,bere
-sapone|soap|savon|jabón:schiuma,mano,pulito,Marsiglia,igiene,scivoloso,bolla,profumo
-asciugamano|towel|serviette|toalla:bagnato,spiaggia,doccia,mare,pugile,albergo,morbido,mano
-spazzolino|toothbrush|brosse à dents|cepillo de dientes:dente,dentista,dentifricio,setola,mattina,igiene,bicchiere,viaggio,doccia, valigia, sorriso
-dentifricio|toothpaste|dentifrice|pasta de dientes:menta,dente,tubetto,dentista,alito,bianco,sorriso,schiuma
-scopa|broom|balai|escoba:strega,polvere,volare,Harry Potter,pavimento,Befana,setola,paletta
-secchio|bucket|seau|cubo:acqua,sabbia,manico,pozzo,vernice,spiaggia,lavare,mungere
-spazzatura|trash|poubelle|basura:puzza,riciclo,sacco,camion,topo,bidone,plastica,avanzi
-lampadina|light bulb|ampoule|bombilla:Edison,idea,luce,vetro,interruttore,filamento,buio,fumetto
-interruttore|light switch|interrupteur|interruptor:luce,dito,muro,buio,accendere,pulsante,elettricista,clic
-chiave|key|clé|llave:serratura,porta,portachiavi,ladro,automobile,segreto,mazzo,San Pietro
-ombrello|umbrella|parapluie|paraguas:pioggia,vento,Mary Poppins,Londra,manico,dimenticare,cocktail,nuvola
-ferro da stiro|iron|fer à repasser|plancha:vapore,camicia,piega,calore,asse,bruciatura,Monopoli,vestito
-aspirapolvere|vacuum cleaner|aspirateur|aspiradora:polvere,rumore,tappeto,sacchetto,gatto,robot,filo,briciola
-* cucina, cena, ristorante, apparecchiare, cuoco, lavastoviglie, pranzo, mangiare
-piatto|plate|assiette|plato:ceramica,rompere,forchetta,Grecia,lavare,pasta,rotondo,porzione
-bicchiere|glass|verre|vaso:vetro,acqua,brindisi,bere,sete,mezzo pieno,cristallo,bar
-tazza|cup|tasse|taza:caffè,tè,manico,colazione,cappuccino,ufficio,ceramica,latte
-bottiglia|bottle|bouteille|botella:vino,tappo,messaggio,mare,acqua,vetro,plastica,cantina
-forchetta|fork|fourchette|tenedor:spaghetti,denti,posata,metallo,infilzare,Sirenetta,argento,tovagliolo
-coltello|knife|couteau|cuchillo:lama,tagliare,bistecca,affilato,delitto,macellaio,Svizzera,pane
-cucchiaio|spoon|cuillère|cuchara:zuppa,Uri Geller,minestra,gelato,posata,zucchero,neonato,misura
-pentola|pot|casserole|olla:coperchio,pasta,arcobaleno,bollire,fornello,minestra,vapore,strega
-padella|frying pan|poêle|sartén:uovo,friggere,Rapunzel,olio,antiaderente,bruciatura,frittata,manico
-tovaglia|tablecloth|nappe|mantel:macchia,tavolo,quadretti,picnic,mago,stoffa,briciola,festa,ricamo, vino, domenica
-tovagliolo|napkin|serviette de table|servilleta:bocca,macchia,carta,ginocchia,educazione,barba,piegare,cameriere
-vassoio|tray|plateau|bandeja:cameriere,colazione a letto,mensa,equilibrio,aperitivo,aereo,argento,maggiordomo
-* mangiare, cucina, supermercato, fame, tavola, gusto, spesa, calorie
-pane|bread|pain|pan:forno,farina,panettiere,crosta,briciola,lievito,Gesù,baguette
-pasta|pasta|pâtes|pasta:Italia,sugo,forchetta,pentola,carboidrato,al dente,Barilla,farina
-riso|rice|riz|arroz:Cina,sushi,matrimonio,bacchette,risotto,Vercelli,mondina,chicco,bianco, acqua, India
-pizza|pizza|pizza|pizza:Napoli,forno,mozzarella,cartone,sabato sera,rotondo,ananas,pomodoro
-carne|meat|viande|carne:macellaio,bistecca,griglia,vegetariano,proteina,sangue,mucca,coltello
-pesce|fish|poisson|pescado:mare,lisca,amo,venerdì,aprile,acquario,rete da pesca,sushi
-pollo|chicken|poulet|pollo:arrosto,uovo,gallina,KFC,coscia,piuma,strada,patatina
-uovo|egg|œuf|huevo:gallina,Pasqua,frittata,guscio,tuorlo,Colombo,sodo,carbonara
-latte|milk|lait|leche:mucca,neonato,bianco,colazione,formaggio,calcio (minerale),gatto,cereali
-formaggio|cheese|fromage|queso:topo,Francia,latte,buco,puzza,mucca,grattugia,fotografia
-burro|butter|beurre|mantequilla:pane,marmellata,grasso,panetto,Parigi,latte,cornetto,sciogliere
-olio|oil|huile|aceite:oliva,insalata,friggere,macchia,frantoio,Grecia,motore,bottiglia
-sale|salt|sel|sal:mare,sfortuna,insalata,pressione,strada ghiacciata,pizzico,bianco,ferita
-pepe|pepper|poivre|pimienta:starnuto,macinare,carbonara,spezia,nero,India,piccante,bistecca
-zucchero|sugar|sucre|azúcar:dolce,caffè,diabete,canna,velo,zolletta,carie,torta
-farina|flour|farine|harina:mulino,pane,pizza,bianco,grano,polvere,torta,panettiere
-insalata|salad|salade|ensalada:dieta,verde,olio,lattuga,pomodoro,Caesar,lumaca,contorno
-zuppa|soup|soupe|sopa:cucchiaio,calda,Andy Warhol,inverno,malattia,verdura,mosca,pentola
-panino|sandwich|sandwich|bocadillo:prosciutto,picnic,maionese,pausa,scuola,McDonald's,pane,autogrill
-prosciutto|ham|jambon|jamón:Parma,maiale,melone,affettato,crudo,panino,Spagna,osso
-salsiccia|sausage|saucisse|salchicha:maiale,griglia,Germania,senape,hot dog,polenta,sagra,cane
-patata|potato|pomme de terre|patata:friggere,terra,purè,sbucciare,Belgio,America,gnocchi,tubero
-patatina|chip|chips|patata frita:sale,sacchetto,aperitivo,croccante,film,friggere,grasso,ketchup
-salsa|sauce|sauce|salsa:ketchup,pomodoro,maionese,scarpetta,macchia,barbecue,cucchiaio,kebab
-hamburger|hamburger|hamburger|hamburguesa:McDonald's,ketchup,America,patatina,grasso,panino,mucca,ciccione
-minestra|broth|bouillon|caldo:cucchiaio,ospedale,nonna,inverno,verdura,calda,dado,influenza
-spezia|spice|épice|especia:India,curry,Marco Polo,piccante,profumo,mercato,Dune,cannella
-aglio|garlic|ail|ajo:vampiro,alito,spicchio,bruschetta,puzza,peperoncino,pesto,cipolla
-* natura, mangiare, vitamina, mercato, salute, estate, fruttivendolo, dieta
-frutta|fruit|fruit|fruta:albero,macedonia,succo,buccia,cesto,maturo,dessert,colore,colazione, giardino, banana, tropici
-verdura|vegetable|légume|verdura:orto,minestra,bambino capriccioso,verde,vegetariano,contorno,contadino,fibra
-mela|apple|pomme|manzana:Newton,Biancaneve,Eva,iPhone,Beatles,verme,medico,New York
-pera|pear|poire|pera:formaggio,verde,albero,lampadina,Williams,succo,forma,autunno
-banana|banana|banane|plátano:scimmia,buccia,giallo,scivolare,potassio,Andy Warhol,tropici,Minions
-arancia|orange|orange|naranja:Sicilia,succo,inverno,vitamina C,Olanda,spicchio,raffreddore,carnevale
-limone|lemon|citron|limón:acido,giallo,tè,Sorrento,pesce,smorfia,tequila,Beyoncé
-fragola|strawberry|fraise|fresa:rosso,panna,primavera,Wimbledon,gelato,bosco,Beatles,marmellata
-uva|grapes|raisin|uva:vino,vendemmia,grappolo,volpe,Capodanno,Bacco,settembre,chicco
-ciliegia|cherry|cerise|cereza:rosso,torta,Giappone,coppia,nocciolo,giugno,slot machine,albero
-pesca|peach|pêche|melocotón:nocciolo,succo,velluto,emoji,tè,Georgia,Super Mario,guancia
-anguria|watermelon|pastèque|sandía:rosso,seme,Ferragosto,fetta,acqua,pesante,Messico,verde,spiaggia, coltello, luglio
-ananas|pineapple|ananas|piña:pizza,Hawaii,SpongeBob,tropici,spina,giallo,cocktail,corona
-pomodoro|tomato|tomate|tomate:rosso,sugo,pizza,ketchup,insalata,Napoli,teatro,tecnica di studio
-carota|carrot|carotte|zanahoria:coniglio,arancione,vista,pupazzo di neve,bastone,cavallo,Bugs Bunny,radice
-cipolla|onion|oignon|cebolla:lacrima,strato,alito,soffritto,Shrek,Tropea,affettare,zuppa
-zucca|pumpkin|citrouille|calabaza:Halloween,Cenerentola,arancione,autunno,carrozza,Mantova,seme,tortelli
-fungo|mushroom|champignon|seta:bosco,velenoso,autunno,Super Mario,porcino,Puffi,cappello,pioggia
-oliva|olive|olive|aceituna:olio,Grecia,Martini,nocciolo,Ascoli,ramo,aperitivo,Popeye
-fagiolo|bean|haricot|judía:Jack,Messico,gas,Bud Spencer,chili,legume,Mr. Bean,barattolo
-mais|corn|maïs|maíz:popcorn,Messico,pannocchia,polenta,giallo,campo,spaventapasseri,gallina
-noce|walnut|noix|nuez:guscio,scoiattolo,schiaccianoci,cervello,Natale,albero,torta,inverno
-* dolce, golosità, festa, zucchero, bambino, dessert, dieta, colazione
-torta|cake|gâteau|tarta:candela,compleanno,forno,panna,fetta,matrimonio,desiderio,ricetta
-gelato|ice cream|glace|helado:cono,estate,freddo,cioccolato,coppetta,Italia,sciogliere,fidanzato lasciato
-cioccolato|chocolate|chocolat|chocolate:cacao,Svizzera,Pasqua,Willy Wonka,San Valentino,nero,brufolo,Perugia
-biscotto|cookie|biscuit|galleta:latte,nonna,Babbo Natale,briciola,scatola,forno,tè,mostro blu
-caramella|candy|bonbon|caramelo:Halloween,carie,carta,sconosciuto,gomma,dentista,Hansel e Gretel,tosse
-marmellata|jam|confiture|mermelada:pane,barattolo,fragola,burro,Paddington,crostata,appiccicoso,nonna,colazione, pentola, orso
-miele|honey|miel|miel:ape,orso,Winnie the Pooh,tosse,giallo,barattolo,luna,alveare
-panna|cream|crème|nata:fragola,montare,torta,bianco,caffè,tortellini,latte,spray,mucca, gelato, spruzzo
-budino|pudding|pudding|pudin:tremare,cucchiaio,cioccolato,vaniglia,ospedale,Inghilterra,stampo,morbido
-cornetto|croissant|croissant|cruasán:Francia,burro,bar,cappuccino,luna,crema,mattina,sfoglia
-* bere, bar, sete, bicchiere, bottiglia, cameriere, liquido, frigorifero
-acqua|water|eau|agua:mare,H2O,fiume,rubinetto,deserto,vita,ghiaccio,trasparente
-vino|wine|vin|vino:uva,Francia,rosso,cantina,ubriaco,Bacco,sommelier,Gesù
-birra|beer|bière|cerveza:schiuma,Germania,luppolo,Homer Simpson,pub,ubriaco,Oktoberfest,partita
-caffè|coffee|café|café:mattina,tazza,Napoli,zucchero,George Clooney,insonnia,nero,Brasile
-tè|tea|thé|té:Inghilterra,limone,Cina,bustina,cinque del pomeriggio,biscotto,Cappellaio Matto,tazza
-succo|juice|jus|zumo:arancia,cannuccia,frutta,colazione,vitamina,bambino,spremere,mela
-alcol|alcohol|alcool|alcohol:ubriaco,discoteca,patente,vino,disinfettante,festa,vodka,proibizionismo
-cocktail|cocktail|cocktail|cóctel:James Bond,ombrello,aperitivo,shaker,ghiaccio,spiaggia,oliva,mojito
-ghiaccio|ice|glace|hielo:freddo,scivolare,pattino,Titanic,polo,inverno,pinguino,sciogliere
-colazione|breakfast|petit déjeuner|desayuno:mattina,cornetto,caffè,cereali,Tiffany,albergo,latte,sveglia
-pranzo|lunch|déjeuner|almuerzo:mezzogiorno,domenica,nonna,mensa,pausa,tavola,panino,ufficio
-cena|dinner|dîner|cena:sera,ristorante,appuntamento,Leonardo da Vinci,candela,delitto,tavola,ospite
-fame|hunger|faim|hambre:stomaco,lupo,digiuno,brontolare,Africa,spuntino,frigorifero,povertà
-sete|thirst|soif|sed:deserto,acqua,sale,estate,vampiro,sport,cammello,gola
-ricetta|recipe|recette|receta:nonna,ingrediente,libro,medico,segreto,dose,farmacia,televisione
-* corpo, anatomia, medico, pelle, scheletro, persona, malattia, massaggio
-testa|head|tête|cabeza:cappello,cervello,collo,ghigliottina,capelli,mal di testa,moneta,calcio (sport)
-faccia|face|visage|cara:trucco,sorriso,maschera,ruga,schiaffo,specchio,espressione,Facebook
-occhio|eye|œil|ojo:lacrima,occhiali,vista,pirata,ciclope,blu,ciglia,Sauron
-naso|nose|nez|nariz:Pinocchio,odore,raffreddore,fazzoletto,pagliaccio,Cleopatra,dito,starnuto
-bocca|mouth|bouche|boca:bacio,dente,lingua,rossetto,parlare,Roma,dentista,Rolling Stones
-orecchio|ear|oreille|oreja:Van Gogh,suono,orecchino,Dumbo,elfo,cerume,cuffia,sordo
-dente|tooth|dent|diente:dentista,topolino,carie,vampiro,squalo,sorriso,dentifricio,latte
-lingua|tongue|langue|lengua:Einstein,gelato,parlare,serpente,Rolling Stones,straniero,bacio,gusto
-capelli|hair|cheveux|pelo:parrucchiere,Rapunzel,shampoo,calvo,pettine,biondo,Sansone,forbici
-barba|beard|barbe|barba:rasoio,Babbo Natale,hipster,uomo,mento,Garibaldi,pirata,saggio
-baffi|mustache|moustache|bigote:Super Mario,gatto,Dalí,Freddie Mercury,latte,Hercule Poirot,poliziotto,Messico
-collo|neck|cou|cuello:giraffa,vampiro,collana,cravatta,sciarpa,camicia,bottiglia,torcicollo
-spalla|shoulder|épaule|hombro:zaino,pappagallo,piangere,nuoto,braccio,comico,alzata,massaggio
-braccio|arm|bras|brazo:muscolo,abbraccio,tatuaggio,gomito,Popeye,vaccino,Venere di Milo,ferro
-mano|hand|main|mano:dito,guanto,anello,saluto,Maradona,matrimonio,carta,applauso
-dito|finger|doigt|dedo:anello,E.T.,unghia,impronta,puntare,pianoforte,dieci,naso
-unghia|nail|ongle|uña:smalto,mordere,lima,gatto,dito,nervosismo,estetista,lavagna,strega, chitarra, colla
-petto|chest|poitrine|pecho:gorilla,cuore,palestra,pollo,respiro,coraggio,depilazione,tosse
-schiena|back|dos|espalda:zaino,dolore,Notre-Dame,materasso,letto,pugnale,tatuaggio,peso
-pancia|belly|ventre|barriga:birra,gravidanza,Buddha,fame,farfalla,ombelico,Babbo Natale,digestione
-gamba|leg|jambe|pierna:pirata,calcio (sport),gonna,ginocchio,correre,tavolo,sci,ballerina
-ginocchio|knee|genou|rodilla:proposta di matrimonio,menisco,caduta,preghiera,cerotto,gamba,calciatore,cavaliere
-piede|foot|pied|pie:scarpa,Cenerentola,Italia,calzino,puzza,Achille,sabbia,solletico
-cuore|heart|cœur|corazón:amore,San Valentino,infarto,battito,Cupido,sangue,carta,ritmo
-sangue|blood|sang|sangre:vampiro,rosso,ferita,vena,donatore,zanzara,delitto,cuore
-cervello|brain|cerveau|cerebro:intelligenza,zombie,pensiero,Einstein,cranio,memoria,noce,Alzheimer
-osso|bone|os|hueso:cane,scheletro,frattura,gesso,dinosauro,brodo,calcio (minerale),pirata
-pelle|skin|peau|piel:tatuaggio,sole,crema,brufolo,serpente,ruga,giacca,abbronzatura
-muscolo|muscle|muscle|músculo:palestra,Hulk,proteina,crampo,forza,Schwarzenegger,braccio,stretching
-stomaco|stomach|estomac|estómago:fame,digestione,farfalla,acido,nausea,cibo,balena,ulcera
-voce|voice|voix|voz:cantante,microfono,urlo,Sirenetta,telefono,coro,Siri,mal di gola
-corpo|body|corps|cuerpo:anima,spiaggia,morto,atleta,nudo,museo di cera,donna,salute
-sorriso|smile|sourire|sonrisa:felicità,dente,Monna Lisa,emoji,fotografia,dentista,Joker,labbra
-lacrima|tear|larme|lágrima:pianto,occhio,cipolla,tristezza,film,coccodrillo,fazzoletto,gioia
-labbra|lips|lèvres|labios:bacio,rossetto,bocca,silicone,balsamo,fischio,Angelina Jolie,rosso
-tatuaggio|tattoo|tatouage|tatuaje:ago,inchiostro,marinaio,per sempre,pelle,prigione,delfino,rockstar
-* persona, famiglia, casa, amore, albero genealogico, Natale, cognome, parente
-famiglia|family|famille|familia:domenica,mafia,litigio,cognome,pranzo,Simpson,eredità,album,amore, foto di gruppo, divano, mafia, vacanza, cane
-madre|mother|mère|madre:gravidanza,Freud,maggio,Teresa di Calcutta,neonato,cucina,Bohemian Rhapsody,abbraccio
-padre|father|père|padre:Darth Vader,barba,cravatta,Dio,automobile,autorità,Pinocchio,figlio
-figlio|son|fils|hijo:erede,scuola,gravidanza,Gesù,capriccio,paghetta,neonato,Simba
-figlia|daughter|fille|hija:principessa,bambola,gelosia,matrimonio,erede,trecce,adolescente,Elsa
-fratello|brother|frère|hermano:Super Mario,litigio,gemello,Caino,Wright,camera,Grande Fratello,gioco
-sorella|sister|sœur|hermana:Cenerentola,suora,vestito prestato,gemello,litigio,Kardashian,camera,segreto
-nonno|grandfather|grand-père|abuelo:Heidi,pensione,guerra,cantiere,bastone,racconto,poltrona,dentiera
-nonna|grandmother|grand-mère|abuela:lupo,uncinetto,ricetta,Cappuccetto Rosso,occhiali,pranzo,rughe,paghetta
-marito|husband|mari|marido:anello,divano,suocera,partita,altare,tradimento,calzino,divorzio
-moglie|wife|épouse|esposa:anello,altare,anniversario,Barbablù,suocera,divorzio,cognome,Enrico VIII
-zio|uncle|oncle|tío:Paperone,America,cugino,barzelletta,mancia,Sam,Fester,Vanja
-cugino|cousin|cousin|primo:zio,vacanza,estate,gioco,matrimonio,Hazzard,nonna,coetaneo
-neonato|newborn|nouveau-né|recién nacido:pannolino,pianto,cicogna,biberon,ospedale,latte,notte insonne,culla
-gemello|twin|jumeau|gemelo:uguale,zodiaco,Romolo,Shining,scambio,camicia,DNA,due
-fidanzato|boyfriend|petit ami|novio:bacio,San Valentino,gelosia,anello,Barbie,appuntamento,messaggio,amore
-matrimonio|wedding|mariage|boda:anello,riso,sposa,chiesa,torta,abito bianco,testimone,confetto
-divorzio|divorce|divorce|divorcio:avvocato,Enrico VIII,litigio,tribunale,alimenti,casa,firma,tradimento
-* persona, vita, società, nome, età, incontro, gente, carattere
-uomo|man|homme|hombre:barba,Adamo,cravatta,Marte,Vitruvio,luna,genere,muscolo
-donna|woman|femme|mujer:Eva,mimosa,Venere,tacco,gonna,genere,otto marzo,Wonder Woman
-bambino|child|enfant|niño:gioco,scuola,capriccio,Peter Pan,caramella,disegno,parco,innocenza
-ragazzo|boy|garçon|chico:adolescente,pallone,brufolo,scuola,skateboard,motorino,Harry Potter,gioventù
-ragazza|girl|fille|chica:trucco,adolescente,vestito,orecchino di perla,scuola,cotta,Ipanema,gioventù
-amico|friend|ami|amigo:segreto,fiducia,cane,birra,serie TV,Facebook,scuola,abbraccio
-nemico|enemy|ennemi|enemigo:guerra,odio,battaglia,Joker,Risiko,vendetta,spia,rivale
-vicino|neighbor|voisin|vecino:rumore,zucchero in prestito,siepe,Totoro,condominio,litigio,pianerottolo,Flanders
-ospite|guest|invité|invitado:cena,divano,pesce dopo tre giorni,albergo,talk show,regalo,campanello,Lumière
-straniero|foreigner|étranger|extranjero:passaporto,lingua,frontiera,accento,viaggio,Camus,visto,turista
-turista|tourist|touriste|turista:fotografia,mappa,sandali con calzini,Venezia,guida,souvenir,vacanza,coda
-cittadino|citizen|citoyen|ciudadano:voto,diritto,tasse,Rivoluzione francese,passaporto,Orson Welles,città,legge
-capo|boss|patron|jefe:ufficio,ordine,videogioco,stipendio,mafia,licenziamento,riunione,tribù
-collega|colleague|collègue|compañero:ufficio,pausa caffè,riunione,pettegolezzo,stampante,Fantozzi,email,Natale aziendale,computer, amico, scherzo, aperitivo
-vittima|victim|victime|víctima:delitto,processo,ladro,detective,sangue,bullo,truffa,gesso a terra
-genio|genius|génie|genio:Einstein,Aladino,lampada,tre desideri,Leonardo da Vinci,intelligenza,scacchi,invenzione
-eroe|hero|héros|héroe:mantello,Ercole,coraggio,medaglia,Superman,salvataggio,fumetto,monumento
-gigante|giant|géant|gigante:Golia,Gulliver,alto,fagiolo,Hagrid,GGG,scarpa,basket
-nano|dwarf|nain|enano:Biancaneve,sette,giardino,miniera,Gimli,barba,basso,Brontolo
-re|king|roi|rey:corona,trono,scacchi,castello,Artù,Simba,sciabola,carta
-regina|queen|reine|reina:corona,Elisabetta,ape,scacchi,Freddie Mercury,cuore,Cleopatra,Biancaneve
-principe|prince|prince|príncipe:azzurro,rospo,William,Machiavelli,cavallo,bacio,Cenerentola,volpe
-principessa|princess|princesse|princesa:Disney,pisello,torre,castello,rosa,drago,Diana,Leia
-cavaliere|knight|chevalier|caballero:armatura,spada,Artù,drago,Zodiaco,Batman,torneo,scacchi
-pirata|pirate|pirate|pirata:Johnny Depp,tesoro,benda,pappagallo,uncino,rum,bandiera,galeone
-ladro|thief|voleur|ladrón:Lupin,banca,notte,passamontagna,polizia,gioielli,Robin Hood,Ali Babà
-assassino|murderer|assassin|asesino:coltello,maggiordomo,prigione,delitto,Agatha Christie,film horror,seriale,impronta
-* lavoro, stipendio, professione, contratto, esperienza, divisa, colloquio, orario
-medico|doctor|médecin|médico:camice,ospedale,ricetta,stetoscopio,Dr. House,mela,malattia,sala d'attesa
-infermiere|nurse|infirmier|enfermero:siringa,ospedale,cerotto,camice,notte,Joker,termometro,paziente
-dentista|dentist|dentiste|dentista:trapano,carie,paura,sorriso,poltrona,anestesia,spazzolino,Nemo
-avvocato|lawyer|avocat|abogado:tribunale,toga,giudice,divorzio,legge,Saul Goodman,parcella,difesa
-giudice|judge|juge|juez:martelletto,sentenza,toga,tribunale,legge,X Factor,imparziale,Dredd
-poliziotto|police officer|policier|policía:manette,ciambella,pistola,sirena,multa,ladro,distintivo,CHiPs
-pompiere|firefighter|pompier|bombero:fuoco,scala,gatto sull'albero,calendario,sirena,camion,elmetto,idrante
-soldato|soldier|soldat|soldado:guerra,fucile,elmetto,Ryan,trincea,marcia,piombo,mimetica
-insegnante|teacher|enseignant|profesor:scuola,lavagna,voto,compito,interrogazione,gesso,L'attimo fuggente,vacanza estiva
-studente|student|étudiant|estudiante:esame,università,zaino,fuori sede,pasta al tonno,libro,Erasmus,tesi
-cuoco|cook|cuisinier|cocinero:cappello,padella,Ratatouille,MasterChef,stella Michelin,coltello,ricetta,sale
-cameriere|waiter|serveur|camarero:vassoio,mancia,ordinazione,ristorante,conto,papillon,mosca nella zuppa,taccuino
-barista|bartender|barman|barman:cocktail,caffè,bancone,shaker,pub,ubriaco,confidenze,mancia
-contadino|farmer|fermier|granjero:trattore,campo,mucca,forcone,stivale,alba,raccolto,scarpe grosse cervello fino
-operaio|worker|ouvrier|obrero:fabbrica,casco,sciopero,turno,tuta,sindacato,Charlie Chaplin,cantiere
-muratore|bricklayer|maçon|albañil:mattone,cemento,cantiere,casco,cazzuola,tre porcellini,fischio,canottiera
-idraulico|plumber|plombier|fontanero:Super Mario,tubo,rubinetto,perdita,chiave inglese,bagno,introvabile,sifone
-elettricista|electrician|électricien|electricista:filo,scossa,lampadina,cortocircuito,interruttore,cacciavite,presa,nastro isolante
-meccanico|mechanic|mécanicien|mecánico:motore,olio,officina,automobile,chiave inglese,conto salato,Formula 1,calendario
-autista|driver|chauffeur|conductor:volante,autobus,limousine,patente,Lady Diana,Taxi Driver,strada,non parlare
-pilota|pilot|pilote|piloto:aereo,Top Gun,casco,occhiali da sole,turbolenza,cielo,Formula 1,annuncio
-marinaio|sailor|marin|marinero:mare,nodo,Popeye,ancora,porto,tatuaggio,una donna in ogni porto,Sindbad
-pescatore|fisherman|pêcheur|pescador:rete da pesca,amo,barca,pazienza,San Pietro,verme,stivale,alba
-cacciatore|hunter|chasseur|cazador:fucile,Bambi,cane,Cappuccetto Rosso,preda,bosco,trofeo,cinghiale
-macellaio|butcher|boucher|carnicero:carne,coltello,grembiule,sangue,bistecca,mucca,gancio,vegano
-panettiere|baker|boulanger|panadero:pane,notte,farina,forno,lievito,baguette,alba,profumo
-parrucchiere|hairdresser|coiffeur|peluquero:forbici,capelli,pettegolezzo,shampoo,specchio,phon,rivista,tinta
-sarto|tailor|tailleur|sastre:ago,filo,abito,metro,imperatore nudo,sette in un colpo,stoffa,su misura
-giardiniere|gardener|jardinier|jardinero:rosa,cesoie,siepe,erba,annaffiare,innaffiatoio,Edward mani di forbice,guanto
-giornalista|journalist|journaliste|periodista:notizia,intervista,Tintin,Clark Kent,scoop,microfono,fonte,edicola
-scrittore|writer|écrivain|escritor:libro,penna,Shining,blocco,romanzo,Nobel,macchina da scrivere,editore
-poeta|poet|poète|poeta:Dante,rima,Leopardi,amore,malinconia,alloro,verso,estinto
-pittore|painter|peintre|pintor:tela,Picasso,pennello,modella,tavolozza,Van Gogh,imbianchino,basco
-fotografo|photographer|photographe|fotógrafo:flash,matrimonio,modella,obiettivo,paparazzo,cheese,treppiede,rullino
-attore|actor|acteur|actor:Hollywood,Oscar,copione,teatro,Leonardo DiCaprio,red carpet,controfigura,maschera
-cantante|singer|chanteur|cantante:microfono,Sanremo,concerto,Adele,doccia,playback,karaoke,palco
-ballerina|dancer|danseuse|bailarina:tutù,punte,cigno,Carla Fracci,scarpe,Degas,Billy Elliot,carillon
-musicista|musician|musicien|músico:strumento,orchestra,Mozart,spartito,concerto,squattrinato,orecchio assoluto,strada
-scienziato|scientist|scientifique|científico:laboratorio,Einstein,esperimento,camice,microscopio,pazzo,Nobel,Frankenstein
-ingegnere|engineer|ingénieur|ingeniero:ponte,calcolo,Politecnico,progetto,Wolowitz,casco,matematica,Fantozzi,motore, architetto, numero, occhiali
-architetto|architect|architecte|arquitecto:progetto,Gaudí,Renzo Piano,occhiali tondi,nero,edificio,matita,plastico
-segretaria|secretary|secrétaire|secretaria:telefono,agenda,capo,appuntamento,tastiera,Bond,ufficio,tailleur
-postino|postman|facteur|cartero:lettera,cane,Troisi,bicicletta,suona due volte,pacco,campanello,Neruda
-commesso|shop assistant|vendeur|dependiente:negozio,cassa,cliente,sconto,taglia,scaffale,posso aiutarla,saldi
-prete|priest|prêtre|sacerdote:chiesa,messa,confessione,Don Matteo,tonaca,campana,esorcismo,celibato
-suora|nun|religieuse|monja:convento,velo,Sister Act,preghiera,scuola,Teresa di Calcutta,Lourdes,rosario
-papa|pope|pape|papa:Vaticano,bianco,fumata,San Pietro,Francesco,conclave,Avignone,balcone
-presidente|president|président|presidente:Casa Bianca,elezione,Lincoln,discorso,bandiera,Quirinale,scorta,mandato
-ministro|minister|ministre|ministro:governo,auto blu,parlamento,scandalo,dimissioni,Silly Walks,poltrona,economia
-politico|politician|homme politique|político:elezione,promessa,bugia,comizio,partito,talk show,corruzione,stretta di mano
-sindaco|mayor|maire|alcalde:città,fascia,matrimonio,elezione,buca per strada,Peppone,municipio,multa
-spia|spy|espion|espía:James Bond,segreto,Guerra Fredda,microfono nascosto,KGB,travestimento,binocolo,Mata Hari
-detective|detective|détective|detective:Sherlock Holmes,lente,delitto,Poirot,impermeabile,indizio,Conan,pipa
-astronauta|astronaut|astronaute|astronauta:luna,razzo,Armstrong,tuta,Houston,casco,gravità,Samantha Cristoforetti
-mago|magician|magicien|mago:coniglio,cilindro,bacchetta,Houdini,trucco,Merlino,carta,sparire
-pagliaccio|clown|clown|payaso:circo,naso rosso,IT,parrucca,palloncino,Joker,torta in faccia,Leoncavallo
-modella|model|mannequin|modelo:passerella,dieta,Naomi Campbell,rivista,Milano,tacco,alta,fotografo
-allenatore|coach|entraîneur|entrenador:panchina,tattica,spogliatoio,fischietto,Mourinho,lavagna,esonero,Pokémon
-arbitro|referee|arbitre|árbitro:fischietto,cartellino,VAR,insulti,rigore,cornuto,Collina,monetina
-calciatore|footballer|footballeur|futbolista:pallone,velina,milioni,tatuaggio,gol,figurina,scarpini,simulazione,maglia, stadio, Ferrari
-tassista|taxi driver|chauffeur de taxi|taxista:tassametro,aeroporto,New York,giallo,De Niro,traffico,chiacchiera,mancia
-veterinario|vet|vétérinaire|veterinario:cane,gatto,vaccino,collare elisabettiano,gabbia,animale,Dr. Dolittle,zecca
-farmacista|pharmacist|pharmacien|farmacéutico:ricetta,pillola,croce verde,camice,sciroppo,Breaking Bad,cerotto,laboratorio
-bibliotecario|librarian|bibliothécaire|bibliotecario:silenzio,libro,occhiali,scaffale,prestito,La Mummia,catalogo,polvere
-bagnino|lifeguard|maître-nageur|socorrista:Baywatch,spiaggia,fischietto,abbronzatura,salvagente,Rimini,annegare,costume rosso
-* vestirsi, moda, armadio, negozio, stoffa, taglia, stile, Milano
-vestito|dress|robe|vestido:donna,festa,gruccia,Marilyn Monroe,sartoria,estate,cerniera,elegante
-camicia|shirt|chemise|camisa:bottone,colletto,cravatta,ufficio,ferro da stiro,manica,hawaiana,forza
-maglietta|T-shirt|t-shirt|camiseta:cotone,estate,concerto,stampa,bagnata,scollo,calcio (sport),lavatrice
-maglione|sweater|pull|jersey:lana,inverno,Natale,nonna,pizzicare,collo alto,Norvegia,infeltrito
-pantaloni|trousers|pantalon|pantalones:gamba,tasca,cintura,cerniera,jeans,piega,Obelix,uomo
-jeans|jeans|jean|vaqueros:Levi's,strappo,blu,cowboy,Genova,tasca,America,denim
-gonna|skirt|jupe|falda:Scozia,vento,gamba,minigonna,hula,scuola,pieghe,flamenco
-giacca|jacket|veste|chaqueta:cravatta,pelle,bottone,ufficio,tasca,Fonzie,gruccia,Michael Jackson
-cappotto|coat|manteau|abrigo:inverno,lana,freddo,attaccapanni,Matrix,Gogol,lungo,bottone
-cappello|hat|chapeau|sombrero:testa,cilindro,sole,Indiana Jones,cowboy,Magritte,mago,vento
-sciarpa|scarf|écharpe|bufanda:collo,tifoso,lana,freddo,Harry Potter,uncinetto,stadio,Isadora Duncan
-guanto|glove|gant|guante:mano,portiere (sport),freddo,pugile,ladro,O.J. Simpson,chirurgo,sfida a duello
-scarpa|shoe|chaussure|zapato:Cenerentola,laccio,tacco,piede,numero,suola,vetrina,Sex and the City
-stivale|boot|botte|bota:Italia,gatto,cowboy,pioggia,pelle,militare,fango,neve
-calzino|sock|chaussette|calcetín:spaiato,buco,lavatrice,piede,Dobby,sandali,puzza,Befana
-cravatta|tie|cravate|corbata:nodo,ufficio,festa del papà,camicia,Fantozzi,colloquio,seta,mafia
-cintura|belt|ceinture|cinturón:pantaloni,karate,buco,fibbia,Orione,sicurezza,castità,cuoio
-borsa|handbag|sac à main|bolso:rossetto,Louis Vuitton,donna,disordine,Mary Poppins,tracolla,scippo,pelle
-zaino|backpack|sac à dos|mochila:scuola,montagna,spalla,libro,Interrail,cerniera,merenda,Invicta
-portafoglio|wallet|portefeuille|cartera:soldi,tasca,ladro,carta di credito,pelle,vuoto,documento,compleanno
-occhiali|glasses|lunettes|gafas:occhio,lente,Harry Potter,vista,ottico,Clark Kent,sole,secchione
-anello|ring|bague|anillo:Frodo,dito,matrimonio,diamante,Saturno,proposta,oro,Gollum
-collana|necklace|collier|collar:perla,collo,oro,Titanic,Hawaii,gioielli,rapper,macaroni
-orecchino|earring|boucle d'oreille|pendiente:buco,Vermeer,orecchio,pirata,perla,perduto,oro,cerchio
-costume da bagno|swimsuit|maillot de bain|bañador:mare,piscina,bikini,estate,Borat,prova,crema solare,bagnino
-pigiama|pyjamas|pyjama|pijama:letto,sonno,righe,party,domenica,lockdown,ospedale,flanella
-mutande|underpants|slip|calzoncillos:elastico,Superman,intimità,Calvin Klein,Capodanno,cassetto,rosso,buco
-reggiseno|bra|soutien-gorge|sujetador:pizzo,gancio,Madonna,seno,femminismo,Friends,coppa,elastico
-bottone|button|bouton|botón:asola,ago,camicia,Coraline,merceria,perduto,Benjamin,rotondo
-tasca|pocket|poche|bolsillo:mano,chiave,buco,jeans,canguro,moneta,Doraemon,fazzoletto
-tacco|heel|talon|tacón:altezza,donna,Louboutin,Puglia,dolore,sampietrini,rumore,spillo
-uniforme|uniform|uniforme|uniforme:militare,scuola,polizia,bottoni dorati,Giappone,ordine,hostess,gradi
-trucco|makeup|maquillage|maquillaje:rossetto,specchio,mascara,pagliaccio,Kiss,youtuber,ragazza,struccante
-rossetto|lipstick|rouge à lèvres|pintalabios:labbra,bacio,rosso,specchio,colletto della camicia,Chanel,macchia,donna
-profumo|perfume|parfum|perfume:Chanel,naso,fiore,Francia,regalo,spruzzo,Süskind,polso
-* città, strada, edificio, gente, rumore, mappa, quartiere, centro
-città|city|ville|ciudad:traffico,sindaco,metropolitana,grattacielo,smog,Gotham,Batman,abitante
-strada|street|rue|calle:asfalto,traffico,semaforo,buca,Kerouac,marciapiede,Roma,indirizzo
-piazza|square|place|plaza:fontana,mercato,piccione,Navona,campanile,comizio,San Marco,monumento
-ponte|bridge|pont|puente:fiume,Londra,Avignone,Brooklyn,Rialto,troll,lucchetto,ingegnere
-parco|park|parc|parque:altalena,panchina,Jurassic,cane,jogging,anatra,New York,picnic
-marciapiede|sidewalk|trottoir|acera:pedone,cacca di cane,strada,gradino,Hollywood,bordo,passeggiata,parcheggio abusivo
-semaforo|traffic light|feu tricolore|semáforo:rosso,verde,incrocio,attesa,multa,lavavetri,giallo,automobile
-incrocio|crossroads|carrefour|cruce:semaforo,precedenza,diavolo,stop,incidente,quattro,scelta,vigile
-palazzo|building|immeuble|edificio:piano,ascensore,portinaio,facciata,condominio,architetto,cemento,altezza
-grattacielo|skyscraper|gratte-ciel|rascacielos:New York,King Kong,Dubai,vertigini,ascensore,vetro,Spider-Man,altezza
-torre|tower|tour|torre:Pisa,Eiffel,Rapunzel,scacchi,Babele,Sauron,castello,due
-castello|castle|château|castillo:re,fossato,Dracula,sabbia,Disney,Kafka,Loira,fantasma
-chiesa|church|église|iglesia:prete,campana,matrimonio,messa,altare,domenica,croce,silenzio
-cimitero|cemetery|cimetière|cementerio:tomba,fiore,novembre,zombie,silenzio,croce,fantasma,Père-Lachaise
-museo|museum|musée|museo:Louvre,quadro,dinosauro,guida,noia,gita scolastica,statua,custode
-teatro|theater|théâtre|teatro:sipario,palco,Shakespeare,attore,applauso,opera,maschera,Fantasma dell'Opera
-cinema|cinema|cinéma|cine:popcorn,film,buio,Hollywood,biglietto,Tarantino,primo bacio,schermo
-biblioteca|library|bibliothèque|biblioteca:silenzio,libro,Alessandria,studio,scaffale,prestito,tessera,Borges
-scuola|school|école|escuela:campanella,compito,lavagna,Hogwarts,zaino,insegnante,settembre,ricreazione
-università|university|université|universidad:laurea,esame,Harvard,Bologna,studente,aula,tesi,fuori corso
-ospedale|hospital|hôpital|hospital:medico,ambulanza,Grey's Anatomy,flebo,visita,corsia,operazione,neonato
-farmacia|pharmacy|pharmacie|farmacia:croce verde,aspirina,ricetta,cerotto,turno,preservativo,sciroppo,medicina
-banca|bank|banque|banco:soldi,rapina,cassaforte,mutuo,La casa di carta,sportello,conto,Svizzera
-ufficio postale|post office|bureau de poste|oficina de correos:lettera,coda,francobollo,pensione,numeretto,pacco,raccomandata,giallo
-negozio|shop|magasin|tienda:vetrina,saldi,cassa,commesso,orario,insegna,sacchetto,scontrino,camerino, regalo, furto
-supermercato|supermarket|supermarché|supermercado:carrello,cassa,sconto,scaffale,lista della spesa,codice a barre,coda,surgelato
-mercato|market|marché|mercado:bancarella,frutta,sabato,contrattare,pesce,urlo,Porta Portese,borsa valori
-ristorante|restaurant|restaurant|restaurante:cameriere,menù,prenotazione,conto,mancia,stella Michelin,appuntamento,Gordon Ramsay
-bar|café|café|bar:caffè,cornetto,bancone,aperitivo,Friends,anziani a carte,giornale,barista
-albergo|hotel|hôtel|hotel:reception,valigia,Shining,stella,Monopoli,chiave,colazione,Budapest
-stazione|train station|gare|estación:treno,binario,ritardo,valigia,Termini,tabellone,Hogwarts,addio,orologio, bacio, metropolitana
-aeroporto|airport|aéroport|aeropuerto:aereo,passaporto,duty free,valigia,Tom Hanks,ritardo,metal detector,gate
-porto|harbor|port|puerto:nave,mare,Genova,gru,marinaio,container,faro,Marsiglia
-fabbrica|factory|usine|fábrica:operaio,fumo,Willy Wonka,catena di montaggio,sciopero,macchina,rumore,turno
-ufficio|office|bureau|oficina:scrivania,computer,riunione,Fantozzi,stampante,pausa caffè,capo,badge
-prigione|prison|prison|prisión:sbarre,Alcatraz,ladro,evasione,Monopoli,ora d'aria,saponetta,lima nella torta
-tribunale|court|tribunal|tribunal:giudice,toga,avvocato,testimone,processo,martelletto,sentenza,Forum
-fattoria|farm|ferme|granja:mucca,Orwell,contadino,gallina,ia ia oh,uovo,trattore,letame
-stadio|stadium|stade|estadio:tifoso,pallone,San Siro,concerto,coro,curva,domenica,riflettori
-palestra|gym|salle de sport|gimnasio:muscolo,peso,sudore,abbonamento,gennaio,proteina,specchio,Rocky
-piscina|swimming pool|piscine|piscina:cloro,cuffia,trampolino,estate,Phelps,bagnino,ricchi,pipì
-discoteca|nightclub|boîte de nuit|discoteca:ballare,buttafuori,Travolta,luci,Ibiza,sabato sera,alcol,DJ
-zoo|zoo|zoo|zoo:gabbia,leone,Madagascar,scimmia,elefante,gita scolastica,noccioline,Berlino
-circo|circus|cirque|circo:pagliaccio,tendone,leone,acrobata,Moira Orfei,trapezio,domatore,Dumbo
-fontana|fountain|fontaine|fuente:Trevi,moneta,acqua,Anita Ekberg,piccione,Bernini,piazza,desiderio
-statua|statue|statue|estatua:marmo,David,Libertà,piccione,Medusa,scultore,museo,immobile
-monumento|monument|monument|monumento:turista,storia,Colosseo,fotografia,piazza,cartolina,eroe,visita
-faro|lighthouse|phare|faro:luce,mare,scogli,nave,Virginia Woolf,isolamento,Alessandria,tempesta
-villaggio|village|village|pueblo:campagna,piccolo,Puffi,Asterix,campanile,pettegolezzo,turistico,tribù
-campagna|countryside|campagne|campo:trattore,verde,contadino,silenzio,mucca,topo,letame,weekend
-quartiere|neighborhood|quartier|barrio:Spider-Man,Bronx,vicino,Latino,panettiere,periferia,parrocchia,confine
-ambasciata|embassy|ambassade|embajada:bandiera,visto,Assange,diplomatico,passaporto,straniero,Ferrero Rocher,spia
-* viaggio, trasporto, motore, strada, velocità, partenza, passeggero, biglietto
-automobile|car|voiture|coche:volante,Ferrari,benzina,patente,traffico,ruota,Cars,parcheggio
-bicicletta|bicycle|vélo|bicicleta:pedale,catena,casco,Olanda,E.T.,Giro d'Italia,due ruote,campanello
-moto|motorcycle|moto|moto:casco,Valentino Rossi,Harley-Davidson,vento,due ruote,pelle,impennata,Ducati
-autobus|bus|bus|autobús:fermata,autista,Speed,controllore,sudore,abbonamento,scuola,ritardo
-treno|train|train|tren:binario,ritardo,stazione,Agatha Christie,Harry Potter,finestrino,controllore,galleria
-aereo|airplane|avion|avión:ala,pilota,nuvola,hostess,Wright,turbolenza,aeroporto,Lost
-nave|ship|bateau|barco:mare,Titanic,capitano,ancora,crociera,porto,pirata,iceberg
-barca|rowing boat|barque|barca:remo,lago,vela,Caronte,pescatore,due,Venezia,Noè
-metropolitana|subway|métro|metro:sotterraneo,Londra,ora di punta,linea,tornello,topo,musicista,Zazie
-taxi|taxi|taxi|taxi:giallo,New York,tassametro,aeroporto,fischio,De Niro,autista,mancia
-camion|truck|camion|camión:rimorchio,autogrill,autostrada,Bud Spencer,merce,clacson,calendario,Optimus Prime
-elicottero|helicopter|hélicoptère|helicóptero:elica,rumore,salvataggio,Leonardo da Vinci,Kobe Bryant,Vietnam,tetto,presidente
-razzo|rocket|fusée|cohete:spazio,NASA,luna,Elon Musk,conto alla rovescia,astronauta,Tintin,fumo
-ambulanza|ambulance|ambulance|ambulancia:sirena,ospedale,incidente,barella,118,corsia d'emergenza,infermiere,scritta al contrario
-trattore|tractor|tracteur|tractor:contadino,campo,ruota,lento,fango,protesta,aratro,fieno
-ruota|wheel|roue|rueda:gomma,criceto,fortuna,rotondo,invenzione,panoramica,scorta,mulino
-volante|steering wheel|volant|volante:mani,autista,clacson,Formula 1,curva,automobile,airbag,rotondo
-freno|brake|frein|freno:pedale,stop,ruota,emergenza,bicicletta,pastiglia,discesa,semaforo
-benzina|petrol|essence|gasolina:distributore,prezzo,automobile,petrolio,odore,incendio,Mad Max,tanica
-patente|driving licence|permis de conduire|carnet de conducir:esame,diciotto anni,fototessera,foglio rosa,polizia,punti,automobile,alcol
-autostrada|highway|autoroute|autopista:casello,autogrill,AC/DC,sorpasso,corsia,limite,coda,Ferragosto
-galleria|tunnel|tunnel|túnel:buio,montagna,treno,Monte Bianco,luce in fondo,Manica,eco,talpa
-parcheggio|parking lot|parking|aparcamiento:multa,strisce,automobile,disco orario,manovra,supermercato,parchimetro,introvabile
-incidente|accident|accident|accidente:ambulanza,assicurazione,frenata,polizia,vetro rotto,Lady Diana,testimone,constatazione
-traffico|traffic|circulation|tráfico:clacson,semaforo,smog,ora di punta,coda,nervosismo,vigile,Roma
-valigia|suitcase|valise|maleta:vacanza,rotelle,smarrita,vestito,albergo,sedersi sopra,Pulp Fiction,peso
-passaporto|passport|passeport|pasaporte:frontiera,fototessera,timbro,dogana,cittadinanza,straniero,aeroporto,documento
-biglietto|ticket|billet|entrada:controllore,concerto,teatro,Willy Wonka,lotteria,coda,strappare,ingresso
-mappa|map|carte|mapa:tesoro,X,Google,orientamento,turista,bussola,pirata,Malandrino
-bussola|compass|boussole|brújula:nord,ago,magnete,Jack Sparrow,marinaio,orientamento,scout,oro
-vacanza|holiday|vacances|vacaciones:mare,valigia,agosto,albergo,cartolina,relax,Griswold,ferie
-viaggio|journey|voyage|viaje:Ulisse,mappa,zaino,aereo,Jules Verne,avventura,Marco Polo,partenza
-frontiera|border|frontière|frontera:muro,passaporto,dogana,Messico,filo spinato,nazione,guardia,contrabbando
-tenda da campeggio|tent|tente|tienda de campaña:zaino,picchetti,sacco a pelo,zanzara,scout,circo,montagna,Decathlon
-campeggio|camping|camping|camping:roulotte,fuoco,zanzara,doccia comune,marshmallow,torcia,natura,Germania
-cartolina|postcard|carte postale|postal:francobollo,saluti,turista,mare,edicola,vacanza,collezione,nostalgia
-souvenir|souvenir|souvenir|recuerdo:calamita,palla di neve,turista,ricordo,Torre Eiffel,Cina,polvere,portachiavi
-* natura, paesaggio, passeggiata, geografia, ambiente, fotografia, avventura, terra
-mare|sea|mer|mar:onda,sale,pesce,spiaggia,blu,barca,estate,Mosè
-oceano|ocean|océan|océano:Pacifico,balena,profondità,squalo,Vaiana,isola,continente,onda
-spiaggia|beach|plage|playa:sabbia,ombrellone,mare,Baywatch,bikini,castello,conchiglia,sole
-isola|island|île|isla:Robinson Crusoe,Sicilia,mare,palma,naufrago,Lost,tesoro,famosi
-fiume|river|rivière|río:ponte,Po,Nilo,corrente,argine,pesce,canoa,piena
-lago|lake|lac|lago:Garda,Loch Ness,cigno,barca,calma,ghiacciato,Como,Svizzera
-montagna|mountain|montagne|montaña:neve,sci,Everest,Heidi,vetta,Maometto,altitudine,rifugio
-collina|hill|colline|colina:Toscana,verde,Beverly Hills,Roma,Teletubbies,vigna,Hobbit,dolce salita
-bosco|forest|forêt|bosque:albero,lupo,fungo,Cappuccetto Rosso,Robin Hood,scoiattolo,buio,elfo
-giungla|jungle|jungle|selva:Tarzan,Mowgli,scimmia,liana,serpente,Amazzonia,Jumanji,tigre
-deserto|desert|désert|desierto:sabbia,cammello,Sahara,oasi,miraggio,sete,Lawrence d'Arabia,cactus
-sabbia|sand|sable|arena:spiaggia,castello,deserto,clessidra,secchio,scarpa,vetro,granello
-onda|wave|vague|ola:surf,mare,Hokusai,tsunami,capelli,stadio,schiuma,radio
-vulcano|volcano|volcan|volcán:Vesuvio,lava,Pompei,Etna,eruzione,cenere,cratere,Islanda
-grotta|cave|grotte|cueva:pipistrello,preistoria,Lascaux,Batman,buio,Lourdes,stalattite,Platone
-cascata|waterfall|cascade|cascada:Niagara,acqua,rumore,arcobaleno,Marmore,salto,Iguazú,doccia,canoa, rana, fotografia
-valle|valley|vallée|valle:fiume,montagna,Aosta,verde,Silicon,Loira,eco,lacrime
-campo|field|champ|campo de cultivo:grano,contadino,calcio (sport),trattore,papavero,spaventapasseri,battaglia,Il gladiatore
-pietra|stone|pierre|piedra:Rolling Stones,scolpire,filosofale,muro,duro,Medusa,Stonehenge,preistoria,ghiaia, statua, rene
-roccia|rock|rocher|roca:montagna,arrampicata,duro,Dwayne Johnson,scoglio,Prometeo,geologo,Uluru
-ferro|iron metal|fer|hierro:ruggine,magnete,martello,cavallo,Tony Stark,spinaci,Torre Eiffel,età
-oro|gold|or|oro:medaglia,anello,Re Mida,lingotto,miniera,pirata,giallo,Klondike
-argento|silver|argent|plata:secondo posto,lupo mannaro,moneta,posata,Argentina,grigio,proiettile,luna
-diamante|diamond|diamant|diamante:anello,Marilyn Monroe,duro,Pantera Rosa,Africa,ladro,carbonio,baseball
-legno|wood|bois|madera:Pinocchio,falegname,albero,sega,fuoco,tarlo,tavolo,Ikea
-carbone|coal|charbon|carbón:Befana,miniera,treno,nero,griglia,inquinamento,diamante,Mary Poppins
-petrolio|petroleum|pétrole|petróleo:Arabia Saudita,benzina,nero,Dallas,barile,guerra,plastica,trivella
-fango|mud|boue|barro:maiale,pioggia,stivale,terme,Glastonbury,Peppa Pig,macchia,scivolare
-polvere|dust|poussière|polvo:starnuto,scopa,allergia,soffitta,stella,mobile,acaro,cenere
-* natura, giardino, primavera, foglia, terra, radice, botanica, verde
-albero|tree|arbre|árbol:foglia,Natale,ramo,Newton,genealogia,radice,ombra,scoiattolo
-fiore|flower|fleur|flor:petalo,ape,primavera,profumo,San Valentino,vaso,nome di donna,allergia
-rosa|rose|rose|rosa:spina,rosso,amore,La bella e la bestia,Titanic,petalo,Piccolo Principe,San Valentino
-erba|grass|herbe|hierba:verde,mucca,tagliaerba,campo,Wimbledon,rugiada,Bob Marley,vicino
-foglia|leaf|feuille|hoja:autunno,albero,Adamo,verde,Canada,tè,vento,rastrello
-ramo|branch|branche|rama:albero,uccello,ulivo,nido,scimmia,sega,foglia,lago di Como
-radice|root|racine|raíz:albero,terra,carota,quadrato,dente,origine,profondità,zenzero,numero, capelli, barbabietola
-seme|seed|graine|semilla:pianta,terra,uccello,girasole,frutto,carta,contadino,inizio
-pianta|plant|plante|planta:vaso,acqua,clorofilla,annaffiare,La piccola bottega degli orrori,balcone,ossigeno,medicinale
-foresta pluviale|rainforest|forêt tropicale|selva tropical:Amazzonia,umidità,scimmia,polmone,tribù,rana velenosa,deforestazione,Sting
-girasole|sunflower|tournesol|girasol:Van Gogh,giallo,sole,seme,olio,campo,alto,Ucraina
-grano|wheat|blé|trigo:farina,campo,Il gladiatore,spiga,pane,giallo,estate,mulino
-prato|meadow|pré|prado:picnic,mucca,erba,margherita,coperta,pecora,Heidi,Windows XP
-* cielo, meteo, natura, stagione, previsioni, temperatura, clima, aria
-sole|sun|soleil|sol:giallo,stella,estate,crema solare,Icaro,tramonto,abbronzatura,caldo
-luna|moon|lune|luna:notte,Armstrong,lupo mannaro,marea,miele,Pink Floyd,formaggio,cratere
-stella|star|étoile|estrella:notte,Hollywood,comete,desiderio,Natale,mare,astronomo,cinque punte
-cielo|sky|ciel|cielo:blu,nuvola,aereo,uccello,paradiso,infinito,limite,angelo
-nuvola|cloud|nuage|nube:pioggia,bianco,forma,cielo,Heidi,backup,ovatta,Goku
-pioggia|rain|pluie|lluvia:ombrello,Gene Kelly,pozzanghera,Londra,novembre,arcobaleno,danza,bagnato
-neve|snow|neige|nieve:bianco,sci,pupazzo,Natale,Olaf,freddo,palla,slitta
-vento|wind|vent|viento:aquilone,vela,ombrello,Via col vento,mulino,Bora,capelli,Eolo
-tempesta|storm|tempête|tormenta:fulmine,mare,Shakespeare,vento,onda,nave,Thor,calma
-fulmine|lightning|éclair|rayo:Zeus,Harry Potter,tuono,elettricità,Bolt,Franklin,tempesta,Flash
-tuono|thunder|tonnerre|trueno:fulmine,rumore,Thor,paura,temporale,cane sotto il letto,eco,Imagine Dragons
-arcobaleno|rainbow|arc-en-ciel|arcoíris:sette,pioggia,pentola d'oro,colore,pace,Dorothy,sole,Rihanna
-nebbia|fog|brouillard|niebla:Milano,Londra,grigio,fari,Stephen King,Pianura Padana,mistero,visibilità
-tramonto|sunset|coucher de soleil|atardecer:romantico,arancione,sole,spiaggia,Piccolo Principe,cowboy,Instagram,sera
-alba|sunrise|lever du soleil|amanecer:gallo,mattina,rosa,sole,inizio,vampiro,discoteca,Spartani
-terremoto|earthquake|tremblement de terre|terremoto:Richter,macerie,faglia,Giappone,tremare,L'Aquila,San Francisco,sfollati
-fuoco|fire|feu|fuego:calore,pompiere,fumo,Prometeo,accendino,drago,camino,preistoria
-fumo|smoke|fumée|humo:sigaretta,fuoco,indiani,camino,polmone,nebbia,Vaticano,allarme
-ombra|shadow|ombre|sombra:Peter Pan,sole,albero,nero,estate,forma,Platone,teatro cinese
-luce|light|lumière|luz:lampadina,sole,velocità,interruttore,tunnel,Dio,candela,bolletta
-buio|darkness|obscurité|oscuridad:notte,paura,torcia,cinema,mostro,Darth Vader,blackout,gatto
-caldo|heat|chaleur|calor:estate,sudore,ventilatore,sole,sauna,luglio,deserto,ventaglio
-freddo|cold|froid|frío:inverno,brivido,cappotto,neve,Siberia,frigorifero,pinguino,raffreddore
-estate|summer|été|verano:mare,sole,gelato,zanzara,vacanza,Olivia Newton-John,Ferragosto,Vivaldi
-inverno|winter|hiver|invierno:neve,freddo,Natale,sci,letargo,Il trono di spade,cappotto,Vivaldi
-primavera|spring|printemps|primavera:fiore,rondine,allergia,Botticelli,marzo,Praga,ape,Vivaldi
-autunno|autumn|automne|otoño:foglia,castagna,pioggia,arancione,malinconia,vendemmia,scuola,Vivaldi
-aria|air|air|aire:respiro,ossigeno,palloncino,montagna,vento,invisibile,Michael Jordan,inquinamento
-spazio|space|espace|espacio:astronauta,buco nero,Star Wars,razzo,infinito,silenzio,NASA,alieno
-pianeta|planet|planète|planeta:Marte,Saturno,orbita,Terra,Piccolo Principe,Plutone,scimmie,telescopio
-* tempo, calendario, giorno, appuntamento, orologio, vita, passato, futuro
-tempo|time|temps|tiempo:orologio,clessidra,Einstein,denaro,ritardo,DeLorean,ruga,guarigione
-giorno|day|jour|día:sole,ventiquattro,calendario,marmotta,notte,settimana,agenda,luce,lavoro, caffè, ventiquattro, gallo
-notte|night|nuit|noche:luna,sonno,buio,Van Gogh,stella,civetta,discoteca,Sheherazade
-mattina|morning|matin|mañana:caffè,sveglia,gallo,colazione,alba,oro in bocca,giornale,doccia
-sera|evening|soir|tarde-noche:cena,tramonto,televisione,aperitivo,abito,pigiama,Maria De Filippi,stanchezza
-settimana|week|semaine|semana:sette,lunedì,weekend,calendario,santa,ufficio,programma,bianca,lista, corso, vacanza, Dio
-mese|month|mois|mes:trenta,affitto,stipendio,calendario,luna,febbraio,dodici,oroscopo
-anno|year|année|año:compleanno,365,Capodanno,bisestile,calendario,zodiaco,luce,scuola,gennaio, candela, dodici mesi
-secolo|century|siècle|siglo:cento,storia,Hugo,romano,passato,XXI,Novecento,vecchio,Medioevo, anziano, Victor Hugo, museo
-ora|hour|heure|hora:sessanta,lancetta,legale,minuto,punta,parcheggio,lezione,ritardo
-minuto|minute|minute|minuto:sessanta,secondo,microonde,recupero,Andy Warhol,orologio,ritardo,silenzio
-momento|moment|moment|momento:attimo,Polaroid,giusto,attesa,presente,ricordo,adesso,Faust
-data|date|date|fecha:calendario,compleanno,scadenza,storia,agenda,numero,1492,documento,matrimonio, Colombo, agenda
-compleanno|birthday|anniversaire|cumpleaños:torta,candela,regalo,palloncino,festa,auguri,ruga,sorpresa
-Natale|Christmas|Noël|Navidad:albero,regalo,Gesù,panettone,dicembre,Mamma ho perso l'aereo,renna,Mariah Carey
-Pasqua|Easter|Pâques|Pascua:uovo,agnello,coniglio,colomba,cioccolato,risurrezione,primavera,lunedì
-festa|party|fête|fiesta:musica,palloncino,ballare,invito,alcol,Grande Gatsby,sabato sera,coriandoli
-fine settimana|weekend|week-end|fin de semana:sabato,riposo,The Weeknd,discoteca,gita,lunedì,venerdì,divano
-domani|tomorrow|lendemain|mañana (día):pigrizia,futuro,promessa,Rossella O'Hara,dieta,oggi,sole,rimandare
-passato|past|passé|pasado:storia,ricordo,nostalgia,DeLorean,museo,fotografia,verbo,ex
-futuro|future|avenir|futuro:robot,sfera di cristallo,Marty McFly,oroscopo,sogno,incertezza,fantascienza,verbo
-infanzia|childhood|enfance|infancia:gioco,nostalgia,scuola,cartone animato,nonna,album,innocenza,merenda
-età|age|âge|edad:candela,ruga,carta d'identità,bugia,ghiaccio,pensione,numero,Medioevo
-calendario|calendar|calendrier|calendario:mese,avvento,santo,Maya,modella,muro,camionista,domenica
-* scuola, studio, compito, zaino, classe, insegnante, esame, sapere
-libro|book|livre|libro:pagina,scrittore,biblioteca,copertina,Harry Potter,lettura,segnalibro,Gutenberg
-quaderno|notebook|cahier|cuaderno:righe,penna,quadretti,copertina,appunti,spirale,elementari,calligrafia
-penna|pen|stylo|bolígrafo:inchiostro,firma,Bic,taschino,blu,spada,scrittore,tappo
-matita|pencil|crayon|lápiz:gomma,temperino,disegno,legno,Ikea,grafite,John Wick,punta
-foglio|sheet of paper|feuille de papier|hoja de papel:bianco,stampante,origami,A4,aeroplanino,albero,appunti,taglio
-pagina|page|page|página:libro,numero,angolo piegato,voltare,Google,giornale,bianca,capitolo
-lavagna|blackboard|tableau noir|pizarra:gesso,Bart Simpson,cancellino,interrogazione,nero,matematica,unghia,Einstein
-gomma|eraser|gomme|goma de borrar:matita,errore,cancellare,briciola,astuccio,rosa,cattivo odore,disegno
-forbici|scissors|ciseaux|tijeras:tagliare,carta,parrucchiere,sasso,Edward,sarto,punta arrotondata,due lame
-righello|ruler|règle|regla:centimetro,linea,geometria,retta,trenta,plastica,suora severa,misura
-colla|glue|colle|pegamento:appiccicoso,carta,riparare,cavallo,Attak,figurina,bastoncino,slime
-lezione|lesson|leçon|lección:noia,campanella,Piaget,appunti,guida,pianoforte,vita,Socrate
-esame|exam|examen|examen:ansia,voto,università,patente,maturità,bocciatura,notte prima,suggerimento
-voto|grade|note|nota:dieci,pagella,insufficienza,registro,premio,delusione,genitori,Fonzie
-domanda|question|question|pregunta:risposta,punto interrogativo,quiz,curiosità,Amleto,bambino,polizia,Google
-risposta|answer|réponse|respuesta:domanda,quiz,42,Gerry Scotti,soluzione,eco,silenzio,dizionario
-parola|word|mot|palabra:dizionario,Scarabeo,lettera,promessa,magica,cruciverba,silenzio,bocca
-lettera|letter|lettre|carta:busta,francobollo,postino,amore,alfabeto,Hogwarts,Babbo Natale,scarlatta
-frase|sentence|phrase|frase:verbo,punto,Baci Perugina,grammatica,parola,tatuaggio,celebre,soggetto
-storia|history|histoire|historia:passato,Napoleone,guerra,data,Romani,Clio,bugia del bambino,museo
-geografia|geography|géographie|geografía:mappa,capitale,fiume,atlante,mondo,bandiera,montagna,nomi cose città
-matematica|mathematics|mathématiques|matemáticas:numero,Pitagora,calcolatrice,equazione,odio,Archimede,Beautiful Mind,quattro
-scienza|science|science|ciencia:laboratorio,Galileo,esperimento,microscopio,Nobel,fantascienza,teoria,Frankenstein
-arte|art|art|arte:museo,Leonardo da Vinci,pennello,Rinascimento,banana con nastro adesivo,bellezza,Banksy,statua
-numero|number|nombre|número:matematica,tredici,Pitagora,telefono,lotteria,maglia,Fibonacci,infinito
-alfabeto|alphabet|alphabet|alfabeto:lettera,ABC,ventisei,Morse,Grecia,elementari,ordine,Ouija
-dizionario|dictionary|dictionnaire|diccionario:parola,lingua,Zingarelli,significato,pesante,sinonimo,traduzione,Scarabeo
-linguaggio|language|langage|lenguaje:parola,traduzione,grammatica,Babele,gesti,Duolingo,madrelingua,emoji
-* tecnologia, elettricità, schermo, batteria, pulsante, internet, invenzione, futuro
-telefono|phone|téléphone|teléfono:chiamata,numero,iPhone,E.T.,cornetta,suoneria,Meucci,messaggio
-computer|computer|ordinateur|ordenador:tastiera,Bill Gates,virus,mouse,ufficio,programma,scacchi,gatto sulla tastiera
-televisione|television|télévision|televisión:telecomando,divano,telegiornale,pubblicità,canale,Netflix,antenna,Poltergeist
-radio|radio|radio|radio:musica,Marconi,automobile,frequenza,Queen,notizia,antenna,onda
-tastiera|keyboard|clavier|teclado:lettera,dito,computer,QWERTY,pianoforte,briciola,password,hacker
-schermo|screen|écran|pantalla:cinema,vetro,crepa,luce blu,telefono,pixel,Netflix,crema solare
-macchina fotografica|camera|appareil photo|cámara de fotos:flash,obiettivo,Kodak,turista,sorriso,rullino,treppiede,paparazzo
-fotografia|photograph|photo|fotografía:album,cornice,ricordo,selfie,cheese,Instagram,matrimonio,flash
-robot|robot|robot|robot:metallo,Asimov,WALL-E,Terminator,intelligenza,Giappone,aspirapolvere,captcha
-internet|internet|internet|internet:Google,wifi,gattini,password,sito,social network,pirata,video
-messaggio|message|message|mensaje:WhatsApp,bottiglia,spunta blu,telefono,Morse,piccione,emoji,segreteria
-password|password|mot de passe|contraseña:segreto,123456,dimenticare,asterisco,Alì Babà,hacker,data di nascita,accesso
-sito web|website|site web|sitio web:Google,browser,cookie,indirizzo,link,pagina,Amazon,pubblicità
-videogioco|video game|jeu vidéo|videojuego:Super Mario,joystick,PlayStation,Fortnite,adolescente,livello,Pac-Man,vite
-batteria|battery|pile|pila:Duracell,scarica,telecomando,polo,energia,coniglio rosa,caricatore,Volta
-macchina|machine|machine|máquina:ingranaggio,fabbrica,Turing,olio,caffè,tempo,rivoluzione industriale,robot
-motore|engine|moteur|motor:Ferrari,rombo,olio,pistone,meccanico,cavallo,cofano,ricerca
-satellite|satellite|satellite|satélite:orbita,Sputnik,GPS,luna,parabola,spazio,telefono,spia
-telecamera|video camera|caméra|videocámara:regista,film,sorveglianza,Grande Fratello,microfono,reality,ciak,candid
-microfono|microphone|micro|micrófono:cantante,Sanremo,voce,karaoke,discorso,fischio,podcast,Freddie Mercury
-cuffie|headphones|casque|auriculares:musica,orecchio,DJ,metropolitana,Bluetooth,isolamento,groviglio,gaming
-stampante|printer|imprimante|impresora:inchiostro,carta inceppata,ufficio,toner,odio,foglio,3D,colore
-telecomando|remote control|télécommande|mando a distancia:televisione,divano,batteria,zapping,litigio,canale,perduto,garage
-elettricità|electricity|électricité|electricidad:fulmine,scossa,bolletta,Tesla,filo,presa,blackout,Frankenstein,lampadina, anguilla, corrente
-energia|energy|énergie|energía:sole,Red Bull,nucleare,petrolio,Einstein,batteria,bambino,crisi
-filo|thread|fil|hilo:ago,Arianna,ragno,cucire,uncinetto,gatto,sarto,aquilone
-* cantiere, attrezzo, bricolage, cassetta degli attrezzi, riparare, metallo, artigiano, ferramenta
-martello|hammer|marteau|martillo:chiodo,Thor,falce,dito schiacciato,giudice,colpo,squalo,muro
-chiodo|metal nail|clou|clavo:martello,croce,quadro,fisso,fachiro,ruggine,gomma bucata,punta
-vite|screw|vis|tornillo:cacciavite,Ikea,Archimede,girare,filetto,bullone,trapano,occhiali
-cacciavite|screwdriver|tournevis|destornillador:vite,croce,Ikea,elettricista,girare,manico,Doctor Who,punta
-sega|saw|scie|sierra:legno,falegname,L'enigmista,mago,denti,tagliare,albero,prigione
-trapano|drill|perceuse|taladro:buco,rumore,dentista,muro,domenica mattina,vicino,punta,polvere
-ascia|axe|hache|hacha:legna,Shining,boia,pompiere,vichingo,albero,Gimli,tagliare
-pala|shovel|pelle|pala:buco,neve,tesoro,tomba,sabbia,cantiere,terra,pirata
-corda|rope|corde|cuerda:nodo,arrampicata,saltare,marinaio,cowboy,campana,tiro,legare
-catena|chain|chaîne|cadena:bicicletta,prigioniero,anello,cane,neve,fantasma,sant'Antonio,oro
-tubo|pipe|tuyau|tubo:idraulico,acqua,Super Mario,gas,perdita,YouTube,annaffiare,topo
-mattone|brick|brique|ladrillo:muro,rosso,LEGO,tre porcellini,Pink Floyd,muratore,Tetris,libro noioso
-cemento|concrete|béton|hormigón:grigio,betoniera,grattacielo,mafia,muro,duro,ponte,impronta
-vernice|paint|peinture|pintura:pennello,colore,imbianchino,muro,odore,fresca,panchina,rullo
-pennello|brush|pinceau|pincel:pittore,vernice,Cinghiale,trucco,setola,tela,barba,Bob Ross
-ago|needle|aiguille|aguja:pagliaio,filo,siringa,Bella Addormentata,sarta,agopuntura,cruna,tatuaggio
-torcia|flashlight|lampe torche|linterna:buio,batteria,campeggio,blackout,grotta,statua della Libertà,storia di paura,Olimpiadi
-accendino|lighter|briquet|mechero:sigaretta,fiamma,gas,concerto,Zippo,tasca,rubato,candela
-scatola|box|boîte|caja:trasloco,Pandora,scarpa,cioccolatini,cartone,gatto,sorpresa,Schrödinger
-sacco|sack|sac|saco:Babbo Natale,pugile,patata,pelo,farina,ladro,spazzatura,juta
-cestino|basket|panier|cesta:Cappuccetto Rosso,picnic,mela,bicicletta,carta,vimini,fungo,Yoghi
-barile|barrel|tonneau|barril:petrolio,vino,Donkey Kong,birra,Diogene,rum,Niagara,legno
-* musica, concerto, suono, orchestra, note, spartito, artista, palco
-musica|music|musique|música:cuffia,ballare,Mozart,Spotify,ritmo,strumento,radio,festa
-canzone|song|chanson|canción:ritornello,cantante,Sanremo,radio,amore,testo,karaoke,doccia
-chitarra|guitar|guitare|guitarra:corda,Jimi Hendrix,flamenco,falò,plettro,rock,elettrica,Coco
-pianoforte|piano|piano|piano:tasto,bianco e nero,Chopin,coda,Einaudi,sgabello,Beethoven,pesante
-violino|violin|violon|violín:Stradivari,archetto,Paganini,Einstein,Vivaldi,Titanic,mento,corda
-tamburo|drum|tambour|tambor:ritmo,bacchette,Ringo Starr,rumore,tribù,battaglia,Jumanji,rullo
-flauto|flute|flûte|flauta:Mozart,topo,Hamelin,soffio,scuola media,buco,Pan,serpente
-tromba|trumpet|trompette|trompeta:jazz,Louis Armstrong,ottone,Apocalisse,guance,esercito,sordina,Miles Davis
-campana|bell|cloche|campana:chiesa,Notre-Dame,domenica,mucca,matrimonio,bronzo,Hemingway,Pasqua
-fischio|whistle|sifflet|silbato:arbitro,treno,pecora,labbra,cane,vigile,gol,Morricone
-concerto|concert|concert|concierto:palco,Coldplay,biglietto,folla,San Siro,transenna,bis,accendino
-ballo|dance|danse|baile:tango,Cenerentola,discoteca,coppia,TikTok,valzer,piedi pestati,John Travolta
-suono|sound|son|sonido:orecchio,velocità,volume,onda,campana,eco,rumore,cassa
-rumore|noise|bruit|ruido:trapano,vicino,traffico,Shakespeare,tappi,bambino,fastidio,decibel
-silenzio|silence|silence|silencio:biblioteca,oro,agnello,notte,mimo,neve,imbarazzo,dito sulle labbra
-ritmo|rhythm|rythme|ritmo:tamburo,cuore,ballo,samba,piede,rap,metronomo,Brasile
-* divertimento, spettacolo, pubblico, storia, personaggio, sera, emozione, fantasia
-film|movie|film|película:popcorn,regista,Oscar,cinema,Netflix,attore,trailer,sottotitoli
-cartone animato|cartoon|dessin animé|dibujos animados:Disney,bambino,Topolino,Simpson,sabato mattina,colore,sigla,merenda
-fumetto|comic|bande dessinée|cómic:Topolino,Marvel,nuvoletta,edicola,Tex,vignetta,supereroe,manga
-romanzo|novel|roman|novela:scrittore,amore,capitolo,I promessi sposi,spiaggia,rosa,trama,giallo
-poesia|poem|poème|poema:rima,Leopardi,verso,imparare a memoria,amore,Ungaretti,Dante,cuore
-fiaba|fairy tale|conte de fées|cuento de hadas:c'era una volta,Grimm,principessa,lupo,morale,nonna,lieto fine,fata
-leggenda|legend|légende|leyenda:Artù,Atlantide,mito,Loch Ness,Will Smith,Zelda,mistero,anziano
-giornale|newspaper|journal|periódico:notizia,edicola,caffè,titolo,pesce,strillone,Gazzetta dello Sport,quarto potere
-rivista|magazine|magazine|revista:Vogue,parrucchiere,copertina,gossip,sala d'attesa,oroscopo,modella,cruciverba
-notizia|news|nouvelle|noticia:telegiornale,falsa,giornalista,urgente,buona,edizione straordinaria,Twitter,colpo di scena
-pubblicità|advertisement|publicité|publicidad:televisione,Coca-Cola,cartellone,interruzione,slogan,YouTube,persuasione,Mad Men
-spettacolo|show|spectacle|espectáculo:sipario,applauso,Truman,fuochi d'artificio,Broadway,luci,biglietto,Freddie Mercury,circo, teatro, mago
-gioco|game|jeu|juego:regola,dado,bambino,Monopoli,vincere,trono,calamaro,squadra
-giocattolo|toy|jouet|juguete:Toy Story,LEGO,Natale,bambola,rotto,soffitta,trenino,batteria non inclusa
-bambola|doll|poupée|muñeca:Barbie,Chucky,vudù,porcellana,vestito,Russia,capelli,Lars
-palla|ball|balle|pelota:rimbalzare,cane,tennis,rotondo,cannone,neve,Natale,bowling
-pallone|football|ballon|balón:calcio (sport),gol,Maradona,cuoio,cortile,parco,bucato,rigore
-carta da gioco|playing card|carte à jouer|naipe:asso,poker,briscola,cuore,Las Vegas,mago,mazzo,Regina di cuori
-dado|dice|dé|dado:sei,Giulio Cesare,Monopoli,fortuna,cubo,brodo,Yahtzee,lanciare
-scacchi|chess|échecs|ajedrez:re,Kasparov,cavallo,regina,strategia,La regina degli scacchi,morte,64
-puzzle|jigsaw puzzle|puzzle|rompecabezas:pezzo mancante,pazienza,mille,bordo,Ravensburger,cornice,tavolo,vecchi
-aquilone|kite|cerf-volant|cometa:vento,corda,Afghanistan,spiaggia,cielo,coda,Mary Poppins,volare
-altalena|swing|balançoire|columpio:parco,spinta,dondolare,bambino,catena,ginocchia sbucciate,umore,albero
-regalo|gift|cadeau|regalo:Natale,fiocco,compleanno,sorpresa,carta,riciclato,Babbo Natale,calzino
-palloncino|balloon|ballon de baudruche|globo:elio,compleanno,Up,Banksy,scoppiare,IT,filo,Nena
-scommessa|bet|pari|apuesta:cavallo,quota,vincere,Pascal,bookmaker,azzardo,fortuna,debito
-lotteria|lottery|loterie|lotería:numero,milionario,biglietto,fortuna,sogno,Capodanno,gratta e vinci,Napoli
-sogno|dream|rêve|sueño:Freud,letto,Martin Luther King,Inception,incubo,cassetto,volare,cuscino
-incubo|nightmare|cauchemar|pesadilla:Freddy Krueger,sudore,urlo,mostro,letto,cadere,Tim Burton,esame
-* sport, squadra, allenamento, competizione, vincere, tifoso, Olimpiadi, atleta
-sport|sport|sport|deporte:palestra,sudore,medaglia,pallone,salute,scarpe da ginnastica,doping,record
-squadra|team|équipe|equipo:maglia,capitano,allenatore,unione,undici,spogliatoio,A-Team,geometria
-partita|match|match|partido:novanta minuti,domenica,arbitro,birra,stadio,risultato,divano,fischio
-giocatore|player|joueur|jugador:maglia,numero,Ready Player One,panchina,contratto,infortunio,casinò,joystick
-gol|goal|but|gol:rete da calcio,portiere (sport),esultanza,urlo,rigore,VAR,punto,fuorigioco
-medaglia|medal|médaille|medalla:oro,podio,collo,inno,guerra,mordere,eroe,terzo posto
-gara|race|course|carrera:traguardo,velocità,cronometro,partenza,tartaruga,pistola,sudore,Formula 1
-premio|prize|prix|premio:Oscar,Nobel,busta,discorso,lotteria,coppa,produzione,applauso
-vittoria|victory|victoire|victoria:podio,Nike,coppa,due dita,esultanza,Churchill,trionfo,spumante
-sconfitta|defeat|défaite|derrota:Waterloo,lacrima,Caporetto,perdere,delusione,scusa,Napoleone,ultimo posto
-campione|champion|champion|campeón:Queen,coppa,medaglia,Rocky,cintura,podio,gratuito,Ali
-corsa|running|course à pied|carrera a pie:Forrest Gump,fiatone,maratona,scarpe da ginnastica,Bolt,parco,ladro,oro
-salto|jump|saut|salto:canguro,asta,Super Mario,trampolino,corda,rana,cavalletta,paracadute
-calcio|soccer|football|fútbol:pallone,rigore,Maradona,undici,stadio,fuorigioco,Mondiali,FIFA
-nuoto|swimming|natation|natación:piscina,cuffia,Phelps,stile libero,delfino,cloro,spalla,corsia
-sci|skiing|ski|esquí:neve,Tomba,montagna,settimana bianca,scarponi,slalom,seggiovia,gesso alla gamba
-tennis|tennis|tennis|tenis:racchetta,Federer,Wimbledon,rete da tennis,pallina gialla,Sinner,terra rossa,ace
-boxe|boxing|boxe|boxeo:guantoni,Rocky,ring,Ali,pugno,KO,paradenti,Tyson
-pugno|fist|poing|puño:boxe,mano chiusa,rissa,Bud Spencer,occhio nero,Tyson,tavolo,Hokuto
-* soldi, economia, lavoro, banca, contratto, burocrazia, numero, prezzo
-soldi|money|argent|dinero:portafoglio,banca,ricco,Paperone,felicità,ABBA,dollaro,mazzetta
-moneta|coin|pièce de monnaie|moneda:testa o croce,fontana di Trevi,euro,Super Mario,salvadanaio,metallo,Giuda,cambio
-banconota|banknote|billet de banque|billete:euro,falsario,carta,portafoglio,filigrana,Totò,bancomat,La casa di carta,Leonardo da Vinci, presidente, mancia, regina
-prezzo|price|prix|precio:sconto,etichetta,inflazione,cartellino,Iva Zanicchi,contrattare,zero,99 centesimi
-stipendio|salary|salaire|sueldo:fine mese,busta paga,aumento,capo,sciopero,tasse,affitto,calciatore
-tassa|tax|impôt|impuesto:Stato,evasione,Robin Hood,commercialista,IVA,Al Capone,morte,odio
-debito|debt|dette|deuda:mutuo,Grecia,Lannister,rata,banca,Squid Game,usuraio,pubblico
-conto|bill|addition|cuenta:cameriere,ristorante,dividere,scontrino,mancia,matematica,Dracula,sorpresa
-azienda|company|entreprise|empresa:capo,ufficio,fatturato,Apple,dipendente,logo,fallimento,riunione
-lavoro|job|travail|trabajo:stipendio,ufficio,colloquio,Jobs,curriculum,fatica,lunedì,repubblica
-riunione|meeting|réunion|reunión:Zoom,poteva essere una email,sbadiglio,tavolo,PowerPoint,capo,caffè,verbale
-cliente|customer|client|cliente:sempre ragione,negozio,cassa,recensione,avvocato,sconto,fedeltà,reclamo
-prodotto|product|produit|producto:scaffale,etichetta,marca,fabbrica,moltiplicazione,Amazon,scadenza,supermercato
-affare|deal|affaire|negocio:stretta di mano,Trump,sconto,firma,Wall Street,occasione,mercatino,diavolo
-contratto|contract|contrat|contrato:firma,clausola,avvocato,diavolo,penna,indeterminato,scadenza,Sirenetta
-firma|signature|signature|firma:penna,contratto,autografo,assegno,falsificare,documento,Zorro,scarabocchio
-documento|document|document|documento:carta d'identità,firma,fotocopia,archivio,PDF,passaporto,cartella,polizia
-ricco|rich person|riche|rico:Paperone,yacht,Bill Gates,villa,cammello nella cruna,maggiordomo,Dubai,caviale
-povero|poor person|pauvre|pobre:elemosina,Robin Hood,Cenerentola,strada,San Francesco,mensa,Oliver Twist,crisi
-crisi|crisis|crise|crisis:1929,economia,nervi,governo,coppia,Lehman Brothers,mezza età,astinenza
-borsa valori|stock market|bourse|bolsa de valores:Wall Street,azioni,toro,grafico,crollo,DiCaprio,rischio,Milano
-assicurazione|insurance|assurance|seguro:incidente,polizza,automobile,vita,truffa,agente,Gli Incredibili,grandine
-* governo, società, legge, Stato, storia, televisione, notizia, diritto
-paese|country|pays|país:bandiera,inno,confine,Alice,nazionale,mappa,presidente,capitale
-nazione|nation|nation|nación:bandiera,inno,ONU,popolo,Sei Nazioni,esercito,confine,patria,Italia, Francia, passaporto, calcio (sport)
-governo|government|gouvernement|gobierno:ministro,crisi,Palazzo Chigi,tasse,ladro,elezione,opposizione,caduta
-legge|law|loi|ley:giudice,Murphy,avvocato,tribunale,gravità,infrangere,Hammurabi,codice
-diritto|right|droit|derecho:costituzione,dovere,avvocato,donna,sciopero,voto,Beastie Boys,uguaglianza
-elezione|election|élection|elección:scheda,urna,matita,candidato,comizio,sondaggio,Trump,domenica
-politica|politics|politique|política:partito,destra e sinistra,parlamento,promessa,litigio a tavola,Aristotele,potere,corruzione
-partito|political party|parti|partido político:elezione,tessera,simbolo,comunista,comizio,segretario,parlamento,sinistra
-bandiera|flag|drapeau|bandera:colore,pirata,vento,luna,tricolore,scacchi,nazione,asta
-polizia|police|police|policía (cuerpo):sirena,manette,Sting,pistola,multa,ladro,distintivo,113
-esercito|army|armée|ejército:soldato,carro armato,terracotta,generale,mimetica,guerra,marcia,Napoleone
-guerra|war|guerre|guerra:pace,Tolstoj,soldato,bomba,Troia,trincea,Star Wars,mondiale
-pace|peace|paix|paz:colomba,guerra,John Lennon,hippie,Gandhi,Nobel,arcobaleno,ramo d'ulivo
-battaglia|battle|bataille|batalla:Waterloo,spada,navale,cuscino,esercito,Braveheart,Lepanto,generale
-rivoluzione|revolution|révolution|revolución:Francia,Che Guevara,ghigliottina,1789,Lenin,barricata,Copernico,industriale
-libertà|freedom|liberté|libertad:statua,New York,prigione,Mandela,uccello,William Wallace,Delacroix,farfalla
-giustizia|justice|justice|justicia:bilancia,tribunale,Batman,benda,giudice,Themis,spada,vendetta
-democrazia|democracy|démocratie|democracia:voto,Atene,dittatura,parlamento,popolo,elezione,Pericle,libertà
-potere|power|pouvoir|poder:trono,Spider-Man,anello,Machiavelli,presidente,soldi,Voldemort,corruzione
-sciopero|strike|grève|huelga:treno,venerdì,sindacato,operaio,Francia,piazza,fame,cartello
-crimine|crime|crime|crimen:prigione,CSI,ladro,Gotham,indizio,polizia,mafia,castigo
-omicidio|murder|meurtre|asesinato:arma,Cluedo,detective,sangue,movente,alibi,Agatha Christie,Orient Express
-rapina|robbery|braquage|atraco:banca,passamontagna,pistola,La casa di carta,ostaggio,Dalí,gioielleria,fuga
-pistola|gun|pistolet|pistola:proiettile,James Bond,cowboy,acqua,duello,polizia,roulette russa,grilletto
-fucile|rifle|fusil|fusil:cacciatore,cecchino,soldato,Cechov,Garibaldi,doppietta,safari,mirino
-spada|sword|épée|espada:Excalibur,cavaliere,Zorro,laser,duello,samurai,roccia,Damocle
-bomba|bomb|bombe|bomba:Hiroshima,esplosione,filo rosso,conto alla rovescia,Oppenheimer,calorie,artificieri,terrorista
-proiettile|bullet|balle de fusil|bala:pistola,Matrix,argento,foro,giubbotto,sceriffo,velocità,Kennedy
-arma|weapon|arme|arma:Cluedo,guerra,delitto,porto d'armi,duello,museo,polizia,letale
-* salute, medico, ospedale, paziente, corpo, paura, farmacia, guarigione
-malattia|illness|maladie|enfermedad:febbre,letto,virus,ospedale,Molière,medicina,contagio,certificato
-febbre|fever|fièvre|fiebre:termometro,trentotto,sudore,sabato sera,brivido,scuola saltata,aspirina,delirio
-raffreddore|cold (illness)|rhume|resfriado:naso,fazzoletto,starnuto,inverno,tosse,tisana,Rudolph,vitamina C
-tosse|cough|toux|tos:sciroppo,gola,fumatore,teatro,miele,notte,gomito,caramella
-dolore|pain|douleur|dolor:aspirina,ferita,urlo,dentista,parto,cuore spezzato,Leopardi,mignolo contro lo spigolo
-ferita|wound|blessure|herida:cerotto,sangue,sale,cicatrice,guerra,disinfettante,ginocchio,Harry Potter
-medicina|medicine|médicament|medicina:pillola,sciroppo,foglietto illustrativo,ricetta,amara,zucchero,Ippocrate,dose
-pillola|pill|pilule|pastilla:Matrix,acqua,blu,anticoncezionale,blister,dose,amara,Morpheus
-siringa|syringe|seringue|jeringuilla:ago,vaccino,paura,braccio,infermiere,sangue,Pulp Fiction,insulina
-vaccino|vaccine|vaccin|vacuna:Covid,braccio,ago,mucca,Pasteur,no vax,influenza,neonato
-virus|virus|virus|virus:Covid,computer,mascherina,contagio,influenza,laboratorio,Wuhan,zombie
-operazione|surgery|opération|operación:chirurgo,bisturi,anestesia,cicatrice,allegro chirurgo,sala,Grey's Anatomy,sangue
-allergia|allergy|allergie|alergia:primavera,polline,starnuto,arachide,gatto,polvere,prurito,occhi rossi
-cerotto|plaster|pansement|tirita:ferita,ginocchio,strappare,sangue,bambino,vescica,nicotina,disinfettante
-gravidanza|pregnancy|grossesse|embarazo:nove mesi,pancia,voglie,cicogna,test,nausea,ecografia,Juno
-nascita|birth|naissance|nacimiento:neonato,cicogna,Venere,ospedale,compleanno,cometa,fiocco,cordone
-morte|death|mort|muerte:falce,cimitero,Settimo sigillo,funerale,scheletro,nero,Venezia,Voldemort
-funerale|funeral|enterrement|funeral:bara,nero,fiore,lacrima,prete,cimitero,marcia,quattro matrimoni
-vita|life|vie|vida:morte,Benigni,nascita,DNA,respiro,cellula,Monty Python,linea della mano
-salute|health|santé|salud:mela,medico,brindisi,starnuto,sport,dieta,ferro,desiderio di Capodanno,vitamina, acqua, sonno, verdura
-sonno|sleep|sommeil|sueño (dormir):letto,Bella Addormentata,russare,pecora,cuscino,sbadiglio,otto ore,caffè
-dieta|diet|régime|dieta (alimentaria):bilancia,insalata,lunedì,mediterranea,fame,prova costume,calorie,Dukan
-sigaretta|cigarette|cigarette|cigarrillo:accendino,fumo,polmone,Marlboro,pausa,vizio,Humphrey Bogart,posacenere
-droga|drug|drogue|droga:Breaking Bad,Pablo Escobar,spacciatore,dipendenza,Trainspotting,cane antidroga,Amsterdam,overdose
-* emozione, sentimento, cuore, psicologo, persona, vita, poesia, canzone
-amore|love|amour|amor:San Valentino,bacio,Romeo,Cupido,farfalla,cieco,matrimonio,Beatles
-odio|hate|haine|odio:nemico,amore,rabbia,vendetta,guerra,social network,suocera,bullo
-felicità|happiness|bonheur|felicidad:sorriso,Al Bano e Romina,Will Smith,gelato,lacrima,soldi,ricerca,Pharrell Williams
-tristezza|sadness|tristesse|tristeza:lacrima,pioggia,Inside Out,gelato,blu,pagliaccio,addio,lunedì
-paura|fear|peur|miedo:buio,ragno,urlo,brivido,Halloween,fantasma,Dante,novanta
-rabbia|anger|colère|ira:Hulk,rosso,urlo,cane,pugno,Achille,peccato capitale,traffico
-gioia|joy|joie|alegría:sorriso,Beethoven,lacrima,Inside Out,esultanza,neonato,saltare,festa
-sorpresa|surprise|surprise|sorpresa:uovo di Pasqua,Kinder,compleanno,regalo,bocca aperta,festa,colpo di scena,scatola
-speranza|hope|espoir|esperanza:verde,ultima a morire,Pandora,Obama,Star Wars,naufrago,preghiera,luce
-sentimento|feeling|sentiment|sentimiento:cuore,amore,romanticismo,poeta,diario,nostalgia,Morris Albert,confuso,felicità, tristezza, lettera, gioia
-bacio|kiss|baiser|beso:labbra,Perugina,Klimt,rospo,vischio,Giuda,San Valentino,film
-abbraccio|hug|étreinte|abrazo:braccio,orso,amico,koala,gratis,addio,aeroporto,calore
-gelosia|jealousy|jalousie|celos:Otello,fidanzato,verde,telefono controllato,ex,tradimento,fratello minore,litigio
-vergogna|shame|honte|vergüenza:guancia rossa,foglia di fico,Game of Thrones,nascondersi,Cersei,errore,nudo,Adamo
-orgoglio|pride|fierté|orgullo:pregiudizio,leone,pavone,Jane Austen,peccato capitale,arcobaleno,medaglia,genitori
-coraggio|courage|courage|valor:leone,eroe,cane fifone,soldato,Don Abbondio,Ribelle,medaglia,paura
-solitudine|loneliness|solitude|soledad:Garcia Marquez,cent'anni,isola,gatto,Robinson Crusoe,vecchiaia,silenzio,Pausini
-amicizia|friendship|amitié|amistad:cane,braccialetto,Frodo e Sam,fiducia,segreto,Facebook,birra,per sempre
-ricordo|memory|souvenir (mémoire)|recuerdo (memoria):fotografia,elefante,nostalgia,Proust,Alzheimer,diario,infanzia,Dory
-fortuna|luck|chance|suerte:quadrifoglio,ruota,coccinella,tredici,ferro di cavallo,lotteria,Gastone,bendata
-sfortuna|bad luck|malchance|mala suerte:gatto nero,specchio rotto,diciassette,Paperino,scala,Fantozzi,sale,nuvola
-noia|boredom|ennui|aburrimiento:sbadiglio,Moravia,riunione,domenica pomeriggio,pioggia,orologio,lezione,Bart Simpson
-scherzo|joke|blague|broma:aprile,telefonata,risata,Amici miei,carnevale,cuscino rumoroso,Joker,amico
-risata|laugh|rire|risa:barzelletta,iena,solletico,Joker,comico,pancia,contagiosa,Stanlio e Ollio
-pianto|crying|pleurs|llanto:lacrima,neonato,cipolla,fazzoletto,film,Titanic,muro,coccodrillo
-urlo|scream|cri|grito:Munch,paura,Tarzan,Tardelli,stadio,film horror,gola,mercato
-stress|stress|stress|estrés:lavoro,esame,traffico,yoga,capelli bianchi,pallina antistress,scadenza,cortisolo
-fiducia|trust|confiance|confianza:amico,banca,governo,segreto,bugia,cadere all'indietro,stretta di mano,password
-* pensiero, filosofia, discorso, società, persona, mente, libro, vita
-idea|idea|idée|idea:lampadina,Platone,genio,invenzione,cervello,Eureka,Ikea,doccia
-pensiero|thought|pensée|pensamiento:Rodin,Cartesio,cervello,filosofo,nuvoletta,insonnia,viola,telepatia
-problema|problem|problème|problema:matematica,soluzione,Houston,compito,treno che parte alle nove,Fantozzi,telefono,stress
-soluzione|solution|solution|solución:problema,enigma,chimica,lente a contatto,Settimana Enigmistica,risposta,Sherlock Holmes,cubo di Rubik
-verità|truth|vérité|verdad:bugia,giuramento,tribunale,X-Files,nuda,Pinocchio,obbligo,Jim Carrey
-bugia|lie|mensonge|mentira:naso,Pinocchio,gambe corte,politico,poligrafo,curriculum,scusa,tradimento
-segreto|secret|secret|secreto:diario,spia,cassaforte,Pulcinella,sussurro,password,Victoria,tomba
-errore|mistake|erreur|error:gomma,matita rossa,404,scusa,umano,imparare,calcolo,arbitro
-scelta|choice|choix|elección (opción):bivio,Matrix,Sophie,menù,dubbio,moneta,Hercules,cavo rosso o blu
-motivo|reason|raison|motivo:perché,scusa,delitto,ragione,causa,melodia,ricorso,tappezzeria
-regola|rule|règle (norme)|regla (norma):arbitro,Fight Club,gioco,scuola,eccezione,infrangere,fuorigioco,cartello
-ordine|order|ordre|orden:armadio,alfabeto,generale,Marie Kondo,caos,ristorante,Amazon,Fenice
-caos|chaos|chaos|caos:disordine,farfalla,traffico,Joker,camera di un adolescente,universo,trasloco,greco antico
-cambiamento|change|changement|cambio:bruco,Obama,trasloco,Gattopardo,camaleonte,climatico,taglio di capelli,Bowie
-inizio|beginning|début|principio:alba,fine,via,Genesi,gennaio,prima pagina,Batman,seme
-fine|end|fin|fin:titoli di coda,morte,traguardo,The Doors,addio,punto,Apocalisse,inizio
-causa|cause|cause|causa:effetto,tribunale,avvocato,scintilla,domino,perché,ribelle senza,motivo
-risultato|result|résultat|resultado:partita,matematica,analisi del sangue,elezione,uguale,esame,totocalcio,somma
-esempio|example|exemple|ejemplo:dizionario,imitare,genitori,insegnante,modello,campione,matematica,caso
-differenza|difference|différence|diferencia:Settimana Enigmistica,sottrazione,gemello,resto,uguale,confronto,trova,raccolta
-progetto|project|projet|proyecto:architetto,Erasmus,Manhattan,scadenza,squadra,PowerPoint,futuro,strega di Blair
-piano|plan|plan|plan:strategia,B,A-Team,rapina,professore,mappa,vacanza,Marshall
-consiglio|advice|conseil|consejo:nonna,amico,oroscopo,non richiesto,psicologo,saggio,gratis,TripAdvisor
-aiuto|help|aide|ayuda:SOS,Beatles,112,urlo,mano,amico,volontario,supereroe
-promessa|promise|promesse|promesa:mignolo,politico,anello,matrimonio,marinaio,I promessi sposi,dito incrociato,Capodanno
-decisione|decision|décision|decisión:moneta,giudice,capo,bivio,dubbio,firma,arbitro,Ponzio Pilato
-opinione|opinion|avis|opinión:sondaggio,social network,suocera,talk show,recensione,litigio,voto,giornale
-esperienza|experience|expérience|experiencia:curriculum,colloquio,barba bianca,Jimi Hendrix,errore,viaggio,anziano,videogioco
-conoscenza|knowledge|connaissance|conocimiento:libro,mela,Adamo,scuola,Wikipedia,potere,Socrate,curiosità
-intelligenza|intelligence|intelligence|inteligencia:Einstein,artificiale,quoziente,ChatGPT,delfino,scacchi,volpe,secchione
-curiosità|curiosity|curiosité|curiosidad:gatto,bambino,serratura,Marte,Alice,scienziato,Pandora,vicino
-fantasia|imagination|imagination|imaginación:bambino,unicorno,Rodari,Disney,scrittore,sogno,SpongeBob,arcobaleno
-memoria|memory (mind)|mémoire|memoria:elefante,Memento,Dory,chiavetta USB,post-it,poesia,Alzheimer,gioco delle coppie
-attenzione|attention|attention|atención:cartello,cane,pavimento bagnato,insegnante,gradino,like,scossa,fragile
-dubbio|doubt|doute|duda:Amleto,Cartesio,punto interrogativo,bivio,San Tommaso,quiz,indizio,sopracciglio alzato
-possibilità|possibility|possibilité|posibilità:porta,probabilità,futuro,seconda,dado,scelta,lotteria,Eminem
-rischio|risk|risque|riesgo:casinò,Risiko,equilibrista,paracadute,assicurazione,azzardo,casco,borsa
-pericolo|danger|danger|peligro:cartello,teschio,squalo,alta tensione,burrone,rosso,Dangerous,coraggio
-successo|success|succès|éxito:fama,tappeto rosso,vittoria,scala,Hollywood,invidia,applauso,soldi
-obiettivo|goal (aim)|objectif|objetivo:bersaglio,fotografo,traguardo,Capodanno,missione,freccia,Risiko,lista
-missione|mission|mission|misión:Tom Cruise,Apollo 13,Africa,suora,spia,impossibile,soldato,Dio
-abitudine|habit|habitude|costumbre:caffè,monaco,routine,mordersi le unghie,Svizzera,ripetizione,sigaretta,mattina
-* mistero, fantasia, fede, storia, leggenda, libro, film, credere
-Dio|God|Dieu|Dios:chiesa,barba bianca,Bibbia,Morgan Freeman,preghiera,creazione,Michelangelo,cielo
-religione|religion|religion|religión:chiesa,papa,Bibbia,moschea,Marx,preghiera,Buddha,ora alternativa
-preghiera|prayer|prière|oración:mani giunte,ginocchio,Madonna,chiesa,rosario,Mecca,candela,Amen
-Bibbia|Bible|Bible|Biblia:Mosè,comodino d'albergo,Vangelo,Gutenberg,Genesi,prete,apostolo,giuramento
-croce|cross|croix|cruz:Gesù,chiesa,vampiro,pronto soccorso,Svizzera,tomba,cimitero,X
-angelo|angel|ange|ángel:ala,aureola,Natale,Lucifero,Charlie,Victoria's Secret,custode,arpa
-diavolo|devil|diable|diablo:corna,Prada,inferno,Milan,forcone,Faust,coda,Tasmania
-inferno|hell|enfer|infierno:Dante,fuoco,diavolo,AC/DC,peccato,caldo,Virgilio,girone
-paradiso|paradise|paradis|paraíso:Adamo,angelo,Beatrice,nuvola,mela,spiaggia tropicale,Coolio,fiscale
-fantasma|ghost|fantôme|fantasma:lenzuolo,Ghostbusters,castello,catena,Casper,Pac-Man,Canterville,Patrick Swayze
-mostro|monster|monstre|monstruo:Loch Ness,Frankenstein,armadio,Halloween,biscotto,Monsters & Co.,letto,Medusa
-strega|witch|sorcière|bruja:scopa,Salem,cappello,gatto nero,Halloween,calderone,Hansel e Gretel,verruca
-vampiro|vampire|vampire|vampiro:Dracula,sangue,aglio,Twilight,pipistrello,croce,Transilvania,bara
-drago|dragon|dragon|dragón:fuoco,San Giorgio,Il trono di spade,Cina,cavaliere,Smaug,uovo,Dragon Ball
-zombie|zombie|zombie|zombi:The Walking Dead,cervello,Michael Jackson,morto,apocalisse,Romero,lento,tomba
-alieno|alien|extraterrestre|extraterrestre:E.T.,Area 51,UFO,Marte,verde,Sigourney Weaver,Roswell,cerchi nel grano
-fata|fairy|fée|hada:bacchetta,Trilli,ali,Cenerentola,Pinocchio,topolino dei denti,bosco,turchina
-unicorno|unicorn|licorne|unicornio:corno,arcobaleno,cavallo,vergine,bambina,Scozia,rosa,start-up
-sirena|mermaid|sirène|sirena:Ariel,Ulisse,coda,Copenaghen,canto,Starbucks,scoglio,Andersen
-magia|magic|magie|magia:Harry Potter,bacchetta,coniglio,Disney,Merlino,abracadabra,illusione,strega
-miracolo|miracle|miracle|milagro:Lourdes,San Gennaro,pani e pesci,Gesù,Padre Pio,34ª strada,santo,acqua in vino
-tesoro|treasure|trésor|tesoro:pirata,mappa,Gollum,forziere,isola,oro,caccia,X
-corona|crown|couronne|corona:re,trono,oro,Elisabetta,dente,Netflix,Fabrizio,alloro
-trono|throne|trône|trono:re,spada,corona,bagno,Westeros,Uomini e donne,regina,erede
-maschera|mask|masque|máscara:carnevale,Venezia,Zorro,Batman,Jim Carrey,Covid,teatro,Dalí
-destino|fate|destin|destino:oroscopo,Edipo,stella,Forza,mano,tarocchi,lettera nella bottiglia,moira
-anima|soul|âme|alma:diavolo,corpo,gemello,21 grammi,musica nera,paradiso,Pixar,Dorian Gray
-mito|myth|mythe|mito:Zeus,Grecia,Ercole,Icaro,Minotauro,dei,James Dean,Olimpo
-* animale, natura, zampa, zoo, documentario, coda, fotografia, veterinario
-cane|dog|chien|perro:abbaiare,osso,guinzaglio,Lassie,fedeltà,pulce,cuccia,postino
-gatto|cat|chat|gato:miagolare,sette vite,topo,Garfield,lettiera,Egitto,baffi,stivale
-cavallo|horse|cheval|caballo:sella,Troia,cowboy,zoccolo,scacchi,Spirit,scommessa,carota
-mucca|cow|vache|vaca:latte,Milka,India,campanaccio,erba,bistecca,Svizzera,macchia
-maiale|pig|cochon|cerdo:prosciutto,fango,Peppa Pig,rosa,salvadanaio,Orwell,grugnito,tre
-pecora|sheep|mouton|oveja:lana,insonnia,Dolly,pastore,nera,lupo,formaggio,gregge
-capra|goat|chèvre|cabra:Sgarbi,Heidi,formaggio,corna,montagna,barba,Messi,Picasso
-topo|mouse (animal)|souris|ratón:formaggio,gatto,Mickey,buco,trappola,Ratatouille,Tom e Jerry,computer
-coniglio|rabbit|lapin|conejo:carota,Pasqua,Alice,mago,Bugs Bunny,Playboy,orecchie,Roger
-leone|lion|lion|león:criniera,re,Simba,savana,Venezia,ruggito,Metro-Goldwyn-Mayer,agosto
-tigre|tiger|tigre|tigre:strisce,Shere Khan,India,Vita di Pi,arancione,Rocky,Salgari,cereali
-elefante|elephant|éléphant|elefante:proboscide,Dumbo,avorio,Annibale,memoria,topo,cristalleria,Babar
-orso|bear|ours|oso:miele,letargo,Yoghi,Berlino,Baloo,abbraccio,salmone,DiCaprio
-lupo|wolf|loup|lobo:Cappuccetto Rosso,luna,Roma,tre porcellini,ululato,branco,pecora,Wall Street
-volpe|fox|renard|zorro:furbizia,uva,Piccolo Principe,rosso,Pinocchio,gallina,caccia,pelliccia
-scimmia|monkey|singe|mono:banana,Darwin,King Kong,albero,Gazzè,Tarzan,Gabbani,dispettoso
-serpente|snake|serpent|serpiente:Eva,veleno,Voldemort,strisciare,Kaa,Cleopatra,muta,Medusa
-rana|frog|grenouille|rana:stagno,principe,Kermit,salto,verde,Francia,mosca,gracidare
-uccello|bird|oiseau|pájaro:ala,nido,Hitchcock,volare,piuma,gabbia,Twitter,ramo
-gallina|hen|poule|gallina:uovo,pollaio,Rosita,fattoria,cresta,Banderas,brodo,Galline in fuga
-gallo|rooster|coq|gallo:alba,Francia,chicchirichì,cresta,San Pietro,pollaio,Tottenham,banderuola
-anatra|duck|canard|pato:Paperino,stagno,arancia,Donald,brutto,becco,Ducati,quack
-aquila|eagle|aigle|águila:Lazio,America,rapace,Gandalf,montagna,Romani,vista,Hogwarts
-squalo|shark|requin|tiburón:pinna,Spielberg,dente,surf,Australia,sangue,Baby Shark,oceano
-balena|whale|baleine|ballena:Moby Dick,Pinocchio,Giona,oceano,gigante,plancton,Giappone,canto
-delfino|dolphin|dauphin|delfín:Flipper,intelligenza,acquario,salto,tatuaggio,mare,Olimpiadi,sonar
-ape|bee|abeille|abeja:miele,Maia,fiore,pungiglione,alveare,regina,Piaggio,strisce
-formica|ant|fourmi|hormiga:cicala,briciola,fila,zucchero,laboriosità,regina,Marvel,formicaio
-farfalla|butterfly|papillon|mariposa:bruco,stomaco,ala,Belén,effetto,nuoto,Puccini,fiore
-ragno|spider|araignée|araña:tela,Spider-Man,otto,paura,Aragog,mosca,soffitto,Lucia
-mosca|fly|mouche|mosca:cacca,ronzio,Russia,Cronenberg,zuppa,ragno,cavallo,tazzina
-zanzara|mosquito|moustique|mosquito:estate,sangue,prurito,ronzio,malaria,notte,zampirone,Jurassic Park
-tartaruga|turtle|tortue|tortuga:guscio,Ninja,lento,Achille,lepre,cento anni,addominali,Momo
-coccodrillo|crocodile|crocodile|cocodrilo:lacrima,Capitan Uncino,Lacoste,Nilo,borsa,Australia,dente,palude
-dinosauro|dinosaur|dinosaure|dinosaurio:Jurassic Park,meteorite,fossile,estinto,T-Rex,uovo,Barney,museo
-animale|animal|animal|animal:zoo,Noè,fattoria,Orwell,istinto,Piero Angela,cane,domestico,gatto, giungla, cucciolo, Noè, zampa
-gabbia|cage|cage|jaula:uccello,criceto,sbarre,zoo,Nicolas,prigione,canarino,matto,tigre, leone, pappagallo, squalo
-nido|nest|nid|nido:uovo,uccello,ramo,rondine,cuculo,vespa,Pechino,culla
-piuma|feather|plume|pluma:uccello,cuscino,leggero,Forrest Gump,indiano,Dumbo,solletico,inchiostro
-ala|wing|aile|ala:aereo,uccello,Icaro,angelo,Red Bull,pollo,castello,farfalla
-coda|tail|queue|cola:scimmia,cane,capelli,diavolo,lucertola,cavallo,sirena,aereo
-corno|horn|corne|cuerno:toro,Napoli,rinoceronte,vichingo,unicorno,scaramanzia,Africa,tradimento
-* aspetto, geometria, arte, vista, descrizione, design, matematica, misura
-colore|colour|couleur|color:arcobaleno,pennello,semaforo,pittore,matita,Pantone,camaleonte,daltonico
-rosso|red|rouge|rojo:sangue,Ferrari,semaforo,fragola,toro,Taylor Swift,vino,vergogna
-blu|blue|bleu|azul:mare,Puffi,Avatar,cielo,Picasso,Modugno,sangue,jeans
-verde|green|vert|verde:erba,Hulk,Irlanda,speranza,Shrek,semaforo,ecologia,rana
-giallo|yellow|jaune|amarillo:sole,limone,Simpson,Pikachu,taxi,Coldplay,girasole,sottomarino
-nero|black|noir|negro:notte,Batman,lutto,gatto,buco,caffè,Rolling Stones,pantera
-bianco|white|blanc|blanco:neve,sposa,latte,Juventus,Moby Dick,dentifricio,orso,fantasma
-forma|shape|forme|forma:cerchio,nuvola,torta,biscotto,geometria,palestra,Tetris,stampo
-cerchio|circle|cercle|círculo:compasso,ruota,Giotto,pi greco,Olimpiadi,fuoco,pizza,Il re leone
-quadrato|square (shape)|carré|cuadrato:quattro,SpongeBob,dado,scacchi,radice,ring,Kandinskij,Malevič
-triangolo|triangle|triangle|triángulo:Pitagora,piramide,Bermuda,Renato Zero,Toblerone,tre,emergenza,amanti
-linea|line|ligne|línea:righello,retta,metropolitana,dieta,telefono,rosa,geometria,confine,treno, matita, fila, arrivo
-punto|dot|point|punto:finale,fine,G,esclamativo,ago,sutura,classifica,Kandinskij
-angolo|corner|coin|esquina:novanta gradi,strada,castigo,calcio (sport),Dirty Dancing,geometria,ragnatela,cottura
-altezza|height|hauteur|altura:vertigini,basket,metro,torre,montagna,tacco,giraffa,Everest
-peso|weight|poids|peso:bilancia,dieta,palestra,Messico,elefante,chilo,gravità,valigia
-velocità|speed|vitesse|velocidad:autovelox,Ferrari,Bolt,Flash,luce,Sonic,ghepardo,multa
-distanza|distance|distance|distancia:chilometro,mappa,sociale,relazione,Skype,maratona,luce,binocolo
-misura|size|taille|tamaño:metro,scarpa,sarto,righello,XL,litro,Hobbit,taglia,chilo, distanza, bilancia
-centro|centre|centre|centro:bersaglio,freccia,commerciale,città,Guglielmo Tell,gravità,sociale,terra
-lato|side|côté|lado:oscuro,triangolo,Darth Vader,dado,letto,quadrato,B,forza
-superficie|surface|surface|superficie:lago,tavolo,area,sottomarino,ghiaccio,liscia,pavimento,Microsoft
-metà|half|moitié|mitad:cinquanta percento,mela,amore,Thanos,torta,due,Platone,dividere
-pezzo|piece|morceau|trozzo:puzzle,torta,LEGO,scacchi,formaggio,ricambio,torre,rompere
-gruppo|group|groupe|grupo:WhatsApp,sangue,Beatles,amico,montagna,Mondiali,squadra,terapia
-lista|list|liste|lista:spesa,Schindler,Babbo Natale,Tarantino,invitato,desiderio,post-it,attesa
-bellezza|beauty|beauté|belleza:Miss Italia,Venere,specchio,Dostoevskij,estetista,grande,bestia,Elena di Troia
-moda|fashion|mode|moda:Milano,passerella,Armani,Prada,Vogue,Parigi,influencer,modella
-odore|smell|odeur|olor:naso,profumo,puzza,formaggio,cane,calzino,fiore,pioggia
-gusto|taste|goût|gusto:gelato,lingua,amaro,ricetta,pistacchio,cinque,palato,cattivo
-* oggetto, casa, borsa, negozio, regalo, tasca, plastica, cassetto
-oggetto|object|objet|objeto:smarrito,museo,soffitta,mercatino,collezione,asta,desiderio,volante non identificato
-cosa|thing|chose|cosa:Fantastici Quattro,nomi città,nostra,oggetto,Addams,indovinello,soffitta,qualcosa,scatola, tasca, regalo, segreto, armadio
-borraccia|water bottle|gourde|cantimplora:montagna,acqua,palestra,Greta Thunberg,ciclista,scuola,deserto,alluminio
-fazzoletto|tissue|mouchoir|pañuelo:naso,raffreddore,lacrima,Otello,addio al treno,starnuto,mago,Tempo
-pettine|comb|peigne|peine:capelli,denti,Fonzie,pidocchi,calvo,nodo,parrucchiere,Sirenetta
-spazzola|hairbrush|brosse à cheveux|cepillo:capelli,cento colpi,Rapunzel,microfono finto,phon,setola,bambola,cavallo,bagno, specchio, coniglio, treccia, doccia
-rasoio|razor|rasoir|maquinilla de afeitar:barba,Gillette,Occam,schiuma,taglio,barbiere,Sweeney Todd,mattina
-crema|cream (skin)|crème pour la peau|crema:sole,ruga,mano,spiaggia,tubetto,massaggio,spalmare,Nivea
-shampoo|shampoo|shampooing|champú:capelli,doccia,schiuma,forfora,occhi che bruciano,flacone,parrucchiere,Gaber
-carta igienica|toilet paper|papier toilette|papel higiénico:bagno,rotolo,lockdown,cane,mummia,strappo,scorta,mascherina
-pannolino|diaper|couche|pañal:neonato,cacca,puzza,borotalco,cambio,notte insonne,papà,Pampers
-passeggino|stroller|poussette|carrito de bebé:neonato,parco,ruota,mamma,scale,Potëmkin,sonnellino,marciapiede
-culla|cradle|berceau|cuna:neonato,ninna nanna,Gesù,dondolare,civiltà,sonno,legno,giostrina
-busta|envelope|enveloppe|sobre:lettera,francobollo,Oscar,Maria De Filippi,leccare,matrimonio,paga,rossa
-francobollo|stamp|timbre|sello:lettera,collezione,leccare,cartolina,Gronchi rosa,postino,regina,dentellato
-pacco|parcel|colis|paquete:Amazon,corriere,fiocco,Affari tuoi,Natale,nonna del Sud,scotch,campanello
-borsone|sports bag|sac de sport|bolsa de deporte:palestra,scarpe da ginnastica,calcetto,puzza,rapina,asciugamano,spalla,spogliatoio
-carrello|shopping cart|chariot|carrito:supermercato,moneta,ruota storta,spesa,aeroporto,bambino,Amazon,Indiana Jones,cassa, frutta, lista
-bilancia|scale|balance|balanza:dieta,peso,giustizia,zodiaco,bugiarda,farmacia,mercato,bagno
-termometro|thermometer|thermomètre|termómetro:febbre,mercurio,gradi,Celsius,ascella,estate,infermiere,carne al forno
-calcolatrice|calculator|calculatrice|calculadora:matematica,numero,tasto,commercialista,Casio,somma,Pascal,copiare
-lente|lens|loupe|lupa:Sherlock Holmes,formica bruciata,occhio,francobollo,detective,occhiali,Galileo,indizio
-magnete|magnet|aimant|imán:frigorifero,ferro,polo,bussola,Magneto,attrazione,souvenir,opposti
-telescopio|telescope|télescope|telescopio:stella,Galileo,Hubble,luna,astronomo,lente,James Webb,osservatorio
-microscopio|microscope|microscope|microscopio:cellula,laboratorio,batterio,vetrino,scienziato,lente,CSI,piccolo
-binocolo|binoculars|jumelles|prismáticos:spia,teatro,uccello,safari,lontano,cavallo,Hitchcock,soldato
-bandierina|pennant|fanion|banderín:guardalinee,calcio d'angolo,golf,castello di sabbia,festa,slalom,tifoso,vento
-etichetta|label|étiquette|etiqueta:prezzo,vestito,vino,galateo,lavaggio,taglia,barattolo,Made in Italy
-nodo|knot|nœud|nudo:cravatta,scarpa,marinaio,corda,scout,Gordio,gola,cuffie
-buco|hole|trou|agujero:calzino,ozono,formaggio,nero,golf,talpa,ciambella,serratura
-bolla|bubble|bulle|burbuja:sapone,spumante,gomma da masticare,scoppiare,fumetto,calciomercato,vasca,idromassaggio
-macchia|stain|tache|mancha:sugo,camicia,Rorschach,dalmata,vino,lavatrice,Don Chisciotte,smacchiatore
-barattolo|jar|bocal|tarro:marmellata,Nutella,coperchio,biscotto,nonna,vetro,conserva,Andy Warhol
-gomma da masticare|chewing gum|chewing-gum|chicle:bolla,sotto il banco,scarpa,alito,menta,America,mascella,Brooklyn
-* persona, società, comunicazione, vita, parola, gente, giornata, incontro
-nome|name|nom|nombre:rosa,anagrafe,battesimo,citofono,passaporto,Shakespeare,cognome,neonato
-persona|person|personne|persona:folla,corpo,carattere,Bergman,gente,individuo,educazione,anima,nome, corpo, voce, identità
-gente|people|gens|gente:folla,piazza,coda,strada,metropolitana,concerto,chiacchiera,Mediaset,città, festa, spiaggia
-folla|crowd|foule|multitud:stadio,concerto,claustrofobia,metropolitana,Manzoni,transenna,Black Friday,piazza,papa, urlo, mercato
-gruppo di amici|gang|bande|pandilla:adolescente,muretto,Goonies,bullo,motorino,Stand by Me,pizza,sabato sera
-conversazione|conversation|conversation|conversación:caffè,telefono,silenzio,meteo,cena,chiacchiera,ascolto,ascensore
-discorso|speech|discours|discurso:microfono,re balbuziente,Oscar,politico,testimone di nozze,Martin Luther King,applauso,foglietto
-litigio|argument|dispute|discusión:piatto rotto,coppia,urlo,parcheggio,fratello,pace,porta sbattuta,eredità
-saluto|greeting|salutation|saludo:mano,ciao,inchino,militare,bacio sulla guancia,cartolina,porta,Spock
-incontro|encounter|rencontre|encuentro:appuntamento,Tinder,boxe,stretta di mano,caso,bar,terzo tipo,destino
-appuntamento|appointment|rendez-vous|cita:agenda,dentista,cena,fiore,ritardo,Tinder,primo,orologio
-invito|invitation|invitation|invitación:festa,busta,matrimonio,RSVP,ballo,gufo,cena,vampiro
-visita|visit|visite|visita:museo,ospedale,nonna,medico,suocera,campanello,guida,prigione
-scusa|excuse|excuse|excusa:cane che ha mangiato i compiti,ritardo,fiore,traffico,Justin Bieber,bugia,mal di testa,perdono
-lingua straniera|foreign language|langue étrangère|idioma extranjero:Duolingo,accento,viaggio,grammatica,Erasmus,the pen is on the table,traduttore,Babele
-abitante|inhabitant|habitant|habitante:città,villaggio,casa,censimento,Terra,isola,quartiere,popolo
-popolo|people (nation)|peuple|pueblo (gente):nazione,re,rivoluzione,Egitto,elezione,Mosè,piazza,sovranità
-bambinaia|babysitter|nounou|niñera:Mary Poppins,Tata,pannolino,Mrs. Doubtfire,ninna nanna,parco,Tata Lucia,merenda
-bullo|bully|harceleur|matón:scuola,Nelson,merenda rubata,Biff,cortile,secchione,banda,spinta
-cultura|culture|culture|cultura:museo,libro,tradizione,Greci,teatro,viaggio,Alberto Angela,generale
-tradizione|tradition|tradition|tradición:nonna,Natale,panettone,costume tipico,ricetta,processione,Violinista sul tetto,sagra
-servizio|service|service|servicio:cameriere,tennis,telegiornale,militare,tazza,piatto,pubblico,ace
-programma|program|programme|programa:computer,televisione,scuola,agenda,codice,teatro,elezione,spazio
-giro|tour|tour|vuelta:Italia,giostra,turista,bicicletta,pista,mondo,Jules Verne,vinile
-fila|queue|file d'attente|fila:posta,pazienza,supermercato,inglesi,furbo,numeretto,museo,formica,concerto, biglietto, noia
-serie|series|série|serie:Netflix,puntata,Friends,divano,spoiler,stagione,A,maratona
-capolavoro|masterpiece|chef-d'œuvre|obra maestra:Monna Lisa,museo,Leonardo da Vinci,Louvre,genio,Cappella Sistina,film,asta
-invenzione|invention|invention|invento:Edison,ruota,lampadina,Archimede Pitagorico,brevetto,Leonardo da Vinci,genio,telefono
-scoperta|discovery|découverte|descubrimiento:Colombo,America,scienziato,1492,penicillina,acqua calda,canale TV,Eureka
-esperimento|experiment|expérience scientifique|experimento:laboratorio,cavia,Frankenstein,esplosione,scienziato,provetta,Pavlov,fagiolo nel cotone
-sistema|system|système|sistema:solare,nervoso,computer,operativo,Matrix,organizzazione,scommessa,metrico
-metodo|method|méthode|método:Montessori,Galileo,scienza,Stanislavskij,ricetta,anticoncezionale,ordine,passo
-qualità|quality|qualité|calidad:prezzo,certificato,Made in Italy,controllo,difetto,marchio,vino,quantità
-effetto|effect|effet|efecto:farfalla,speciale,placebo,causa,domino,serra,biliardo,cinema
-prova|proof|preuve|prueba:indizio,tribunale,DNA,impronta,orale,camerino,detective,fuoco
-indizio|clue|indice|pista:Sherlock Holmes,impronta,Cluedo,detective,giallo,lente,soffiata,briciola
-traccia|trace|trace|huella:impronta,neve,briciola,CD,tema di maturità,cane poliziotto,fango,DNA
-spesa|shopping|courses|compras:supermercato,lista,carrello,sacchetto,sabato,scontrino,frigorifero,offerta
-offerta|special offer|promotion|oferta:3x2,Black Friday,volantino,messa,irrinunciabile,Il padrino,domanda,sconto
-sconto|discount|remise|descuento:saldi,percentuale,codice,Black Friday,cartellino,pena,contrattare,outlet
-coppia|couple|couple|pareja:due,amore,divorzio,San Valentino,Noè,poker,ballo,calzino
-compagnia|theater company|troupe|compañía:teatro,attore,anello,tournée,Shakespeare,circo,pullman,amico
-aria condizionata|air conditioning|climatisation|aire acondicionado:estate,telecomando,torcicollo,ufficio,bolletta,freddo,litigio,treno
-riscaldamento|heating|chauffage|calefacción:inverno,termosifone,bolletta,gas,globale,condominio,muscolo,pantofola
-rifugio|shelter|refuge|refugio:montagna,cane abbandonato,polenta,bomba,tempesta,Anna Frank,alpinista,coperta
-passo|step|pas|paso:Armstrong,ballo,piede,montagna,elefante,scala,Dolomiti,orma
-* vita, casa, persona, natura, storia, viaggio, giornata, lavoro
-mondo|world|monde|mundo:mappa,pianeta,Jules Verne,Mondiali,ottanta giorni,Sofia,bandiera,globo
-terra|earth|terre|tierra:pianeta,contadino,blu,vaso,verme,luna,piatta,promessa
-nord|north|nord|norte:bussola,Babbo Natale,freddo,polo,stella,Vichingo,Il trono di spade,Lega
-sud|south|sud|sur:mare,pinguino,caldo,Napoli,bussola,emigrante,polo,Benvenuti
-borsellino|purse|porte-monnaie|monedero:moneta,nonna,spiccioli,cerniera,tasca,borsa,scippo,ferro di cavallo,metallo, mercato, Capodanno
-padrone|owner|maître|dueño:cane,guinzaglio,servo,Arlecchino,Django,casa,azienda,gatto
-gambero|shrimp|crevette|gamba:Forrest Gump,rosa,indietro,salsa,crosta,sushi,mare,aperitivo
-polpo|octopus|pieuvre|pulpo:tentacolo,otto,inchiostro,Paul,patata,Ursula,Galizia,ventosa
-conchiglia|shell|coquillage|concha:mare,spiaggia,orecchio,Venere,collana,perla,Santiago,pasta
-ragnatela|cobweb|toile d'araignée|telaraña:soffitta,Spider-Man,Halloween,mosca,angolo,filo,castello,polvere
-candidato|candidate|candidat|candidato:elezione,colloquio,cravatta,manifesto,promessa,curriculum,Oscar,dibattito
-pubblico|audience|public|público:teatro,applauso,stadio,De Filippi,poltrona,silenzio,standing ovation,concerto
-applauso|applause|applaudissements|aplauso:mano,teatro,concerto,aereo atterrato,bis,sipario,foca,funerale
-palco|stage|scène|escenario:cantante,Sanremo,sipario,microfono,attore,ansia,concerto,riflettori
-sedile|seat|siège|asiento:automobile,cinema,treno,cintura,aereo,ribaltabile,cinepanettone,popcorn
-tosaerba|lawnmower|tondeuse|cortacésped:prato,rumore,domenica mattina,benzina,vicino,Hank Hill,siepe,giardiniere
-maniglia|handle|poignée|manija:porta,scassinatore,amore,cassetto,panico,girare,ascensore,metallo
-campanello|doorbell|sonnette|timbre:porta,postino,ospite,scherzo,bicicletta,testimoni di Geova,cane,citofono
-sipario|stage curtain|rideau de scène|telón:teatro,rosso,applauso,fine,velluto,attore,Muppets,palco
-penisola|peninsula|péninsule|península:Italia,mare,Florida,iberica,geografia,istmo,Corea,stivale
-bacchetta|wand|baguette magique|varita:mago,Harry Potter,fata,orchestra,Cenerentola,sambuco,scintilla,Olivander
-squillo|ring tone|sonnerie|tono de llamada:telefono,cinema,Nokia,imbarazzo,sveglia,messaggio,tasca,scuola
+casa|house|maison|casa:tetto,mutuo,indirizzo,chiave,giardino,affitto,nido,proprietario,padrone,abitante,divorzio,porta,cancello,elicottero,finestra,debito,banca
+porta|door|porte|puerta:maniglia,chiave,ingresso,serratura,campanello,legno,aprire,bussare,possibilità,corridoio,saluto,casa,cancello,finestra,cassetto,tetto,biglietto
+finestra|window|fenêtre|ventana:vetro,tenda,panorama,luce,balcone,aria,persiana,spiffero,porta,tetto,lampadina,casa,muro~papa,vaso,pianta,pavimento
+tetto|roof|toit|tejado:tegola,camino,pioggia,soffitta,antenna,gatto,neve,altezza,casa,elicottero,stivale,finestra,muro,scala,porta,pavimento,televisione
+muro|wall|mur|pared:mattone,vernice,quadro,chiodo,cemento,confine,Berlino,graffiti,martello,pietra,frontiera,pianto,trapano,interruttore,calendario,muratore,tetto
+pavimento|floor|sol|suelo:piastrella,tappeto,scopa,parquet,piede,marmo,lavare,polvere,superficie,bagno,muro,scala,aspirapolvere,statua,tetto,cucina,strega
+scala|stairs|escalier|escalera:gradino,piano,salire,corrimano,ascensore,altezza,fatica,pompiere,successo,passo,sfortuna,cantina,palazzo,pavimento,cucina,appartamento,tetto
+cucina|kitchen|cuisine|cocina:forno,pentola,cena,fornello,cuoco,odore,ricetta,frigorifero,madre,scala,bagno,torta,pavimento,camera~marmellata,pasta,zuppa
+bagno|bathroom|salle de bain|baño:doccia,specchio,sapone,acqua,asciugamano,privacy,piastrella,rubinetto,spazzola,idraulico,carta igienica,trono,bilancia,pavimento,tenda,cucina,camera
+camera|bedroom|chambre|dormitorio:letto,armadio,sonno,cuscino,notte,comodino,albergo,pigiama,sorella,fratello,bagno,salotto,mostro,sogno,materasso,lampada,sera
+salotto|living room|salon|salón:divano,televisione,ospite,tappeto,relax,poltrona,camino,conversazione,camera,giardino,telecomando,bagno,balcone,cena,campanello~aspirapolvere,pavimento
+giardino|garden|jardin|jardín:erba,fiore,siepe,altalena,albero,annaffiare,nano,cancello,frutta,casa,giardiniere,balcone,salotto,parco,camera,garage~vicino
+balcone|balcony|balcon|balcón:ringhiera,vaso,panorama,Giulietta,piano,stendino,fiore,sigaretta,finestra,pianta,papa,giardino,garage,salotto,cantina~terra,accendino
+garage|garage|garage|garaje:automobile,saracinesca,attrezzo,officina,bicicletta,olio,parcheggio,benzina,telecomando,meccanico,balcone,cantina,giardino,corridoio~ora,litigio,tosaerba
+cantina|cellar|cave|sótano:vino,buio,umidità,botte,scala,topo,bottiglia,freddo,garage,corridoio,foresta pluviale,balcone,soffitto~messaggio,olio,collo,pompiere
+corridoio|hallway|couloir|pasillo:porta,lungo,passaggio,albergo,scuola,ospedale,attesa,tappeto,cantina,soffitto,cappotto,garage,ascensore~lista,momento,semaforo,salotto
+soffitto|ceiling|plafond|techo:lampadario,altezza,ragno,affresco,crepa,lampadina,ventilatore,bianco,corridoio,ascensore,schermo,caldo,cantina,appartamento~mosca,paura,filo
+ascensore|elevator|ascenseur|ascensor:pulsante,piano,grattacielo,silenzio imbarazzante,condominio,claustrofobia,salire,specchio,appartamento,scala,palazzo,conversazione,maniglia,soffitto,interruttore,folla,corridoio
+appartamento|apartment|appartement|apartamento:affitto,condominio,vicino,piano,coinquilino,ascensore,città,agenzia,palazzo,camino,scala,soffitto,cancello~casa,mese,stipendio,riscaldamento
+camino|fireplace|cheminée|chimenea:fuoco,legna,cenere,Babbo Natale,fumo,inverno,calore,calza,salotto,tetto,poltrona,appartamento,cancello,coperta,ascia,ascensore,polvere
+cancello|gate|portail|verja:ferro,ingresso,giardino,chiave,villa,telecomando,cane,recinto,porta,casa,camino,ricco,appartamento,biglietto~braccio,magnete,salute
+tavolo|table|table|mesa:sedia,cena,tovaglia,quattro gambe,riunione,ping pong,ristorante,apparecchiare,superficie,puzzle,pugno,gamba,legno,scrivania,letto~ordine,cameriere
+sedia|chair|chaise|silla:quattro gambe,schienale,sedersi,tavolo,ufficio,scuola,musica,dondolo,scrivania,letto,cassetto,divano~radio,festa,cuffie,armadio,tovaglia
+letto|bed|lit|cama:sonno,cuscino,materasso,lenzuolo,sogno,pigrizia,notte,castello,camera,schiena,pigiama,lato,incubo,malattia,coperta,divano,fantasma
+divano|sofa|canapé|sofá:televisione,cuscino,relax,pigrizia,coperta,telecomando,popcorn,salotto,fine settimana,famiglia,marito,serie,ospite,partita,letto,armadio,sedia
+armadio|wardrobe|armoire|armario:vestito,gruccia,scheletro,anta,cassetto,ordine,naftalina,mostro,cosa,camera,divano,letto,specchio,giacca,morte,osso,buio
+cassetto|drawer|tiroir|cajón:calzino,segreto,maniglia,scrivania,posata,sogno,disordine,ufficio,armadio,mutande,specchio,letto,porta,sedia,divano,lampada,caos
+specchio|mirror|miroir|espejo:riflesso,vanità,Biancaneve,sfortuna,trucco,bagno,vampiro,vetro,faccia,spazzola,bellezza,rossetto,parrucchiere,ascensore,palestra,cassetto,lampada
+lampada|lamp|lampe|lámpara:luce,genio,lampadina,buio,Aladino,comodino,interruttore,lettura,tappeto,specchio,invenzione,idea,elettricista,camera,cassetto,cuscino,libro
+tappeto|carpet|tapis|alfombra:Persia,volare,polvere,Aladino,pavimento,rosso,aspirapolvere,yoga,corridoio,salotto,lampada,scopa,cuscino,robot,stress,specchio,coperta
+cuscino|pillow|oreiller|almohada:piuma,sonno,battaglia,testa,letto,morbido,federa,divano,camera,sogno,materasso,coperta,tappeto,pigiama,cappello,lampada,uccello
+coperta|blanket|couverture|manta:freddo,lana,letto,inverno,Linus,divano,picnic,calore,prato,rifugio,cuscino,materasso,cappotto,sciarpa,maglione,camino,ghiaccio
+materasso|mattress|matelas|colchón:molla,sonno,schiena,soldi nascosti,letto,morbido,acaro,rimbalzare,cuscino,coperta,scrivania,camera,pigiama,polvere,palla,tenda~asciugamano
+scrivania|desk|bureau|escritorio:computer,ufficio,compito,cassetto,penna,studio,sedia,capo,materasso,tenda,segretaria,azienda,biblioteca,tavolo,collega,coperta,quadro
+tenda|curtain|rideau|cortina:finestra,teatro,luce,privacy,sipario,doccia,stoffa,gatto,bagno,scrivania,quadro,spettacolo,applauso,materasso,scaffale,sarto,tovaglia
+quadro|painting|tableau|cuadro:pittore,museo,cornice,chiodo,Monna Lisa,asta,ladro,colore,muro,capolavoro,tenda,scaffale,bandiera,oggetto,scrivania,poltrona,pennello
+scaffale|shelf|étagère|estante:libro,polvere,supermercato,ordine,biblioteca,mensola,Svezia,vite,bibliotecario,prodotto,commesso,quadro,poltrona,tenda,vaso,silenzio,cacciavite
+poltrona|armchair|fauteuil|sillón:nonno,relax,lettura,velluto,camino,cinema,potere,massaggio,salotto,ministro,pubblico,dentista,scaffale,vaso,quadro,candela,libro
+vaso|vase|vase|jarrón:fiore,ceramica,acqua,fragile,Cina,terra,balcone,regalo,pianta,poltrona,candela,riso,profumo,attenzione,scaffale,orologio,piatto
+candela|candle|bougie|vela:cera,fiamma,compleanno,romantico,chiesa,blackout,torta,profumo,accendino,preghiera,anno,vasca,età,cena,luce,vaso,orologio
+orologio|clock|horloge|reloj:ora,lancetta,Svizzera,ritardo,polso,sveglia,puntualità,pendolo,stazione,minuto,tempo,appuntamento,noia,candela,profumo,vaso~squillo
+sveglia|alarm clock|réveil|despertador:mattina,suono,ritardo,odio,lunedì,sonno,rimandare,telefono,orologio,colazione,squillo,orecchio,domani,candela~nemico,stampante,tassa
+frigorifero|fridge|réfrigérateur|frigorífico:freddo,latte,calamita,spuntino di notte,luce,yogurt,congelatore,avanzi,cucina,spesa,magnete,fame,forno,souvenir,spazzatura,lavatrice~doccia
+forno|oven|four|horno:pizza,torta,calore,teglia,pane,arrosto,Hansel e Gretel,temperatura,panettiere,cucina,biscotto,farina,frigorifero,lavatrice,pollo,doccia,strega
+lavatrice|washing machine|machine à laver|lavadora:calzino,detersivo,centrifuga,oblò,macchia,bianco,rumore,acqua,maglietta,doccia,forno,vasca,rubinetto,riso,cascata,frigorifero~buco
+doccia|shower|douche|ducha:acqua,shampoo,cantare,vapore,mattina,Psycho,vetro,sudore,spazzolino,asciugamano,cascata,bagno,canzone,spazzola,idea,lavatrice,vasca
+vasca|bathtub|baignoire|bañera:schiuma,paperella,acqua,relax,Archimede,tappo,rubinetto,candela,bolla,doccia,sapone,lavatrice,bottiglia,bagno,vite,matematica,penna
+rubinetto|tap|robinet|grifo:goccia,acqua,idraulico,caldo,lavandino,spreco,perdita,bere,vasca,bagno,tubo,bicchiere,sapone,doccia,lavatrice,asciugamano~sole
+sapone|soap|savon|jabón:schiuma,mano,pulito,Marsiglia,igiene,scivoloso,bolla,profumo,bagno,asciugamano,spazzolino,vasca,rubinetto,dentifricio,porto,gomma da masticare~doccia
+asciugamano|towel|serviette|toalla:bagnato,spiaggia,doccia,mare,pugile,albergo,morbido,mano,bagno,borsone,sapone,spazzolino,guanto,pioggia,crema,secchio,vacanza
+spazzolino|toothbrush|brosse à dents|cepillo de dientes:dente,dentista,dentifricio,setola,mattina,igiene,bicchiere,viaggio,doccia,valigia,sorriso,asciugamano,sapone,scopa,spazzola,bocca,bianco
+dentifricio|toothpaste|dentifrice|pasta de dientes:menta,dente,tubetto,dentista,alito,bianco,sorriso,schiuma,spazzolino,gomma da masticare,scopa,sapone,bocca,crema,asciugamano,secchio~cipolla
+scopa|broom|balai|escoba:strega,polvere,volare,Harry Potter,pavimento,Befana,setola,paletta,tappeto,spazzolino,dentifricio,secchio,magia,spazzatura,superficie,carbone,calzino
+secchio|bucket|seau|cubo:acqua,sabbia,manico,pozzo,vernice,spiaggia,lavare,mungere,scopa,spazzatura,asciugamano,anguria,dentifricio,lampadina,muro,pennello,piatto
+spazzatura|trash|poubelle|basura:puzza,riciclo,sacco,camion,topo,bidone,plastica,avanzi,secchio,lampadina,formaggio,pompiere,frigorifero,scopa,interruttore~bottiglia,righello
+lampadina|light bulb|ampoule|bombilla:Edison,idea,luce,vetro,interruttore,filamento,buio,fumetto,lampada,invenzione,elettricista,pera,elettricità,soffitto,spazzatura,finestra,secchio
+interruttore|light switch|interrupteur|interruptor:luce,dito,muro,buio,accendere,pulsante,elettricista,clic,lampadina,lampada,chiave,ascensore,cacciavite,spazzatura,ombrello~secchio,ferro da stiro
+chiave|key|clé|llave:serratura,porta,portachiavi,ladro,automobile,segreto,mazzo,San Pietro,cancello,casa,albergo,tasca,interruttore,ombrello,souvenir,carta da gioco,lampadina
+ombrello|umbrella|parapluie|paraguas:pioggia,vento,Mary Poppins,Londra,manico,dimenticare,cocktail,nuvola,chiave,ferro da stiro,aquilone,password,interruttore,aspirapolvere,ananas,barista~bambinaia
+ferro da stiro|iron|fer à repasser|plancha:vapore,camicia,piega,calore,asse,bruciatura,Monopoli,vestito,ombrello,aspirapolvere,pantaloni,padella,chiave,pentola,doccia~albergo,gioco
+aspirapolvere|vacuum cleaner|aspirateur|aspiradora:polvere,rumore,tappeto,sacchetto,gatto,robot,filo,briciola,ferro da stiro,pavimento,ragnatela,trapano,allergia,ombrello,macchina,futuro~salotto
+piatto|plate|assiette|plato:ceramica,rompere,forchetta,Grecia,lavare,pasta,rotondo,porzione,servizio,tazza,bicchiere,pezzo,vaso,secchio,pavimento,conchiglia,pentola
+bicchiere|glass|verre|vaso:vetro,acqua,brindisi,bere,sete,mezzo pieno,cristallo,bar,spazzolino,bottiglia,rubinetto,salute,piatto,tazza,deserto,doccia,cornetto
+tazza|cup|tasse|taza:caffè,tè,manico,colazione,cappuccino,ufficio,ceramica,latte,servizio,piatto,bicchiere,bottiglia,biscotto,mattina,cornetto,panna,forchetta
+bottiglia|bottle|bouteille|botella:vino,tappo,messaggio,mare,acqua,vetro,plastica,cantina,collo,olio,bicchiere,tazza,forchetta,vasca,doccia,coltello,penna
+forchetta|fork|fourchette|tenedor:spaghetti,denti,posata,metallo,infilzare,Sirenetta,argento,tovagliolo,piatto,pasta,cucchiaio,pettine,bottiglia,coltello,tazza,sega,vassoio
+coltello|knife|couteau|cuchillo:lama,tagliare,bistecca,affilato,delitto,macellaio,Svizzera,pane,carne,assassino,anguria,cuoco,forchetta,cucchiaio,mucca,bottiglia,pentola
+cucchiaio|spoon|cuillère|cuchara:zuppa,Uri Geller,minestra,gelato,posata,zucchero,neonato,misura,budino,salsa,pentola,forchetta,coltello,righello,padella,mosca,cipolla
+pentola|pot|casserole|olla:coperchio,pasta,arcobaleno,bollire,fornello,minestra,vapore,strega,cucina,marmellata,zuppa,cucchiaio,padella,barattolo,coltello,tovaglia,conchiglia
+padella|frying pan|poêle|sartén:uovo,friggere,Rapunzel,olio,antiaderente,bruciatura,frittata,manico,cuoco,pentola,tovaglia,ferro da stiro,cucchiaio,tovagliolo~patata,patatina,spazzola
+tovaglia|tablecloth|nappe|mantel:macchia,tavolo,quadretti,picnic,mago,stoffa,briciola,festa,ricamo,vino,domenica,tovagliolo,padella,alcol,quaderno,pentola,vassoio
+tovagliolo|napkin|serviette de table|servilleta:bocca,macchia,carta,ginocchia,educazione,barba,piegare,cameriere,forchetta,vassoio,tovaglia,persona,padella,parola,labbra~ristorante,conto
+vassoio|tray|plateau|bandeja:cameriere,colazione a letto,mensa,equilibrio,aperitivo,aereo,argento,maggiordomo,tovagliolo,tovaglia,povero,pranzo,forchetta,proiettile,assassino,ricco~ristorante
+pane|bread|pain|pan:forno,farina,panettiere,crosta,briciola,lievito,Gesù,baguette,grano,burro,marmellata,panino,coltello,pasta,pizza,biscotto,gambero
+pasta|pasta|pâtes|pasta:Italia,sugo,forchetta,pentola,carboidrato,al dente,Barilla,farina,piatto,conchiglia,pane,riso,pizza,macchia,pomodoro~marmellata,zuppa
+riso|rice|riz|arroz:Cina,sushi,matrimonio,bacchette,risotto,Vercelli,mondina,chicco,bianco,acqua,India,pesce,pasta,pizza,vaso,tamburo,uva
+pizza|pizza|pizza|pizza:Napoli,forno,mozzarella,cartone,sabato sera,rotondo,ananas,pomodoro,gruppo di amici,cerchio,farina,riso,carne,pane,scatola,pasta,pesce
+carne|meat|viande|carne:macellaio,bistecca,griglia,vegetariano,proteina,sangue,mucca,coltello,pizza,pesce,verdura,latte,riso,pollo,carbone,salsiccia,muscolo
+pesce|fish|poisson|pescado:mare,lisca,amo,venerdì,aprile,acquario,rete da pesca,sushi,limone,giornale,fiume,mercato,pescatore,riso,delfino,carne,pollo
+pollo|chicken|poulet|pollo:arrosto,uovo,gallina,KFC,coscia,piuma,strada,patatina,petto,ala,pesce,fattoria,forno,hamburger,carne,latte,uccello
+uovo|egg|œuf|huevo:gallina,Pasqua,frittata,guscio,tuorlo,Colombo,sodo,carbonara,pollo,padella,fattoria,dinosauro,nido,drago,latte,pepe,pesce
+latte|milk|lait|leche:mucca,neonato,bianco,colazione,formaggio,calcio (minerale),gatto,cereali,panna,burro,tazza,baffi,biscotto,frigorifero,dente,uovo,sale
+formaggio|cheese|fromage|queso:topo,Francia,latte,buco,puzza,mucca,grattugia,fotografia,odore,pezzo,pera,capra,pecora,luna,burro,spazzatura,calzino
+burro|butter|beurre|mantequilla:pane,marmellata,grasso,panetto,Parigi,latte,cornetto,sciogliere,formaggio,olio,colazione,moda,sale,fragola,barattolo,hamburger,patatina
+olio|oil|huile|aceite:oliva,insalata,friggere,macchia,frantoio,Grecia,motore,bottiglia,meccanico,padella,macchina,garage,girasole,sale,burro,cocktail,formaggio
+sale|salt|sel|sal:mare,sfortuna,insalata,pressione,strada ghiacciata,pizzico,bianco,ferita,cuoco,patatina,sete,olio,pepe,farina,latte,specchio,burro
+pepe|pepper|poivre|pimienta:starnuto,macinare,carbonara,spezia,nero,India,piccante,bistecca,sale,zucchero,mucca,uovo,olio,farina~tigre,riso,coltello
+zucchero|sugar|sucre|azúcar:dolce,caffè,diabete,canna,velo,zolletta,carie,torta,formica,medicina,cucchiaio,farina,pepe,suora,panna,sale,insalata
+farina|flour|farine|harina:mulino,pane,pizza,bianco,grano,polvere,torta,panettiere,sacco,pasta,zucchero,forno,insalata,panino,sale,campo,panna
+insalata|salad|salade|ensalada:dieta,verde,olio,lattuga,pomodoro,Caesar,lumaca,contorno,sale,verdura,farina,zuppa,zucchero,panino,salsa,pizza~pepe
+zuppa|soup|soupe|sopa:cucchiaio,calda,Andy Warhol,inverno,malattia,verdura,mosca,pentola,cipolla,minestra,insalata,panino,medico,farina,prosciutto,salute~salsa
+panino|sandwich|sandwich|bocadillo:prosciutto,picnic,maionese,pausa,scuola,McDonald's,pane,autogrill,hamburger,pranzo,zuppa,farina,maiale,salsa,insalata,salsiccia,sigaretta
+prosciutto|ham|jambon|jamón:Parma,maiale,melone,affettato,crudo,panino,Spagna,osso,salsiccia,cane,zuppa,patata,fango,hamburger,pranzo~insalata,patatina
+salsiccia|sausage|saucisse|salchicha:maiale,griglia,Germania,senape,hot dog,polenta,sagra,cane,prosciutto,patata,tradizione,panino,patatina,fango,carbone,carne,campeggio
+patata|potato|pomme de terre|patata:friggere,terra,purè,sbucciare,Belgio,America,gnocchi,tubero,polpo,sacco,patatina,salsiccia,hamburger,prosciutto,salsa~olio,padella
+patatina|chip|chips|patata frita:sale,sacchetto,aperitivo,croccante,film,friggere,grasso,ketchup,hamburger,pollo,patata,salsa,salsiccia,burro~negozio,spesa,aspirapolvere
+salsa|sauce|sauce|salsa:ketchup,pomodoro,maionese,scarpetta,macchia,barbecue,cucchiaio,kebab,gambero,hamburger,patatina,minestra,panino,patata,insalata,pizza~zuppa
+hamburger|hamburger|hamburger|hamburguesa:McDonald's,ketchup,America,patatina,grasso,panino,mucca,ciccione,salsa,minestra,patata,pollo,spezia,burro,prosciutto,pranzo~pomodoro
+minestra|broth|bouillon|caldo:cucchiaio,ospedale,nonna,inverno,verdura,calda,dado,influenza,pentola,zuppa,salsa,hamburger,spezia,budino,visita,maglione,aglio
+spezia|spice|épice|especia:India,curry,Marco Polo,piccante,profumo,mercato,Dune,cannella,pepe,minestra,aglio,viaggio,hamburger~tigre,riso,mucca,salsa
+aglio|garlic|ail|ajo:vampiro,alito,spicchio,bruschetta,puzza,peperoncino,pesto,cipolla,spezia,arancia,minestra,pianto,lacrima~gomma da masticare,dentifricio,hamburger,odore
+frutta|fruit|fruit|fruta:albero,macedonia,succo,buccia,cesto,maturo,dessert,colore,colazione,giardino,banana,tropici,carrello,mercato,pera,scimmia,verdura
+verdura|vegetable|légume|verdura:orto,minestra,bambino capriccioso,verde,vegetariano,contorno,contadino,fibra,salute,zuppa,insalata,frutta,mela,pera,campagna,carne,cucchiaio
+mela|apple|pomme|manzana:Newton,Biancaneve,Eva,iPhone,Beatles,verme,medico,New York,salute,conoscenza,metà,cestino,paradiso,succo,verdura,pera,albero
+pera|pear|poire|pera:formaggio,verde,albero,lampadina,Williams,succo,forma,autunno,frutta,foglia,arancia,mela,banana,verdura,ombra,nuvola~pesca
+banana|banana|banane|plátano:scimmia,buccia,giallo,scivolare,potassio,Andy Warhol,tropici,Minions,frutta,pera,arancia,limone,ananas,mela,ghiaccio,fango~zuppa
+arancia|orange|orange|naranja:Sicilia,succo,inverno,vitamina C,Olanda,spicchio,raffreddore,carnevale,anatra,pera,banana,limone,freddo,isola,bicicletta,aglio,fragola
+limone|lemon|citron|limón:acido,giallo,tè,Sorrento,pesce,smorfia,tequila,Beyoncé,arancia,fragola,banana,pesca,stomaco,uva~foglia,biscotto,tazza
+fragola|strawberry|fraise|fresa:rosso,panna,primavera,Wimbledon,gelato,bosco,Beatles,marmellata,limone,uva,ciliegia,torta,anguria,arancia,erba,tennis,burro
+uva|grapes|raisin|uva:vino,vendemmia,grappolo,volpe,Capodanno,Bacco,settembre,chicco,fragola,ciliegia,autunno,scuola,riso,limone,pesca,intelligenza,principe
+ciliegia|cherry|cerise|cereza:rosso,torta,Giappone,coppia,nocciolo,giugno,slot machine,albero,pesca,uva,fragola,anguria,pomodoro,noce,oliva~ballo,crisi
+pesca|peach|pêche|melocotón:nocciolo,succo,velluto,emoji,tè,Georgia,Super Mario,guancia,ciliegia,anguria,limone,uva,ananas,oliva,sipario,poltrona~pera
+anguria|watermelon|pastèque|sandía:rosso,seme,Ferragosto,fetta,acqua,pesante,Messico,verde,spiaggia,coltello,luglio,pesca,ananas,ciliegia,pomodoro,torta,caldo
+ananas|pineapple|ananas|piña:pizza,Hawaii,SpongeBob,tropici,spina,giallo,cocktail,corona,pomodoro,anguria,banana,collana,rosa,pesca,carota,fantasia,quadrato
+pomodoro|tomato|tomate|tomate:rosso,sugo,pizza,ketchup,insalata,Napoli,teatro,tecnica di studio,salsa,ananas,carota,anguria,ciliegia,sipario,cipolla,macchia,pasta
+carota|carrot|carotte|zanahoria:coniglio,arancione,vista,pupazzo di neve,bastone,cavallo,Bugs Bunny,radice,zucca,pomodoro,cipolla,spazzola,nonno,ananas,quadrato,albero~aquila
+cipolla|onion|oignon|cebolla:lacrima,strato,alito,soffritto,Shrek,Tropea,affettare,zuppa,aglio,pianto,carota,zucca,verde,pomodoro,fungo,mosca,cucchiaio
+zucca|pumpkin|citrouille|calabaza:Halloween,Cenerentola,arancione,autunno,carrozza,Mantova,seme,tortelli,fungo,carota,cipolla,oliva~pera,foglia,anguria,girasole,inizio
+fungo|mushroom|champignon|seta:bosco,velenoso,autunno,Super Mario,porcino,Puffi,cappello,pioggia,cestino,zucca,oliva,cipolla,fagiolo,villaggio,blu~fragola,cacciatore
+oliva|olive|olive|aceituna:olio,Grecia,Martini,nocciolo,Ascoli,ramo,aperitivo,Popeye,cocktail,fungo,fagiolo,zucca,mais,ciliegia,pesca,braccio,marinaio
+fagiolo|bean|haricot|judía:Jack,Messico,gas,Bud Spencer,chili,legume,Mr. Bean,barattolo,gigante,mais,oliva,fungo,noce,pugno,camion~accendino,tubo
+mais|corn|maïs|maíz:popcorn,Messico,pannocchia,polenta,giallo,campo,spaventapasseri,gallina,fagiolo,noce,girasole,grano,oliva,rifugio,salsiccia~sedile,cinema
+noce|walnut|noix|nuez:guscio,scoiattolo,schiaccianoci,cervello,Natale,albero,torta,inverno,mais,bosco,maglione,ciliegia,fagiolo,uovo,tartaruga~zombie,testa
+torta|cake|gâteau|tarta:candela,compleanno,forno,panna,fetta,matrimonio,desiderio,ricetta,pezzo,metà,ciliegia,noce,forma,zucchero,farina,gelato,biscotto
+gelato|ice cream|glace|helado:cono,estate,freddo,cioccolato,coppetta,Italia,sciogliere,fidanzato lasciato,gusto,panna,tristezza,felicità,fragola,lingua,cucchiaio,torta,ghiaccio
+cioccolato|chocolate|chocolat|chocolate:cacao,Svizzera,Pasqua,Willy Wonka,San Valentino,nero,brufolo,Perugia,gelato,budino,biscotto,torta,caramella,biglietto,fabbrica,ragazzo,pelle
+biscotto|cookie|biscuit|galleta:latte,nonna,Babbo Natale,briciola,scatola,forno,tè,mostro blu,barattolo,mostro,forma,cioccolato,caramella,marmellata,torta,pane,tazza
+caramella|candy|bonbon|caramelo:Halloween,carie,carta,sconosciuto,gomma,dentista,Hansel e Gretel,tosse,bambino,miele,strega,biscotto,marmellata,dente,cioccolato,forno~zucchero
+marmellata|jam|confiture|mermelada:pane,barattolo,fragola,burro,Paddington,crostata,appiccicoso,nonna,colazione,pentola,orso,miele,panna,cornetto,caramella,biscotto,colla
+miele|honey|miel|miel:ape,orso,Winnie the Pooh,tosse,giallo,barattolo,luna,alveare,marmellata,caramella,panna,cornetto,budino~fiore,primavera,regina,bianco
+panna|cream|crème|nata:fragola,montare,torta,bianco,caffè,tortellini,latte,spray,mucca,gelato,spruzzo,marmellata,miele,budino,biscotto,profumo,farina
+budino|pudding|pudding|pudin:tremare,cucchiaio,cioccolato,vaniglia,ospedale,Inghilterra,stampo,morbido,panna,cornetto,minestra,terremoto,tè,forma,miele,Pasqua,gelato
+cornetto|croissant|croissant|cruasán:Francia,burro,bar,cappuccino,luna,crema,mattina,sfoglia,colazione,marmellata,budino,miele,tazza,pelle,panna,incontro,bicchiere
+acqua|water|eau|agua:mare,H2O,fiume,rubinetto,deserto,vita,ghiaccio,trasparente,vasca,bagno,borraccia,sete,bottiglia,anguria,cascata,vino,birra
+vino|wine|vin|vino:uva,Francia,rosso,cantina,ubriaco,Bacco,sommelier,Gesù,bottiglia,alcol,qualità,barile,tovaglia,etichetta,macchia,birra,volpe
+birra|beer|bière|cerveza:schiuma,Germania,luppolo,Homer Simpson,pub,ubriaco,Oktoberfest,partita,amicizia,barile,pancia,amico,vino,barista,caffè,alcol,acqua
+caffè|coffee|café|café:mattina,tazza,Napoli,zucchero,George Clooney,insonnia,nero,Brasile,abitudine,colazione,giorno,macchina,conversazione,barista,panna,tè,birra
+tè|tea|thé|té:Inghilterra,limone,Cina,bustina,cinque del pomeriggio,biscotto,Cappellaio Matto,tazza,pesca,foglia,caffè,succo,budino,giallo,birra,alcol,servizio
+succo|juice|jus|zumo:arancia,cannuccia,frutta,colazione,vitamina,bambino,spremere,mela,pera,pesca,salute,tè,alcol,carrello,anatra,caffè,cocktail
+alcol|alcohol|alcool|alcohol:ubriaco,discoteca,patente,vino,disinfettante,festa,vodka,proibizionismo,succo,cocktail,birra,tovaglia,tè,ghiaccio,cerotto,ferita~barista
+cocktail|cocktail|cocktail|cóctel:James Bond,ombrello,aperitivo,shaker,ghiaccio,spiaggia,oliva,mojito,barista,ananas,alcol,olio,succo,colazione,spia,pistola,pioggia
+ghiaccio|ice|glace|hielo:freddo,scivolare,pattino,Titanic,polo,inverno,pinguino,sciogliere,cocktail,superficie,età,acqua,sud,colazione,gelato,nord,cappotto
+colazione|breakfast|petit déjeuner|desayuno:mattina,cornetto,caffè,cereali,Tiffany,albergo,latte,sveglia,tazza,succo,marmellata,frutta,ghiaccio,pranzo,burro,bar,abitudine
+pranzo|lunch|déjeuner|almuerzo:mezzogiorno,domenica,nonna,mensa,pausa,tavola,panino,ufficio,famiglia,cena,colazione,ricetta,ghiaccio,fame,vassoio,povero,sigaretta
+cena|dinner|dîner|cena:sera,ristorante,appuntamento,Leonardo da Vinci,candela,delitto,tavola,ospite,tavolo,conversazione,cucina,invito,pranzo,fame,tramonto,colazione,sete
+fame|hunger|faim|hambre:stomaco,lupo,digiuno,brontolare,Africa,spuntino,frigorifero,povertà,pancia,sciopero,dieta,cena,sete,farfalla,pranzo,ricetta~diamante
+sete|thirst|soif|sed:deserto,acqua,sale,estate,vampiro,sport,cammello,gola,bicchiere,salute,fame,ricetta,caldo,borraccia,mare,cena~urlo
+ricetta|recipe|recette|receta:nonna,ingrediente,libro,medico,segreto,dose,farmacia,televisione,medicina,tradizione,metodo,farmacista,gusto,cucina,cuoco,sete,visita
+testa|head|tête|cabeza:cappello,cervello,collo,ghigliottina,capelli,mal di testa,moneta,calcio (sport),cuscino,faccia,rivoluzione,scusa,occhio~strega,fungo,cuoco,sciarpa
+faccia|face|visage|cara:trucco,sorriso,maschera,ruga,schiaffo,specchio,espressione,Facebook,testa,occhio,naso,teatro,attore,amicizia,amico~pennello,ragazza
+occhio|eye|œil|ojo:lacrima,occhiali,vista,pirata,ciclope,blu,ciglia,Sauron,lente,faccia,naso,tristezza,torre,testa,bocca~aquila,carota
+naso|nose|nez|nariz:Pinocchio,odore,raffreddore,fazzoletto,pagliaccio,Cleopatra,dito,starnuto,bugia,profumo,occhio,bocca,faccia,orecchio,serpente,regina~benzina
+bocca|mouth|bouche|boca:bacio,dente,lingua,rossetto,parlare,Roma,dentista,Rolling Stones,labbra,tovagliolo,parola,naso,orecchio,spazzolino,dentifricio,sorriso,occhio
+orecchio|ear|oreille|oreja:Van Gogh,suono,orecchino,Dumbo,elfo,cerume,cuffia,sordo,cuffie,conchiglia,bocca,dente,sveglia,bosco,naso,lingua~notte
+dente|tooth|dent|diente:dentista,topolino,carie,vampiro,squalo,sorriso,dentifricio,latte,spazzolino,bocca,coccodrillo,radice,corona,orecchio,lingua,bianco,caramella
+lingua|tongue|langue|lengua:Einstein,gelato,parlare,serpente,Rolling Stones,straniero,bacio,gusto,bocca,dizionario,dente,capelli,orecchio,barba,ambasciata,passaporto~flauto
+capelli|hair|cheveux|pelo:parrucchiere,Rapunzel,shampoo,calvo,pettine,biondo,Sansone,forbici,spazzola,testa,radice,bambola,onda,vento,coda,lingua,barba
+barba|beard|barbe|barba:rasoio,Babbo Natale,hipster,uomo,mento,Garibaldi,pirata,saggio,capra,padre,nano,tovagliolo,pennello,capelli,baffi,pantaloni,violino
+baffi|mustache|moustache|bigote:Super Mario,gatto,Dalí,Freddie Mercury,latte,Hercule Poirot,poliziotto,Messico,barba,collo,dente,capelli,spalla,rapina,maschera~microfono,regina
+collo|neck|cou|cuello:giraffa,vampiro,collana,cravatta,sciarpa,camicia,bottiglia,torcicollo,testa,medaglia,baffi,spalla,altezza,conchiglia,aria condizionata,barba,braccio
+spalla|shoulder|épaule|hombro:zaino,pappagallo,piangere,nuoto,braccio,comico,alzata,massaggio,borsone,collo,farfalla,risata,baffi,mano,pirata,gabbia,crema
+braccio|arm|bras|brazo:muscolo,abbraccio,tatuaggio,gomito,Popeye,vaccino,Venere di Milo,ferro,spalla,siringa,marinaio,mano,tosse,collo,dito,oliva,veterinario
+mano|hand|main|mano:dito,guanto,anello,saluto,Maradona,matrimonio,carta,applauso,aiuto,destino,crema,asciugamano,sapone,tasca,unghia,braccio,giardiniere
+dito|finger|doigt|dedo:anello,E.T.,unghia,impronta,puntare,pianoforte,dieci,naso,mano,tastiera,interruttore,lavagna,voto,braccio,petto,lezione~alieno
+unghia|nail|ongle|uña:smalto,mordere,lima,gatto,dito,nervosismo,estetista,lavagna,strega,chitarra,colla,mano,petto,medaglia,traffico,bellezza,schiena
+petto|chest|poitrine|pecho:gorilla,cuore,palestra,pollo,respiro,coraggio,depilazione,tosse,unghia,schiena,ala,dito,pancia,vita,aria,eroe,pericolo
+schiena|back|dos|espalda:zaino,dolore,Notre-Dame,materasso,letto,pugnale,tatuaggio,peso,petto,pancia,tacco,campana,unghia,gamba~palestra,valigia,bilancia
+pancia|belly|ventre|barriga:birra,gravidanza,Buddha,fame,farfalla,ombelico,Babbo Natale,digestione,risata,stomaco,schiena,gamba,religione,petto,ginocchio,madre,figlio
+gamba|leg|jambe|pierna:pirata,calcio (sport),gonna,ginocchio,correre,tavolo,sci,ballerina,pantaloni,pancia,donna,schiena,piede~preghiera,cerotto,ferita,neve
+ginocchio|knee|genou|rodilla:proposta di matrimonio,menisco,caduta,preghiera,cerotto,gamba,calciatore,cavaliere,ferita,piede,governo,stipendio,pancia,cuore,pantaloni,gonna,drago
+piede|foot|pied|pie:scarpa,Cenerentola,Italia,calzino,puzza,Achille,sabbia,solletico,passo,pavimento,ritmo,ginocchio,cuore,odore,gamba,sangue,tartaruga
+cuore|heart|cœur|corazón:amore,San Valentino,infarto,battito,Cupido,sangue,carta,ritmo,sentimento,poesia,petto,carta da gioco,regina,piede,rosa,fidanzato,coppia
+sangue|blood|sang|sangre:vampiro,rosso,ferita,vena,donatore,zanzara,delitto,cuore,cerotto,vittima,omicidio,gruppo,operazione,carne,macellaio,cervello,piede
+cervello|brain|cerveau|cerebro:intelligenza,zombie,pensiero,Einstein,cranio,memoria,noce,Alzheimer,idea,testa,sangue,osso,genio,elefante,cuore,pelle,virus
+osso|bone|os|hueso:cane,scheletro,frattura,gesso,dinosauro,brodo,calcio (minerale),pirata,prosciutto,cervello,pelle,museo,latte,sangue,muscolo,armadio,morte
+pelle|skin|peau|piel:tatuaggio,sole,crema,brufolo,serpente,ruga,giacca,abbronzatura,moto,portafoglio,borsa,stivale,osso,muscolo,cornetto,cervello,stomaco
+muscolo|muscle|muscle|músculo:palestra,Hulk,proteina,crampo,forza,Schwarzenegger,braccio,stretching,riscaldamento,uomo,pelle,stomaco,osso,voce,verde,rabbia,carne
+stomaco|stomach|estomac|estómago:fame,digestione,farfalla,acido,nausea,cibo,balena,ulcera,pancia,muscolo,voce,limone,gravidanza,oceano,pelle,corpo~dieta
+voce|voice|voix|voz:cantante,microfono,urlo,Sirenetta,telefono,coro,Siri,mal di gola,persona,stomaco,corpo,palco,stadio,muscolo,sorriso~canzone,forchetta
+corpo|body|corps|cuerpo:anima,spiaggia,morto,atleta,nudo,museo di cera,donna,salute,persona,voce,sorriso,zombie,vergogna,sport,stomaco,lacrima~muscolo
+sorriso|smile|sourire|sonrisa:felicità,dente,Monna Lisa,emoji,fotografia,dentista,Joker,labbra,spazzolino,dentifricio,macchina fotografica,faccia,gioia,corpo,lacrima,bocca,voce
+lacrima|tear|larme|lágrima:pianto,occhio,cipolla,tristezza,film,coccodrillo,fazzoletto,gioia,sconfitta,funerale,felicità,sentimento,sorriso,labbra,neonato,corpo,tatuaggio
+labbra|lips|lèvres|labios:bacio,rossetto,bocca,silicone,balsamo,fischio,Angelina Jolie,rosso,sorriso,lacrima,tatuaggio,parola,tovagliolo~trucco,borsa,taxi,microfono
+tatuaggio|tattoo|tatouage|tatuaje:ago,inchiostro,marinaio,per sempre,pelle,prigione,delfino,rockstar,frase,schiena,calciatore,braccio,labbra,bussola,amicizia,lacrima,nuoto
+famiglia|family|famille|familia:domenica,mafia,litigio,cognome,pranzo,Simpson,eredità,album,amore,foto di gruppo,divano,vacanza,cane,madre,telecomando,partita,nonna
+madre|mother|mère|madre:gravidanza,Freud,maggio,Teresa di Calcutta,neonato,cucina,Bohemian Rhapsody,abbraccio,figlio,famiglia,padre,sogno,suora,pancia~braccio,orso,amico
+padre|father|père|padre:Darth Vader,barba,cravatta,Dio,automobile,autorità,Pinocchio,figlio,madre,uomo,famiglia,figlia,buio,lato~settimana,missione,luce
+figlio|son|fils|hijo:erede,scuola,gravidanza,Gesù,capriccio,paghetta,neonato,Simba,padre,figlia,madre,bambino,culla,nonna,fratello,trono,pancia
+figlia|daughter|fille|hija:principessa,bambola,gelosia,matrimonio,erede,trecce,adolescente,Elsa,figlio,fratello,fiaba,fidanzato,padre,sorella,spazzola,giocattolo,trono
+fratello|brother|frère|hermano:Super Mario,litigio,gemello,Caino,Wright,camera,Grande Fratello,gioco,sorella,figlia,aereo,telecamera,figlio,nonno~differenza,anima,cugino
+sorella|sister|sœur|hermana:Cenerentola,suora,vestito prestato,gemello,litigio,Kardashian,camera,segreto,fratello,nonno,missione,figlia,nonna~differenza,anima,figlio,marito
+nonno|grandfather|grand-père|abuelo:Heidi,pensione,guerra,cantiere,bastone,racconto,poltrona,dentiera,sorella,nonna,carota,fratello,marito,ufficio postale,età~operaio,muratore
+nonna|grandmother|grand-mère|abuela:lupo,uncinetto,ricetta,Cappuccetto Rosso,occhiali,pranzo,rughe,paghetta,fiaba,cugino,tradizione,consiglio,borsellino,maglione,infanzia,nonno,marito
+marito|husband|mari|marido:anello,divano,suocera,partita,altare,tradimento,calzino,divorzio,moglie,nonna,coppia,nonno,zio,risultato,birra,chiesa~avvocato
+moglie|wife|épouse|esposa:anello,altare,anniversario,Barbablù,suocera,divorzio,cognome,Enrico VIII,marito,zio,nonna,cugino,chiesa,famiglia,nome~avvocato,coppia
+zio|uncle|oncle|tío:Paperone,America,cugino,barzelletta,mancia,Sam,Fester,Vanja,moglie,risata,marito,neonato,soldi,ricco~nonna,gemello,hamburger
+cugino|cousin|cousin|primo:zio,vacanza,estate,gioco,matrimonio,Hazzard,nonna,coetaneo,neonato,infanzia,moglie,gemello~bambino,fratello,regola,marito,fidanzato
+neonato|newborn|nouveau-né|recién nacido:pannolino,pianto,cicogna,biberon,ospedale,latte,notte insonne,culla,nascita,passeggino,madre,figlio,nome,gioia,vaccino,cugino,gemello
+gemello|twin|jumeau|gemelo:uguale,zodiaco,Romolo,Shining,scambio,camicia,DNA,due,differenza,sorella,fratello,anima,neonato,fidanzato,cugino,matrimonio,risultato
+fidanzato|boyfriend|petit ami|novio:bacio,San Valentino,gelosia,anello,Barbie,appuntamento,messaggio,amore,matrimonio,gemello,rosa,cuore,coppia,figlia,bambola,neonato,divorzio
+matrimonio|wedding|mariage|boda:anello,riso,sposa,chiesa,torta,abito bianco,testimone,confetto,campana,cugino,promessa,mano,figlia,sindaco,data,fidanzato,divorzio
+divorzio|divorce|divorce|divorcio:avvocato,Enrico VIII,litigio,tribunale,alimenti,casa,firma,tradimento,moglie,marito,coppia,matrimonio,contratto,gelosia,causa,legge,fidanzato
+uomo|man|homme|hombre:barba,Adamo,cravatta,Marte,Vitruvio,luna,genere,muscolo,pantaloni,donna,padre,bambino~pianeta,curiosità,alieno,palestra,braccio
+donna|woman|femme|mujer:Eva,mimosa,Venere,tacco,gonna,genere,otto marzo,Wonder Woman,diritto,corpo,borsa,rossetto,vestito,uomo,bambino,gamba,ragazzo
+bambino|child|enfant|niño:gioco,scuola,capriccio,Peter Pan,caramella,disegno,parco,innocenza,altalena,fantasia,cartone animato,energia,carrello,domanda,curiosità,infanzia,ragazzo
+ragazzo|boy|garçon|chico:adolescente,pallone,brufolo,scuola,skateboard,motorino,Harry Potter,gioventù,ragazza,bambino,gruppo di amici,amico,donna,cioccolato,pelle~videogioco,figlia
+ragazza|girl|fille|chica:trucco,adolescente,vestito,orecchino di perla,scuola,cotta,Ipanema,gioventù,ragazzo,amico,bambino,nemico~pennello,specchio,faccia,mago,gruppo di amici
+amico|friend|ami|amigo:segreto,fiducia,cane,birra,serie TV,Facebook,scuola,abbraccio,consiglio,aiuto,collega,compagnia,gruppo,scherzo,amicizia,ragazza,nemico
+nemico|enemy|ennemi|enemigo:guerra,odio,battaglia,Joker,Risiko,vendetta,spia,rivale,amico,vicino,ragazza,ospite,rischio,obiettivo,giustizia~tamburo,campo
+vicino|neighbor|voisin|vecino:rumore,zucchero in prestito,siepe,Totoro,condominio,litigio,pianerottolo,Flanders,tosaerba,appartamento,trapano,quartiere,curiosità,erba,nemico,ospite,amico
+ospite|guest|invité|invitado:cena,divano,pesce dopo tre giorni,albergo,talk show,regalo,campanello,Lumière,salotto,vicino,straniero,nemico,turista,politico,opinione~amico,cittadino
+straniero|foreigner|étranger|extranjero:passaporto,lingua,frontiera,accento,viaggio,Camus,visto,turista,ambasciata,lingua straniera,cittadino,ospite,vicino~bocca,gusto,dizionario,esperienza
+turista|tourist|touriste|turista:fotografia,mappa,sandali con calzini,Venezia,guida,souvenir,vacanza,coda,straniero,monumento,cartolina,macchina fotografica,giro,cittadino,piano,magnete,ospite
+cittadino|citizen|citoyen|ciudadano:voto,diritto,tasse,Rivoluzione francese,passaporto,Orson Welles,città,legge,straniero,turista,capo,collega,stipendio,governo,avvocato,giudice~ospite
+capo|boss|patron|jefe:ufficio,ordine,videogioco,stipendio,mafia,licenziamento,riunione,tribù,azienda,segretaria,scrivania,decisione,collega,cittadino,lavoro,cravatta,esperienza
+collega|colleague|collègue|compañero:ufficio,pausa caffè,riunione,pettegolezzo,stampante,Fantozzi,email,Natale aziendale,computer,amico,scherzo,aperitivo,capo,vittima,cravatta,azienda,campanello
+vittima|victim|victime|víctima:delitto,processo,ladro,detective,sangue,bullo,truffa,gesso a terra,collega,genio,omicidio,tribunale,assicurazione,capo,eroe,gruppo di amici,odio
+genio|genius|génie|genio:Einstein,Aladino,lampada,tre desideri,Leonardo da Vinci,intelligenza,scacchi,invenzione,idea,capolavoro,vittima,eroe,cervello,re,collega,gigante,tappeto
+eroe|hero|héros|héroe:mantello,Ercole,coraggio,medaglia,Superman,salvataggio,fumetto,monumento,genio,gigante,mito,mutande,elicottero,piazza,vittima,nano,pericolo
+gigante|giant|géant|gigante:Golia,Gulliver,alto,fagiolo,Hagrid,GGG,scarpa,basket,balena,eroe,nano,girasole,altezza,genio,re~vittima,regina
+nano|dwarf|nain|enano:Biancaneve,sette,giardino,miniera,Gimli,barba,basso,Brontolo,regina,gigante,re,ascia,eroe,settimana,arcobaleno,carbone,oro
+re|king|roi|rey:corona,trono,scacchi,castello,Artù,Simba,sciabola,carta,leone,popolo,regina,cavaliere,nano,principessa,torre,genio,gigante
+regina|queen|reine|reina:corona,Elisabetta,ape,scacchi,Freddie Mercury,cuore,Cleopatra,Biancaneve,trono,banconota,formica,francobollo,re,nano,principe,cavaliere,principessa
+principe|prince|prince|príncipe:azzurro,rospo,William,Machiavelli,cavallo,bacio,Cenerentola,volpe,rana,regina,principessa,potere,re,cavaliere,intelligenza,uva~nano
+principessa|princess|princesse|princesa:Disney,pisello,torre,castello,rosa,drago,Diana,Leia,fiaba,figlia,cavaliere,principe,re,regina,pirata,altezza,pezzo
+cavaliere|knight|chevalier|caballero:armatura,spada,Artù,drago,Zodiaco,Batman,torneo,scacchi,ginocchio,principessa,re,pirata,giustizia,regina,principe,ladro,leggenda
+pirata|pirate|pirate|pirata:Johnny Depp,tesoro,benda,pappagallo,uncino,rum,bandiera,galeone,pala,mappa,internet,orecchino,osso,occhio,gamba,cavaliere,ladro
+ladro|thief|voleur|ladrón:Lupin,banca,notte,passamontagna,polizia,gioielli,Robin Hood,Ali Babà,crimine,corsa,vittima,poliziotto,sacco,diamante,portafoglio,rapina,pirata
+assassino|murderer|assassin|asesino:coltello,maggiordomo,prigione,delitto,Agatha Christie,film horror,seriale,impronta,ladro,urlo,pirata,vassoio,ricco,treno,omicidio~carne,cuoco
+medico|doctor|médecin|médico:camice,ospedale,ricetta,stetoscopio,Dr. House,mela,malattia,sala d'attesa,salute,visita,infermiere,farmacista,zuppa,rivista,dentista~scienziato,avvocato
+infermiere|nurse|infirmier|enfermero:siringa,ospedale,cerotto,camice,notte,Joker,termometro,paziente,ambulanza,medico,farmacista,dentista,ago,febbre,avvocato~scienziato,ferita
+dentista|dentist|dentiste|dentista:trapano,carie,paura,sorriso,poltrona,anestesia,spazzolino,Nemo,dente,caramella,dentifricio,dolore,bocca,appuntamento,infermiere,avvocato,operazione
+avvocato|lawyer|avocat|abogado:tribunale,toga,giudice,divorzio,legge,Saul Goodman,parcella,difesa,causa,diritto,cliente,contratto,dentista,giustizia,infermiere,poliziotto,cittadino
+giudice|judge|juge|juez:martelletto,sentenza,toga,tribunale,legge,X Factor,imparziale,Dredd,avvocato,giustizia,decisione,martello,poliziotto,dentista,pompiere,cittadino~infermiere
+poliziotto|police officer|policier|policía:manette,ciambella,pistola,sirena,multa,ladro,distintivo,CHiPs,baffi,polizia,pompiere,giudice,buco,avvocato,soldato~gara,rapina
+pompiere|firefighter|pompier|bombero:fuoco,scala,gatto sull'albero,calendario,sirena,camion,elmetto,idrante,ascia,soldato,poliziotto,spazzatura,giudice,insegnante~sfortuna,cantina,passo
+soldato|soldier|soldat|soldado:guerra,fucile,elmetto,Ryan,trincea,marcia,piombo,mimetica,esercito,missione,binocolo,coraggio,pompiere,insegnante,cacciatore,poliziotto,studente
+insegnante|teacher|enseignant|profesor:scuola,lavagna,voto,compito,interrogazione,gesso,L'attimo fuggente,vacanza estiva,attenzione,esempio,soldato,studente,pompiere,cuoco,osso~unghia,allenatore
+studente|student|étudiant|estudiante:esame,università,zaino,fuori sede,pasta al tonno,libro,Erasmus,tesi,insegnante,cuoco,soldato,cameriere,progetto,lingua straniera~pompiere,barista,risultato
+cuoco|cook|cuisinier|cocinero:cappello,padella,Ratatouille,MasterChef,stella Michelin,coltello,ricetta,sale,cucina,studente,cameriere,topo,ristorante,insegnante,barista~strega,testa
+cameriere|waiter|serveur|camarero:vassoio,mancia,ordinazione,ristorante,conto,papillon,mosca nella zuppa,taccuino,servizio,tovagliolo,barista,cuoco,studente,contadino,banca~ordine,cena
+barista|bartender|barman|barman:cocktail,caffè,bancone,shaker,pub,ubriaco,confidenze,mancia,bar,cameriere,birra,contadino,cuoco,operaio,ananas,ombrello~alcol
+contadino|farmer|fermier|granjero:trattore,campo,mucca,forcone,stivale,alba,raccolto,scarpe grosse cervello fino,campagna,fattoria,verdura,seme,terra,barista,operaio,pescatore,erba
+operaio|worker|ouvrier|obrero:fabbrica,casco,sciopero,turno,tuta,sindacato,Charlie Chaplin,cantiere,muratore,astronauta,contadino,barista,idraulico,prodotto,macchina,farmacia~diritto
+muratore|bricklayer|maçon|albañil:mattone,cemento,cantiere,casco,cazzuola,tre porcellini,fischio,canottiera,operaio,muro,idraulico,contadino,elettricista,palazzo,lupo~pala,nonno
+idraulico|plumber|plombier|fontanero:Super Mario,tubo,rubinetto,perdita,chiave inglese,bagno,introvabile,sifone,meccanico,muratore,elettricista,parcheggio,operaio~acqua,vasca,contadino,autista
+elettricista|electrician|électricien|electricista:filo,scossa,lampadina,cortocircuito,interruttore,cacciavite,presa,nastro isolante,elettricità,idraulico,meccanico,lampada,luce,vite,muratore,autista,attenzione
+meccanico|mechanic|mécanicien|mecánico:motore,olio,officina,automobile,chiave inglese,conto salato,Formula 1,calendario,garage,idraulico,pilota,elettricista,autista,volante,ingegnere~gara,muratore
+autista|driver|chauffeur|conductor:volante,autobus,limousine,patente,Lady Diana,Taxi Driver,strada,non parlare,taxi,automobile,meccanico,pilota,incidente,elettricista,marinaio~alcol,esame
+pilota|pilot|pilote|piloto:aereo,Top Gun,casco,occhiali da sole,turbolenza,cielo,Formula 1,annuncio,meccanico,autista,marinaio,pescatore~gara,volante,blu,nuvola,aquilone
+marinaio|sailor|marin|marinero:mare,nodo,Popeye,ancora,porto,tatuaggio,una donna in ogni porto,Sindbad,corda,bussola,promessa,nave,braccio,pilota,pescatore,delfino,autista
+pescatore|fisherman|pêcheur|pescador:rete da pesca,amo,barca,pazienza,San Pietro,verme,stivale,alba,pesce,marinaio,cacciatore,gallo,contadino,panettiere,pilota,macellaio,mare
+cacciatore|hunter|chasseur|cazador:fucile,Bambi,cane,Cappuccetto Rosso,preda,bosco,trofeo,cinghiale,pescatore,macellaio,soldato,marinaio,panettiere~fragola,fungo,fata,nonna
+macellaio|butcher|boucher|carnicero:carne,coltello,grembiule,sangue,bistecca,mucca,gancio,vegano,cacciatore,panettiere,reggiseno,pescatore,parrucchiere~assassino,cuoco,anguria,pepe
+panettiere|baker|boulanger|panadero:pane,notte,farina,forno,lievito,baguette,alba,profumo,quartiere,macellaio,parrucchiere,pescatore,grano,cacciatore,sarto~pasta,sacco
+parrucchiere|hairdresser|coiffeur|peluquero:forbici,capelli,pettegolezzo,shampoo,specchio,phon,rivista,tinta,pettine,spazzola,panettiere,sarto,modella,macellaio,giardiniere,villaggio,collega
+sarto|tailor|tailleur|sastre:ago,filo,abito,metro,imperatore nudo,sette in un colpo,stoffa,su misura,misura,forbici,parrucchiere,giardiniere,sera,panettiere,giornalista,altezza,tenda
+giardiniere|gardener|jardinier|jardinero:rosa,cesoie,siepe,erba,annaffiare,innaffiatoio,Edward mani di forbice,guanto,tosaerba,giardino,sarto,giornalista,mano,parrucchiere,scrittore~vicino,tubo
+giornalista|journalist|journaliste|periodista:notizia,intervista,Tintin,Clark Kent,scoop,microfono,fonte,edicola,giornale,giardiniere,scrittore,razzo,occhiali,sarto,poeta,radio~cartolina
+scrittore|writer|écrivain|escritor:libro,penna,Shining,blocco,romanzo,Nobel,macchina da scrivere,editore,fantasia,giornalista,poeta,giardiniere,pittore~ascia,albergo,gemello,scrivania
+poeta|poet|poète|poeta:Dante,rima,Leopardi,amore,malinconia,alloro,verso,estinto,sentimento,poesia,scrittore,pittore,autunno,corona,dinosauro,giornalista,fotografo
+pittore|painter|peintre|pintor:tela,Picasso,pennello,modella,tavolozza,Van Gogh,imbianchino,basco,colore,quadro,fotografo,vernice,poeta,scrittore,attore,ragno,capra
+fotografo|photographer|photographe|fotógrafo:flash,matrimonio,modella,obiettivo,paparazzo,cheese,treppiede,rullino,macchina fotografica,fotografia,pittore,attore,poeta,cantante~moda,calendario,rivista
+attore|actor|acteur|actor:Hollywood,Oscar,copione,teatro,Leonardo DiCaprio,red carpet,controfigura,maschera,film,compagnia,sipario,palco,fotografo,cantante,pittore,ballerina,faccia
+cantante|singer|chanteur|cantante:microfono,Sanremo,concerto,Adele,doccia,playback,karaoke,palco,canzone,voce,attore,ballerina,musicista,fotografo~teatro,sipario,pittore
+ballerina|dancer|danseuse|bailarina:tutù,punte,cigno,Carla Fracci,scarpe,Degas,Billy Elliot,carillon,gamba,cantante,musicista,lago,attore,scienziato~fotografo,ingegnere,pittore
+musicista|musician|musicien|músico:strumento,orchestra,Mozart,spartito,concerto,squattrinato,orecchio assoluto,strada,metropolitana,musica,ballerina,scienziato,cantante,gente,bacchetta,ingegnere,flauto
+scienziato|scientist|scientifique|científico:laboratorio,Einstein,esperimento,camice,microscopio,pazzo,Nobel,Frankenstein,scoperta,curiosità,scienza,musicista,ingegnere,farmacista,ballerina,architetto~medico
+ingegnere|engineer|ingénieur|ingeniero:ponte,calcolo,Politecnico,progetto,Wolowitz,casco,matematica,Fantozzi,motore,architetto,numero,occhiali,scienziato,problema,calcolatrice,errore,musicista
+architetto|architect|architecte|arquitecto:progetto,Gaudí,Renzo Piano,occhiali tondi,nero,edificio,matita,plastico,ingegnere,palazzo,segretaria,scienziato,postino~colore,gomma,elezione,linea
+segretaria|secretary|secrétaire|secretaria:telefono,agenda,capo,appuntamento,tastiera,Bond,ufficio,tailleur,computer,architetto,postino,scrivania,azienda,ingegnere,commesso~giorno,data
+postino|postman|facteur|cartero:lettera,cane,Troisi,bicicletta,suona due volte,pacco,campanello,Neruda,francobollo,ufficio postale,segretaria,commesso,catena,architetto,prete~ingegnere,suora
+commesso|shop assistant|vendeur|dependiente:negozio,cassa,cliente,sconto,taglia,scaffale,posso aiutarla,saldi,supermercato,postino,prete,segretaria,suora,etichetta,misura~bibliotecario,prodotto
+prete|priest|prêtre|sacerdote:chiesa,messa,confessione,Don Matteo,tonaca,campana,esorcismo,celibato,Bibbia,funerale,commesso,suora,postino,papa,offerta~corda,suono
+suora|nun|religieuse|monja:convento,velo,Sister Act,preghiera,scuola,Teresa di Calcutta,Lourdes,rosario,sorella,missione,prete,papa,zucchero,madre,commesso,presidente,grotta
+papa|pope|pape|papa:Vaticano,bianco,fumata,San Pietro,Francesco,conclave,Avignone,balcone,religione,folla,suora,presidente,fumo,ponte,prete,ministro~chiave
+presidente|president|président|presidente:Casa Bianca,elezione,Lincoln,discorso,bandiera,Quirinale,scorta,mandato,paese,elicottero,banconota,potere,papa,ministro,politico,sindaco,suora
+ministro|minister|ministre|ministro:governo,auto blu,parlamento,scandalo,dimissioni,Silly Walks,poltrona,economia,crisi,presidente,politico,papa,sindaco,fiducia~politica,partito,democrazia
+politico|politician|homme politique|político:elezione,promessa,bugia,comizio,partito,talk show,corruzione,stretta di mano,discorso,politica,sindaco,fiducia,ministro,presidente,candidato,spia,ospite
+sindaco|mayor|maire|alcalde:città,fascia,matrimonio,elezione,buca per strada,Peppone,municipio,multa,politico,spia,presidente,ministro,detective~astronauta,gente,appartamento,abitante
+spia|spy|espion|espía:James Bond,segreto,Guerra Fredda,microfono nascosto,KGB,travestimento,binocolo,Mata Hari,ambasciata,satellite,missione,nemico,sindaco,detective,distanza,politico,astronauta
+detective|detective|détective|detective:Sherlock Holmes,lente,delitto,Poirot,impermeabile,indizio,Conan,pipa,prova,vittima,omicidio,spia,astronauta,sindaco,mago~soluzione,occhiali
+astronauta|astronaut|astronaute|astronauta:luna,razzo,Armstrong,tuta,Houston,casco,gravità,Samantha Cristoforetti,spazio,operaio,detective,mago,problema,spia,pagliaccio,passo~centro
+mago|magician|magicien|mago:coniglio,cilindro,bacchetta,Houdini,trucco,Merlino,carta,sparire,cappello,spettacolo,carta da gioco,tovaglia,sega,fazzoletto,magia,astronauta,pagliaccio
+pagliaccio|clown|clown|payaso:circo,naso rosso,IT,parrucca,palloncino,Joker,torta in faccia,Leoncavallo,tristezza,trucco,naso,mago,modella,astronauta,allenatore~spettacolo,compagnia
+modella|model|mannequin|modelo:passerella,dieta,Naomi Campbell,rivista,Milano,tacco,alta,fotografo,moda,pittore,calendario,pagliaccio,allenatore,parrucchiere,obiettivo,mago,arbitro
+allenatore|coach|entraîneur|entrenador:panchina,tattica,spogliatoio,fischietto,Mourinho,lavagna,esonero,Pokémon,squadra,arbitro,modella,pagliaccio,calciatore,borsone,bagnino~giocatore,vernice
+arbitro|referee|arbitre|árbitro:fischietto,cartellino,VAR,insulti,rigore,cornuto,Collina,monetina,decisione,regola,partita,errore,fischio,allenatore,gol,calciatore,modella
+calciatore|footballer|footballeur|futbolista:pallone,velina,milioni,tatuaggio,gol,figurina,scarpini,simulazione,maglia,stadio,Ferrari,stipendio,ginocchio,arbitro,tassista,calcio,colla
+tassista|taxi driver|chauffeur de taxi|taxista:tassametro,aeroporto,New York,giallo,De Niro,traffico,chiacchiera,mancia,taxi,calciatore,veterinario,arbitro,farmacista,conversazione,gente~allenatore,bibliotecario
+veterinario|vet|vétérinaire|veterinario:cane,gatto,vaccino,collare elisabettiano,gabbia,animale,Dr. Dolittle,zecca,tassista,farmacista,calciatore,bibliotecario,braccio,siringa,zoo,uccello,padrone
+farmacista|pharmacist|pharmacien|farmacéutico:ricetta,pillola,croce verde,camice,sciroppo,Breaking Bad,cerotto,laboratorio,farmacia,medicina,infermiere,veterinario,bibliotecario,scienziato,medico,droga,tassista
+bibliotecario|librarian|bibliothécaire|bibliotecario:silenzio,libro,occhiali,scaffale,prestito,La Mummia,catalogo,polvere,biblioteca,farmacista,bagnino,veterinario~supermercato,commesso,prodotto,tassista,nonna
+bagnino|lifeguard|maître-nageur|socorrista:Baywatch,spiaggia,fischietto,abbronzatura,salvagente,Rimini,annegare,costume rosso,costume da bagno,piscina,bibliotecario,farmacista,allenatore,arbitro,sole,pelle~veterinario
+vestito|dress|robe|vestido:donna,festa,gruccia,Marilyn Monroe,sartoria,estate,cerniera,elegante,armadio,ragazza,ferro da stiro,etichetta,bambola,valigia,camicia,maglietta,pantaloni
+camicia|shirt|chemise|camisa:bottone,colletto,cravatta,ufficio,ferro da stiro,manica,hawaiana,forza,collo,gemello,macchia,giacca,vestito,maglietta,maglione,cappotto,muscolo
+maglietta|T-shirt|t-shirt|camiseta:cotone,estate,concerto,stampa,bagnata,scollo,calcio (sport),lavatrice,camicia,maglione,vestito,pantaloni,macchia,calzino~jeans,nazione,gamba
+maglione|sweater|pull|jersey:lana,inverno,Natale,nonna,pizzicare,collo alto,Norvegia,infeltrito,maglietta,pantaloni,cappotto,coperta,noce,minestra,tradizione,camicia,jeans
+pantaloni|trousers|pantalon|pantalones:gamba,tasca,cintura,cerniera,jeans,piega,Obelix,uomo,gonna,maglione,borsellino,vestito,giacca,ferro da stiro,barba,maglietta,ginocchio
+jeans|jeans|jean|vaqueros:Levi's,strappo,blu,cowboy,Genova,tasca,America,denim,pantaloni,giacca,gonna,cappello,carta igienica,porto,maglione~maglietta,cappotto
+gonna|skirt|jupe|falda:Scozia,vento,gamba,minigonna,hula,scuola,pieghe,flamenco,donna,pantaloni,jeans,giacca,cappello,unicorno,chitarra,cappotto,ginocchio
+giacca|jacket|veste|chaqueta:cravatta,pelle,bottone,ufficio,tasca,Fonzie,gruccia,Michael Jackson,cappotto,camicia,jeans,gonna,pantaloni,portafoglio,zombie,cappello,pettine
+cappotto|coat|manteau|abrigo:inverno,lana,freddo,attaccapanni,Matrix,Gogol,lungo,bottone,giacca,sciarpa,coperta,cappello,maglione,guanto,corridoio,ghiaccio,gonna
+cappello|hat|chapeau|sombrero:testa,cilindro,sole,Indiana Jones,cowboy,Magritte,mago,vento,cuoco,fungo,strega,cappotto,sciarpa,gonna,jeans,stivale,tramonto
+sciarpa|scarf|écharpe|bufanda:collo,tifoso,lana,freddo,Harry Potter,uncinetto,stadio,Isadora Duncan,cappotto,guanto,cappello,coperta,scarpa,bandierina,nonna,filo~testa
+guanto|glove|gant|guante:mano,portiere (sport),freddo,pugile,ladro,O.J. Simpson,chirurgo,sfida a duello,giardiniere,sciarpa,scarpa,asciugamano,sacco,cappotto,gol,operazione,cappello
+scarpa|shoe|chaussure|zapato:Cenerentola,laccio,tacco,piede,numero,suola,vetrina,Sex and the City,gigante,gomma da masticare,misura,scatola,nodo,sabbia,calzino,guanto,stivale
+stivale|boot|botte|bota:Italia,gatto,cowboy,pioggia,pelle,militare,fango,neve,penisola,pescatore,contadino,tetto,scarpa,calzino,traccia,borsa,cappello
+calzino|sock|chaussette|calcetín:spaiato,buco,lavatrice,piede,Dobby,sandali,puzza,Befana,odore,marito,coppia,cassetto,regalo,scarpa,stivale,cravatta,cintura
+cravatta|tie|cravate|corbata:nodo,ufficio,festa del papà,camicia,Fantozzi,colloquio,seta,mafia,candidato,collo,giacca,padre,uomo,calzino,cintura,lavoro,capo
+cintura|belt|ceinture|cinturón:pantaloni,karate,buco,fibbia,Orione,sicurezza,castità,cuoio,sedile,campione,cravatta,borsa,calzino,pallone,zaino~stivale,portafoglio
+borsa|handbag|sac à main|bolso:rossetto,Louis Vuitton,donna,disordine,Mary Poppins,tracolla,scippo,pelle,borsellino,rischio,coccodrillo,portafoglio,cintura,zaino,stivale,cravatta,caos
+zaino|backpack|sac à dos|mochila:scuola,montagna,spalla,libro,Interrail,cerniera,merenda,Invicta,studente,tenda da campeggio,schiena,viaggio,borsa,portafoglio,infanzia,conoscenza,cintura
+portafoglio|wallet|portefeuille|cartera:soldi,tasca,ladro,carta di credito,pelle,vuoto,documento,compleanno,banconota,borsa,zaino,occhiali,data,giacca,anello~firma,passaporto
+occhiali|glasses|lunettes|gafas:occhio,lente,Harry Potter,vista,ottico,Clark Kent,sole,secchione,bibliotecario,ingegnere,vite,nonna,portafoglio,anello,giornalista,zaino,collana
+anello|ring|bague|anillo:Frodo,dito,matrimonio,diamante,Saturno,proposta,oro,Gollum,mano,catena,promessa,moglie,compagnia,marito,fidanzato,collana,tesoro
+collana|necklace|collier|collar:perla,collo,oro,Titanic,Hawaii,gioielli,rapper,macaroni,conchiglia,orecchino,anello,medaglia,ananas,ladro,occhiali,costume da bagno~sciarpa
+orecchino|earring|boucle d'oreille|pendiente:buco,Vermeer,orecchio,pirata,perla,perduto,oro,cerchio,collana,conchiglia,costume da bagno,anello,mutande,forma,tesoro,pala,pigiama
+costume da bagno|swimsuit|maillot de bain|bañador:mare,piscina,bikini,estate,Borat,prova,crema solare,bagnino,spiaggia,orecchino,pigiama,sole,nuoto,collana,mutande,schermo~anello
+pigiama|pyjamas|pyjama|pijama:letto,sonno,righe,party,domenica,lockdown,ospedale,flanella,camera,sera,costume da bagno,mutande,materasso,cuscino,quaderno,carta igienica,malattia
+mutande|underpants|slip|calzoncillos:elastico,Superman,intimità,Calvin Klein,Capodanno,cassetto,rosso,buco,reggiseno,pigiama,tasca,orecchino,eroe,costume da bagno,bottone~scrivania,maniglia
+reggiseno|bra|soutien-gorge|sujetador:pizzo,gancio,Madonna,seno,femminismo,Friends,coppa,elastico,mutande,bottone,macellaio,preghiera,pigiama,tasca,bar,serie~premio
+bottone|button|bouton|botón:asola,ago,camicia,Coraline,merceria,perduto,Benjamin,rotondo,giacca,cappotto,reggiseno,tasca,mutande,tacco,telecomando,orecchino~pigiama
+tasca|pocket|poche|bolsillo:mano,chiave,buco,jeans,canguro,moneta,Doraemon,fazzoletto,pantaloni,borsellino,squillo,cosa,giacca,portafoglio,accendino,bottone,tacco
+tacco|heel|talon|tacón:altezza,donna,Louboutin,Puglia,dolore,sampietrini,rumore,spillo,modella,scarpa,tasca,uniforme,rossetto,schiena,bottone,trucco~reggiseno
+uniforme|uniform|uniforme|uniforme:militare,scuola,polizia,bottoni dorati,Giappone,ordine,hostess,gradi,tacco,trucco,aereo,termometro,tasca,rossetto~servizio,stivale,saluto
+trucco|makeup|maquillage|maquillaje:rossetto,specchio,mascara,pagliaccio,Kiss,youtuber,ragazza,struccante,faccia,pennello,mago,uniforme,tacco,profumo~bocca,labbra,borsa
+rossetto|lipstick|rouge à lèvres|pintalabios:labbra,bacio,rosso,specchio,colletto della camicia,Chanel,macchia,donna,trucco,borsa,bocca,profumo,tacco,uniforme~sorriso,fischio,vestito
+profumo|perfume|parfum|perfume:Chanel,naso,fiore,Francia,regalo,spruzzo,Süskind,polso,odore,spezia,sapone,panettiere,candela,rossetto,vaso,panna,orologio
+città|city|ville|ciudad:traffico,sindaco,metropolitana,grattacielo,smog,Gotham,Batman,abitante,gente,centro,appartamento,cittadino,strada,crimine,piazza,ascensore,cemento
+strada|street|rue|calle:asfalto,traffico,semaforo,buca,Kerouac,marciapiede,Roma,indirizzo,povero,angolo,gente,musicista,pollo,autista,città,piazza,passeggino
+piazza|square|place|plaza:fontana,mercato,piccione,Navona,campanile,comizio,San Marco,monumento,folla,gente,popolo,sciopero,strada,ponte,villaggio,eroe,città
+ponte|bridge|pont|puente:fiume,Londra,Avignone,Brooklyn,Rialto,troll,lucchetto,ingegnere,cemento,piazza,parco,papa,gomma da masticare,strada,marciapiede~valle,acqua
+parco|park|parc|parque:altalena,panchina,Jurassic,cane,jogging,anatra,New York,picnic,passeggino,corsa,bambinaia,pallone,bambino,ponte,marciapiede,giardino,piazza
+marciapiede|sidewalk|trottoir|acera:pedone,cacca di cane,strada,gradino,Hollywood,bordo,passeggiata,parcheggio abusivo,passeggino,parco,semaforo,puzzle,ponte,incrocio,scala,attenzione~attore
+semaforo|traffic light|feu tricolore|semáforo:rosso,verde,incrocio,attesa,multa,lavavetri,giallo,automobile,freno,strada,colore,traffico,marciapiede,parcheggio,anguria,parco,palazzo
+incrocio|crossroads|carrefour|cruce:semaforo,precedenza,diavolo,stop,incidente,quattro,scelta,vigile,freno,traffico,palazzo,possibilità,marciapiede,grattacielo,ambulanza,assicurazione,quadrato
+palazzo|building|immeuble|edificio:piano,ascensore,portinaio,facciata,condominio,architetto,cemento,altezza,grattacielo,appartamento,scala,incrocio,semaforo,torre,ingegnere,progetto,muro
+grattacielo|skyscraper|gratte-ciel|rascacielos:New York,King Kong,Dubai,vertigini,ascensore,vetro,Spider-Man,altezza,cemento,città,palazzo,torre,scala,scimmia,ricco,incrocio,castello
+torre|tower|tour|torre:Pisa,Eiffel,Rapunzel,scacchi,Babele,Sauron,castello,due,principessa,pezzo,altezza,grattacielo,re,occhio,palazzo,chiesa,lingua straniera
+castello|castle|château|castillo:re,fossato,Dracula,sabbia,Disney,Kafka,Loira,fantasma,torre,principessa,spiaggia,ragnatela,ala,letto,cimitero,chiesa,valle
+chiesa|church|église|iglesia:prete,campana,matrimonio,messa,altare,domenica,croce,silenzio,religione,Dio,preghiera,candela,cimitero,castello,torre,museo,funerale
+cimitero|cemetery|cimetière|cementerio:tomba,fiore,novembre,zombie,silenzio,croce,fantasma,Père-Lachaise,funerale,morte,chiesa,castello,museo,biblioteca,pioggia,teatro,virus
+museo|museum|musée|museo:Louvre,quadro,dinosauro,guida,noia,gita scolastica,statua,custode,capolavoro,fila,arte,visita,secolo,cultura,oggetto,lezione,cimitero
+teatro|theater|théâtre|teatro:sipario,palco,Shakespeare,attore,applauso,opera,maschera,Fantasma dell'Opera,compagnia,spettacolo,tenda,pubblico,cultura,programma,binocolo,museo,cinema
+cinema|cinema|cinéma|cine:popcorn,film,buio,Hollywood,biglietto,Tarantino,primo bacio,schermo,sedile,squillo,effetto,poltrona,teatro,biblioteca,lista,museo,scuola
+biblioteca|library|bibliothèque|biblioteca:silenzio,libro,Alessandria,studio,scaffale,prestito,tessera,Borges,bibliotecario,cinema,scuola,cimitero,faro,scrivania,partito,teatro,università
+scuola|school|école|escuela:campanella,compito,lavagna,Hogwarts,zaino,insegnante,settembre,ricreazione,anno,squillo,conoscenza,ragazzo,borraccia,uniforme,corridoio,biblioteca,università
+università|university|université|universidad:laurea,esame,Harvard,Bologna,studente,aula,tesi,fuori corso,scuola,ospedale,biblioteca,farmacia~cinema,banca,risultato,patente,stress
+ospedale|hospital|hôpital|hospital:medico,ambulanza,Grey's Anatomy,flebo,visita,corsia,operazione,neonato,nascita,corridoio,budino,malattia,pigiama,infermiere,minestra,università,farmacia
+farmacia|pharmacy|pharmacie|farmacia:croce verde,aspirina,ricetta,cerotto,turno,preservativo,sciroppo,medicina,bilancia,farmacista,ospedale,banca,malattia,università,ufficio postale,febbre,dolore
+banca|bank|banque|banco:soldi,rapina,cassaforte,mutuo,La casa di carta,sportello,conto,Svizzera,debito,fiducia,ladro,farmacia,ufficio postale,segreto,ospedale,negozio,piano
+ufficio postale|post office|bureau de poste|oficina de correos:lettera,coda,francobollo,pensione,numeretto,pacco,raccomandata,giallo,postino,banca,negozio,supermercato,busta,fila,farmacia,età,nonno
+negozio|shop|magasin|tienda:vetrina,saldi,cassa,commesso,orario,insegna,sacchetto,scontrino,camerino,regalo,furto,cliente,supermercato,spesa,ufficio postale,scarpa,prova
+supermercato|supermarket|supermarché|supermercado:carrello,cassa,sconto,scaffale,lista della spesa,codice a barre,coda,surgelato,spesa,prodotto,fila,parcheggio,negozio,commesso,mercato,ufficio postale,cliente
+mercato|market|marché|mercado:bancarella,frutta,sabato,contrattare,pesce,urlo,Porta Portese,borsa valori,folla,borsellino,spezia,bilancia,piazza,supermercato,ristorante,negozio,bar
+ristorante|restaurant|restaurant|restaurante:cameriere,menù,prenotazione,conto,mancia,stella Michelin,appuntamento,Gordon Ramsay,cena,ordine,tavolo,mercato,bar,scelta,cuoco,supermercato,albergo
+bar|café|café|bar:caffè,cornetto,bancone,aperitivo,Friends,anziani a carte,giornale,barista,incontro,bicchiere,ristorante,albergo,colazione,mattina,mercato,stazione,burro
+albergo|hotel|hôtel|hotel:reception,valigia,Shining,stella,Monopoli,chiave,colazione,Budapest,vacanza,corridoio,asciugamano,camera,ospite,stazione,aeroporto,bar,ristorante
+stazione|train station|gare|estación:treno,binario,ritardo,valigia,Termini,tabellone,Hogwarts,addio,orologio,bacio,metropolitana,aeroporto,albergo,linea,tempo,appuntamento,minuto
+aeroporto|airport|aéroport|aeropuerto:aereo,passaporto,duty free,valigia,Tom Hanks,ritardo,metal detector,gate,tassista,taxi,carrello,abbraccio,stazione,albergo,porto,fabbrica~bar
+porto|harbor|port|puerto:nave,mare,Genova,gru,marinaio,container,faro,Marsiglia,aeroporto,fabbrica,tempesta,jeans,sapone,stazione,ufficio~albergo,prigione
+fabbrica|factory|usine|fábrica:operaio,fumo,Willy Wonka,catena di montaggio,sciopero,macchina,rumore,turno,prodotto,porto,ufficio,aeroporto,prigione,biglietto,cioccolato,farmacia~diritto
+ufficio|office|bureau|oficina:scrivania,computer,riunione,Fantozzi,stampante,pausa caffè,capo,badge,collega,azienda,cassetto,cravatta,segretaria,aria condizionata,settimana,fabbrica,prigione
+prigione|prison|prison|prisión:sbarre,Alcatraz,ladro,evasione,Monopoli,ora d'aria,saponetta,lima nella torta,gabbia,crimine,assassino,libertà,visita,sega,tatuaggio,ufficio,tribunale
+tribunale|court|tribunal|tribunal:giudice,toga,avvocato,testimone,processo,martelletto,sentenza,Forum,legge,giustizia,causa,divorzio,verità,prova,prigione,fattoria,vittima
+fattoria|farm|ferme|granja:mucca,Orwell,contadino,gallina,ia ia oh,uovo,trattore,letame,animale,campagna,tribunale,stadio,campo,pollo,prigione,palestra,maiale
+stadio|stadium|stade|estadio:tifoso,pallone,San Siro,concerto,coro,curva,domenica,riflettori,sciarpa,calcio,calciatore,partita,pubblico,folla,onda,palco,fattoria
+palestra|gym|salle de sport|gimnasio:muscolo,peso,sudore,abbonamento,gennaio,proteina,specchio,Rocky,sport,borsone,petto,borraccia,forma,autobus,stadio,piscina,fattoria
+piscina|swimming pool|piscine|piscina:cloro,cuffia,trampolino,estate,Phelps,bagnino,ricchi,pipì,nuoto,costume da bagno,palestra,discoteca,salto,stadio,zoo~orecchio,musica
+discoteca|nightclub|boîte de nuit|discoteca:ballare,buttafuori,Travolta,luci,Ibiza,sabato sera,alcol,DJ,fine settimana,ballo,alba,notte,festa,piscina,zoo,spettacolo,cuffie
+zoo|zoo|zoo|zoo:gabbia,leone,Madagascar,scimmia,elefante,gita scolastica,noccioline,Berlino,animale,circo,discoteca,museo,piscina,fontana,veterinario,uccello,muro
+circo|circus|cirque|circo:pagliaccio,tendone,leone,acrobata,Moira Orfei,trapezio,domatore,Dumbo,tenda da campeggio,compagnia,spettacolo,zoo,fontana,discoteca,statua~tristezza,trucco
+fontana|fountain|fontaine|fuente:Trevi,moneta,acqua,Anita Ekberg,piccione,Bernini,piazza,desiderio,statua,monumento,circo,zoo~messaggio,oggetto,stella,torta,lista
+statua|statue|statue|estatua:marmo,David,Libertà,piccione,Medusa,scultore,museo,immobile,pietra,arte,libertà,fontana,monumento,pavimento,circo,faro~messaggio
+monumento|monument|monument|monumento:turista,storia,Colosseo,fotografia,piazza,cartolina,eroe,visita,fontana,statua,faro,passato,ospedale,villaggio,medaglia,coraggio~secolo
+faro|lighthouse|phare|faro:luce,mare,scogli,nave,Virginia Woolf,isolamento,Alessandria,tempesta,porto,monumento,villaggio,cuffie,biblioteca,statua,campagna,rifugio,fulmine
+villaggio|village|village|pueblo:campagna,piccolo,Puffi,Asterix,campanile,pettegolezzo,turistico,tribù,abitante,faro,microscopio,piazza,monumento,quartiere,fungo,blu,parrucchiere
+campagna|countryside|campagne|campo:trattore,verde,contadino,silenzio,mucca,topo,letame,weekend,villaggio,fattoria,quartiere,campo,verdura,formaggio,settimana,erba,faro
+quartiere|neighborhood|quartier|barrio:Spider-Man,Bronx,vicino,Latino,panettiere,periferia,parrocchia,confine,abitante,campagna,ambasciata,villaggio,farina,pane~grattacielo,potere,ragno
+ambasciata|embassy|ambassade|embajada:bandiera,visto,Assange,diplomatico,passaporto,straniero,Ferrero Rocher,spia,quartiere,nazione,campagna,lingua~villaggio,binocolo,satellite,nemico,segreto
+automobile|car|voiture|coche:volante,Ferrari,benzina,patente,traffico,ruota,Cars,parcheggio,garage,sedile,padre,meccanico,assicurazione,radio,chiave,autista,bicicletta
+bicicletta|bicycle|vélo|bicicleta:pedale,catena,casco,Olanda,E.T.,Giro d'Italia,due ruote,campanello,freno,postino,giro,cestino,garage,moto,automobile,arancia,autobus
+moto|motorcycle|moto|moto:casco,Valentino Rossi,Harley-Davidson,vento,due ruote,pelle,impennata,Ducati,bicicletta,autobus,anatra,automobile,treno~aereo,giacca,stivale,borsa
+autobus|bus|bus|autobús:fermata,autista,Speed,controllore,sudore,abbonamento,scuola,ritardo,treno,palestra,moto,bicicletta,aereo,volante,taxi,biglietto~automobile
+treno|train|train|tren:binario,ritardo,stazione,Agatha Christie,Harry Potter,finestrino,controllore,galleria,carbone,aria condizionata,sedile,linea,sciopero,fischio,autobus,aereo,moto
+aereo|airplane|avion|avión:ala,pilota,nuvola,hostess,Wright,turbolenza,aeroporto,Lost,cielo,sedile,vassoio,viaggio,coda,treno,nave,taxi,uniforme
+nave|ship|bateau|barco:mare,Titanic,capitano,ancora,crociera,porto,pirata,iceberg,faro,tempesta,marinaio,aereo,barca,squadra,treno,metropolitana~autobus
+barca|rowing boat|barque|barca:remo,lago,vela,Caronte,pescatore,due,Venezia,Noè,mare,coppia,nave,metropolitana,superficie,vento,aereo,taxi,animale
+metropolitana|subway|métro|metro:sotterraneo,Londra,ora di punta,linea,tornello,topo,musicista,Zazie,cuffie,gente,stazione,folla,città,barca,taxi,traffico,righello
+taxi|taxi|taxi|taxi:giallo,New York,tassametro,aeroporto,fischio,De Niro,autista,mancia,tassista,metropolitana,camion,aereo,barca,elicottero,autobus,volante~microfono
+camion|truck|camion|camión:rimorchio,autogrill,autostrada,Bud Spencer,merce,clacson,calendario,Optimus Prime,pompiere,spazzatura,taxi,elicottero,metropolitana,razzo,panino,fagiolo,pugno
+elicottero|helicopter|hélicoptère|helicóptero:elica,rumore,salvataggio,Leonardo da Vinci,Kobe Bryant,Vietnam,tetto,presidente,camion,razzo,banconota,eroe,casa,taxi,ambulanza~paese,potere
+razzo|rocket|fusée|cohete:spazio,NASA,luna,Elon Musk,conto alla rovescia,astronauta,Tintin,fumo,elicottero,ambulanza,satellite,bomba,giornalista,camion,trattore,programma~fabbrica
+ambulanza|ambulance|ambulance|ambulancia:sirena,ospedale,incidente,barella,118,corsia d'emergenza,infermiere,scritta al contrario,razzo,trattore,elicottero,ruota,incrocio,assicurazione,siringa,termometro~coda
+trattore|tractor|tracteur|tractor:contadino,campo,ruota,lento,fango,protesta,aratro,fieno,campagna,fattoria,ambulanza,freno,razzo,volante,tartaruga,zombie~traccia
+ruota|wheel|roue|rueda:gomma,criceto,fortuna,rotondo,invenzione,panoramica,scorta,mulino,trattore,freno,passeggino,cerchio,automobile,volante,gabbia,ambulanza,genio
+volante|steering wheel|volant|volante:mani,autista,clacson,Formula 1,curva,automobile,airbag,rotondo,ruota,freno,benzina,meccanico,patente,stadio,trattore,autobus,taxi
+freno|brake|frein|freno:pedale,stop,ruota,emergenza,bicicletta,pastiglia,discesa,semaforo,incrocio,volante,benzina,trattore,triangolo,patente~autostrada,invenzione,fortuna
+benzina|petrol|essence|gasolina:distributore,prezzo,automobile,petrolio,odore,incendio,Mad Max,tanica,garage,tosaerba,patente,freno,volante,parcheggio,autostrada,qualità,etichetta
+patente|driving licence|permis de conduire|carnet de conducir:esame,diciotto anni,fototessera,foglio rosa,polizia,punti,automobile,alcol,autista,benzina,autostrada,volante,parcheggio,incidente,passaporto,freno,galleria
+autostrada|highway|autoroute|autopista:casello,autogrill,AC/DC,sorpasso,corsia,limite,coda,Ferragosto,camion,patente,galleria,traffico,inferno,cielo,benzina,parcheggio,panino
+galleria|tunnel|tunnel|túnel:buio,montagna,treno,Monte Bianco,luce in fondo,Manica,eco,talpa,autostrada,parcheggio,valle,buco,patente,incidente~risposta,tuono,suono
+parcheggio|parking lot|parking|aparcamiento:multa,strisce,automobile,disco orario,manovra,supermercato,parchimetro,introvabile,garage,ora,litigio,galleria,incidente,patente,semaforo,benzina,idraulico
+incidente|accident|accident|accidente:ambulanza,assicurazione,frenata,polizia,vetro rotto,Lady Diana,testimone,constatazione,incrocio,parcheggio,traffico,patente,ospedale,rischio,autista,galleria,valigia
+traffico|traffic|circulation|tráfico:clacson,semaforo,smog,ora di punta,coda,nervosismo,vigile,Roma,strada,città,tassista,stress,caos,rabbia,scusa,incrocio,incidente
+valigia|suitcase|valise|maleta:vacanza,rotelle,smarrita,vestito,albergo,sedersi sopra,Pulp Fiction,peso,spazzolino,stazione,aeroporto,traffico,passaporto,siringa,incidente,biglietto~palestra
+passaporto|passport|passeport|pasaporte:frontiera,fototessera,timbro,dogana,cittadinanza,straniero,aeroporto,documento,ambasciata,cittadino,nome,nazione,valigia,biglietto,patente,traffico,mappa
+biglietto|ticket|billet|entrada:controllore,concerto,teatro,Willy Wonka,lotteria,coda,strappare,ingresso,fila,spettacolo,cinema,passaporto,mappa,traffico,cerotto,gente,pubblico
+mappa|map|carte|mapa:tesoro,X,Google,orientamento,turista,bussola,pirata,Malandrino,viaggio,paese,geografia,distanza,mondo,piano,biglietto,pala,internet
+bussola|compass|boussole|brújula:nord,ago,magnete,Jack Sparrow,marinaio,orientamento,scout,oro,mappa,sud,nodo,vacanza,tenda da campeggio,tatuaggio,ferro,biglietto,viaggio
+vacanza|holiday|vacances|vacaciones:mare,valigia,agosto,albergo,cartolina,relax,Griswold,ferie,estate,famiglia,cugino,settimana,piano,turista,bussola,viaggio,leone
+viaggio|journey|voyage|viaje:Ulisse,mappa,zaino,aereo,Jules Verne,avventura,Marco Polo,partenza,esperienza,lingua straniera,cultura,spazzolino,straniero,tenda da campeggio,mondo,vacanza,frontiera
+frontiera|border|frontière|frontera:muro,passaporto,dogana,Messico,filo spinato,nazione,guardia,contrabbando,straniero,viaggio,tenda da campeggio,vacanza,campeggio,bandiera,popolo~bussola,cartolina
+tenda da campeggio|tent|tente|tienda de campaña:zaino,picchetti,sacco a pelo,zanzara,scout,circo,montagna,Decathlon,campeggio,viaggio,frontiera,bussola,cartolina,nodo~estate,sangue,spettacolo
+campeggio|camping|camping|camping:roulotte,fuoco,zanzara,doccia comune,marshmallow,torcia,natura,Germania,tenda da campeggio,cartolina,buio,frontiera,souvenir,salsiccia,birra~estate,sangue
+cartolina|postcard|carte postale|postal:francobollo,saluti,turista,mare,edicola,vacanza,collezione,nostalgia,monumento,saluto,souvenir,campeggio,estate,tenda da campeggio,oggetto~giornalista,fumetto
+souvenir|souvenir|souvenir|recuerdo:calamita,palla di neve,turista,ricordo,Torre Eiffel,Cina,polvere,portachiavi,magnete,cartolina,frigorifero,ferro,chiave,campeggio~fotografia,momento,passato
+mare|sea|mer|mar:onda,sale,pesce,spiaggia,blu,barca,estate,Mosè,tempesta,isola,conchiglia,asciugamano,costume da bagno,sud,gambero,oceano,fiume
+oceano|ocean|océan|océano:Pacifico,balena,profondità,squalo,Vaiana,isola,continente,onda,mare,spiaggia,stomaco,radice~solitudine,abitante,tesoro,dente,martello
+spiaggia|beach|plage|playa:sabbia,ombrellone,mare,Baywatch,bikini,castello,conchiglia,sole,bagnino,secchio,crema,tramonto,asciugamano,anguria,gente,isola,costume da bagno
+isola|island|île|isla:Robinson Crusoe,Sicilia,mare,palma,naufrago,Lost,tesoro,famosi,solitudine,oceano,abitante,spiaggia,fiume,arancia,speranza,aereo,lago
+fiume|river|rivière|río:ponte,Po,Nilo,corrente,argine,pesce,canoa,piena,valle,geografia,acqua,isola,lago,mare,coccodrillo,elettricità,cascata
+lago|lake|lac|lago:Garda,Loch Ness,cigno,barca,calma,ghiacciato,Como,Svizzera,superficie,fiume,montagna,ballerina,tempesta,isola,collina,mostro,leggenda
+montagna|mountain|montagne|montaña:neve,sci,Everest,Heidi,vetta,Maometto,altitudine,rifugio,altezza,capra,tenda da campeggio,gruppo,valle,aquila,borraccia,lago,collina
+collina|hill|colline|colina:Toscana,verde,Beverly Hills,Roma,Teletubbies,vigna,Hobbit,dolce salita,montagna,bosco,misura,lago,giungla~lupo,strada,traffico,bocca
+bosco|forest|forêt|bosque:albero,lupo,fungo,Cappuccetto Rosso,Robin Hood,scoiattolo,buio,elfo,cacciatore,fata,fragola,cestino,collina,giungla,nonna,noce,orecchio
+giungla|jungle|jungle|selva:Tarzan,Mowgli,scimmia,liana,serpente,Amazzonia,Jumanji,tigre,animale,foresta pluviale,bosco,deserto,tamburo,gabbia,collina,sabbia,urlo
+deserto|desert|désert|desierto:sabbia,cammello,Sahara,oasi,miraggio,sete,Lawrence d'Arabia,cactus,borraccia,caldo,acqua,giungla,bicchiere,bosco,onda~collina,vulcano
+sabbia|sand|sable|arena:spiaggia,castello,deserto,clessidra,secchio,scarpa,vetro,granello,piede,pala,onda,tempo,giungla,vulcano~caldo,acqua,borraccia
+onda|wave|vague|ola:surf,mare,Hokusai,tsunami,capelli,stadio,schiuma,radio,tempesta,oceano,suono,sabbia,vulcano,shampoo,squalo,deserto,grotta
+vulcano|volcano|volcan|volcán:Vesuvio,lava,Pompei,Etna,eruzione,cenere,cratere,Islanda,onda,grotta,luna,sabbia,cascata,camino,polvere~deserto,valle
+grotta|cave|grotte|cueva:pipistrello,preistoria,Lascaux,Batman,buio,Lourdes,stalattite,Platone,torcia,vulcano,cascata,pietra,vampiro,onda,valle,fuoco,suora
+cascata|waterfall|cascade|cascada:Niagara,acqua,rumore,arcobaleno,Marmore,salto,Iguazú,doccia,canoa,rana,fotografia,grotta,valle,barile,fiume,bagno,lavatrice
+valle|valley|vallée|valle:fiume,montagna,Aosta,verde,Silicon,Loira,eco,lacrime,cascata,campo,geografia,galleria,roccia,castello,grotta,pietra~ponte
+campo|field|champ|campo de cultivo:grano,contadino,calcio (sport),trattore,papavero,spaventapasseri,battaglia,Il gladiatore,mais,girasole,erba,valle,pietra,fattoria,campagna,farina,cascata
+pietra|stone|pierre|piedra:Rolling Stones,scolpire,filosofale,muro,duro,Medusa,Stonehenge,preistoria,ghiaia,statua,rene,roccia,campo,grotta,cemento,valle,ferro
+roccia|rock|rocher|roca:montagna,arrampicata,duro,Dwayne Johnson,scoglio,Prometeo,geologo,Uluru,spada,pietra,ferro,diamante,valle,corda,sirena,fuoco,campo
+ferro|iron metal|fer|hierro:ruggine,magnete,martello,cavallo,Tony Stark,spinaci,Torre Eiffel,età,cancello,salute,braccio,chiodo,roccia,oro,bussola,souvenir,pietra
+oro|gold|or|oro:medaglia,anello,Re Mida,lingotto,miniera,pirata,giallo,Klondike,orecchino,catena,tesoro,corsa,collana,bussola,corona,ferro,argento
+argento|silver|argent|plata:secondo posto,lupo mannaro,moneta,posata,Argentina,grigio,proiettile,luna,forchetta,vassoio,oro,diamante,pistola,ferro,legno,cemento,nebbia
+diamante|diamond|diamant|diamante:anello,Marilyn Monroe,duro,Pantera Rosa,Africa,ladro,carbonio,baseball,carbone,argento,legno,oro,roccia,vestito~pietra,cemento,fame
+legno|wood|bois|madera:Pinocchio,falegname,albero,sega,fuoco,tarlo,tavolo,Ikea,matita,barile,culla,porta,ramo,diamante,carbone,argento,petrolio
+carbone|coal|charbon|carbón:Befana,miniera,treno,nero,griglia,inquinamento,diamante,Mary Poppins,petrolio,legno,oro,aria,anello,fango,scopa,calzino,nano
+petrolio|petroleum|pétrole|petróleo:Arabia Saudita,benzina,nero,Dallas,barile,guerra,plastica,trivella,energia,carbone,fango,legno,polvere~automobile,tosaerba,garage,bottiglia
+fango|mud|boue|barro:maiale,pioggia,stivale,terme,Glastonbury,Peppa Pig,macchia,scivolare,traccia,trattore,petrolio,polvere,carbone,prosciutto,salsiccia,banana,ghiaccio
+polvere|dust|poussière|polvo:starnuto,scopa,allergia,soffitta,stella,mobile,acaro,cenere,pavimento,ragnatela,bibliotecario,aspirapolvere,souvenir,trapano,tappeto,fango,materasso
+albero|tree|arbre|árbol:foglia,Natale,ramo,Newton,genealogia,radice,ombra,scoiattolo,noce,bosco,ascia,pera,ciliegia,foglio,altalena,fiore,mela
+fiore|flower|fleur|flor:petalo,ape,primavera,profumo,San Valentino,vaso,nome di donna,allergia,balcone,odore,funerale,cimitero,scusa,giardino,appuntamento,rosa,albero
+rosa|rose|rose|rosa:spina,rosso,amore,La bella e la bestia,Titanic,petalo,Piccolo Principe,San Valentino,romanzo,gambero,giardiniere,nome,principessa,unicorno,linea,fiore,erba
+erba|grass|herbe|hierba:verde,mucca,tagliaerba,campo,Wimbledon,rugiada,Bob Marley,vicino,prato,giardiniere,giardino,foglia,rosa,contadino,campagna,fiore,ramo
+foglia|leaf|feuille|hoja:autunno,albero,Adamo,verde,Canada,tè,vento,rastrello,ramo,erba,pera,radice,rosa~zucca,fungo,vergogna,paradiso
+ramo|branch|branche|rama:albero,uccello,ulivo,nido,scimmia,sega,foglia,lago di Como,oliva,radice,legno,seme,foresta pluviale,erba,casa,autunno~rosa
+radice|root|racine|raíz:albero,terra,carota,quadrato,dente,origine,profondità,zenzero,numero,capelli,barbabietola,seme,ramo,foglia,lato,oceano,pianta
+seme|seed|graine|semilla:pianta,terra,uccello,girasole,frutto,carta,contadino,inizio,anguria,zucca,radice,ramo,giallo,foresta pluviale,alba,fine~foglia
+pianta|plant|plante|planta:vaso,acqua,clorofilla,annaffiare,La piccola bottega degli orrori,balcone,ossigeno,medicinale,seme,foresta pluviale,tubo,aria,radice,girasole~fiore,terra,giardiniere
+foresta pluviale|rainforest|forêt tropicale|selva tropical:Amazzonia,umidità,scimmia,polmone,tribù,rana velenosa,deforestazione,Sting,giungla,pianta,girasole,ramo,cantina,polizia,seme,grano,fumo
+girasole|sunflower|tournesol|girasol:Van Gogh,giallo,sole,seme,olio,campo,alto,Ucraina,grano,foresta pluviale,mais,gigante,pianta,prato~orecchio,notte,pittore
+grano|wheat|blé|trigo:farina,campo,Il gladiatore,spiga,pane,giallo,estate,mulino,girasole,prato,panettiere,mais,sole,foresta pluviale~vento,ruota,pasta
+prato|meadow|pré|prado:picnic,mucca,erba,margherita,coperta,pecora,Heidi,Windows XP,tosaerba,grano,girasole,divano,rifugio~lupo,sonno,fischio,giardiniere
+sole|sun|soleil|sol:giallo,stella,estate,crema solare,Icaro,tramonto,abbronzatura,caldo,pelle,ombra,girasole,giorno,domani,energia,crema,luna,costume da bagno
+luna|moon|lune|luna:notte,Armstrong,lupo mannaro,marea,miele,Pink Floyd,formaggio,cratere,argento,astronauta,satellite,mese,telescopio,razzo,uomo,stella,sole
+stella|star|étoile|estrella:notte,Hollywood,comete,desiderio,Natale,mare,astronomo,cinque punte,telescopio,sole,nord,destino,albergo,polvere,luna,cielo,neve
+cielo|sky|ciel|cielo:blu,nuvola,aereo,uccello,paradiso,infinito,limite,angelo,pilota,aquilone,Dio,ala,stella,anima,autostrada,luna,pioggia
+nuvola|cloud|nuage|nube:pioggia,bianco,forma,cielo,Heidi,backup,ovatta,Goku,ombrello,paradiso,sfortuna,aereo,neve,stella,pera,ombra~blu
+pioggia|rain|pluie|lluvia:ombrello,Gene Kelly,pozzanghera,Londra,novembre,arcobaleno,danza,bagnato,nuvola,tetto,tristezza,fungo,noia,fango,autunno,vento,neve
+neve|snow|neige|nieve:bianco,sci,pupazzo,Natale,Olaf,freddo,palla,slitta,inverno,montagna,traccia,pala,tetto,catena,stivale,pioggia,vento
+vento|wind|vent|viento:aquilone,vela,ombrello,Via col vento,mulino,Bora,capelli,Eolo,tempesta,moto,bandierina,aria,gonna,foglia,cappello,pioggia,neve
+tempesta|storm|tempête|tormenta:fulmine,mare,Shakespeare,vento,onda,nave,Thor,calma,faro,rifugio,tuono,porto,lago,neve,elettricità,martello~nome
+fulmine|lightning|éclair|rayo:Zeus,Harry Potter,tuono,elettricità,Bolt,Franklin,tempesta,Flash,velocità,mito,vento,arcobaleno,corsa,faro,rifugio~neve,nebbia
+tuono|thunder|tonnerre|trueno:fulmine,rumore,Thor,paura,temporale,cane sotto il letto,eco,Imagine Dragons,tempesta,arcobaleno,suono,nebbia,elettricità,martello~risposta,valle,galleria
+arcobaleno|rainbow|arc-en-ciel|arcoíris:sette,pioggia,pentola d'oro,colore,pace,Dorothy,sole,Rihanna,orgoglio,cascata,fantasia,unicorno,pentola,tuono,nebbia,tramonto,alba
+nebbia|fog|brouillard|niebla:Milano,Londra,grigio,fari,Stephen King,Pianura Padana,mistero,visibilità,fumo,arcobaleno,tramonto,leggenda,tuono,alba,argento,cemento~borsa valori
+tramonto|sunset|coucher de soleil|atardecer:romantico,arancione,sole,spiaggia,Piccolo Principe,cowboy,Instagram,sera,alba,nebbia,arcobaleno,cappello,candela,fotografia,cena,crema,terremoto
+alba|sunrise|lever du soleil|amanecer:gallo,mattina,rosa,sole,inizio,vampiro,discoteca,Spartani,pescatore,panettiere,contadino,tramonto,terremoto,giorno,arcobaleno,ombra,nebbia
+terremoto|earthquake|tremblement de terre|terremoto:Richter,macerie,faglia,Giappone,tremare,L'Aquila,San Francisco,sfollati,alba,fuoco,budino,tramonto,fumo~uniforme,robot,ciliegia,balena
+fuoco|fire|feu|fuego:calore,pompiere,fumo,Prometeo,accendino,drago,camino,preistoria,prova,campeggio,inferno,cerchio,legno,sigaretta,terremoto,roccia,alba
+fumo|smoke|fumée|humo:sigaretta,fuoco,indiani,camino,polmone,nebbia,Vaticano,allarme,razzo,fabbrica,ombra,papa,terremoto,luce,foresta pluviale~accendino,balcone
+ombra|shadow|ombre|sombra:Peter Pan,sole,albero,nero,estate,forma,Platone,teatro cinese,luce,caldo,fumo,pera,bambino,alba,fuoco,buio,nuvola
+luce|light|lumière|luz:lampadina,sole,velocità,interruttore,tunnel,Dio,candela,bolletta,lampada,anno,giorno,faro,finestra,speranza,distanza,ombra,buio
+buio|darkness|obscurité|oscuridad:notte,paura,torcia,cinema,mostro,Darth Vader,blackout,gatto,grotta,lampada,galleria,cantina,bosco,interruttore,lampadina,luce,caldo
+caldo|heat|chaleur|calor:estate,sudore,ventilatore,sole,sauna,luglio,deserto,ventaglio,sud,inferno,rubinetto,ombra,buio,freddo,luce,sete,soffitto
+freddo|cold|froid|frío:inverno,brivido,cappotto,neve,Siberia,frigorifero,pinguino,raffreddore,ghiaccio,coperta,aria condizionata,sciarpa,nord,cantina,guanto,caldo,estate
+estate|summer|été|verano:mare,sole,gelato,zanzara,vacanza,Olivia Newton-John,Ferragosto,Vivaldi,caldo,cugino,ombra,costume da bagno,aria condizionata,maglietta,termometro,inverno,primavera
+inverno|winter|hiver|invierno:neve,freddo,Natale,sci,letargo,Il trono di spade,cappotto,Vivaldi,maglione,noce,coperta,ghiaccio,riscaldamento,arancia,minestra,estate,primavera
+primavera|spring|printemps|primavera:fiore,rondine,allergia,Botticelli,marzo,Praga,ape,Vivaldi,fragola,Pasqua,inverno,autunno,estate,nido,aria,polvere~miele
+autunno|autumn|automne|otoño:foglia,castagna,pioggia,arancione,malinconia,vendemmia,scuola,Vivaldi,zucca,fungo,pera,primavera,inverno,aria,estate,poeta,uva
+aria|air|air|aire:respiro,ossigeno,palloncino,montagna,vento,invisibile,Michael Jordan,inquinamento,finestra,autunno,spazio,pianta,carbone,primavera,pianeta,vita,petto
+spazio|space|espace|espacio:astronauta,buco nero,Star Wars,razzo,infinito,silenzio,NASA,alieno,satellite,programma,aria,pianeta,autunno,speranza,guerra,numero,cielo
+pianeta|planet|planète|planeta:Marte,Saturno,orbita,Terra,Piccolo Principe,Plutone,scimmie,telescopio,mondo,terra,spazio,anello,satellite,abitante,aria~uomo,curiosità
+tempo|time|temps|tiempo:orologio,clessidra,Einstein,denaro,ritardo,DeLorean,ruga,guarigione,macchina,giorno,stazione,appuntamento,minuto,sabbia,passato,notte~noia
+giorno|day|jour|día:sole,ventiquattro,calendario,marmotta,notte,settimana,agenda,luce,lavoro,caffè,gallo,mattina,tempo,alba,data,anno,stress
+notte|night|nuit|noche:luna,sonno,buio,Van Gogh,stella,civetta,discoteca,Sheherazade,giorno,camera,letto,infermiere,panettiere,zanzara,tosse,mattina,telescopio
+mattina|morning|matin|mañana:caffè,sveglia,gallo,colazione,alba,oro in bocca,giornale,doccia,spazzolino,abitudine,rasoio,cornetto,giorno,notte,sera,bar,tazza
+sera|evening|soir|tarde-noche:cena,tramonto,televisione,aperitivo,abito,pigiama,Maria De Filippi,stanchezza,mattina,settimana,sole,sarto,camera,busta,notte,mese~giorno
+settimana|week|semaine|semana:sette,lunedì,weekend,calendario,santa,ufficio,programma,bianca,lista,corso,vacanza,Dio,giorno,mese,computer,anno,sera
+mese|month|mois|mes:trenta,affitto,stipendio,calendario,luna,febbraio,dodici,oroscopo,settimana,anno,righello,notte,sera,secolo,capo,lavoro~casa
+anno|year|année|año:compleanno,365,Capodanno,bisestile,calendario,zodiaco,luce,scuola,gennaio,candela,dodici mesi,mese,settimana,secolo,data,torta,giorno
+secolo|century|siècle|siglo:cento,storia,Hugo,romano,passato,XXI,Novecento,vecchio,Medioevo,anziano,Victor Hugo,museo,anno,ora,data,età,mese
+ora|hour|heure|hora:sessanta,lancetta,legale,minuto,punta,parcheggio,lezione,ritardo,orologio,secolo,noia,anno,momento~automobile,litigio,garage,matita
+minuto|minute|minute|minuto:sessanta,secondo,microonde,recupero,Andy Warhol,orologio,ritardo,silenzio,ora,momento,stazione,tempo,appuntamento,secolo,data~banana,zuppa
+momento|moment|moment|momento:attimo,Polaroid,giusto,attesa,presente,ricordo,adesso,Faust,minuto,data,diavolo,ora,compleanno~lista,semaforo,corridoio,souvenir
+data|date|date|fecha:calendario,compleanno,scadenza,storia,agenda,numero,1492,documento,matrimonio,Colombo,scoperta,momento,portafoglio,secolo,giorno,anno,torta
+compleanno|birthday|anniversaire|cumpleaños:torta,candela,regalo,palloncino,festa,auguri,ruga,sorpresa,data,anno,nascita,portafoglio,Natale,età,momento,Pasqua~pagliaccio
+Natale|Christmas|Noël|Navidad:albero,regalo,Gesù,panettone,dicembre,Mamma ho perso l'aereo,renna,Mariah Carey,tradizione,noce,giocattolo,maglione,palla,pacco,angelo,compleanno,Pasqua
+Pasqua|Easter|Pâques|Pascua:uovo,agnello,coniglio,colomba,cioccolato,risurrezione,primavera,lunedì,campana,fine settimana,Natale,festa,silenzio,pace,compleanno,budino,gelato
+festa|party|fête|fiesta:musica,palloncino,ballare,invito,alcol,Grande Gatsby,sabato sera,coriandoli,compleanno,bandierina,gente,tovaglia,gioia,sorpresa,vestito,discoteca,Pasqua
+fine settimana|weekend|week-end|fin de semana:sabato,riposo,The Weeknd,discoteca,gita,lunedì,venerdì,divano,Pasqua,festa,domani,passato,spesa,mercato,pesce,sciopero~alcol
+domani|tomorrow|lendemain|mañana (día):pigrizia,futuro,promessa,Rossella O'Hara,dieta,oggi,sole,rimandare,fine settimana,passato,sveglia,festa,divano,letto,possibilità,progetto~Pasqua
+passato|past|passé|pasado:storia,ricordo,nostalgia,DeLorean,museo,fotografia,verbo,ex,secolo,futuro,infanzia,domani,monumento,tempo,gelosia,fine settimana,frase
+futuro|future|avenir|futuro:robot,sfera di cristallo,Marty McFly,oroscopo,sogno,incertezza,fantascienza,verbo,domani,possibilità,progetto,passato,infanzia,scienza,età,aspirapolvere,macchina
+infanzia|childhood|enfance|infancia:gioco,nostalgia,scuola,cartone animato,nonna,album,innocenza,merenda,ricordo,bambino,passato,futuro,età,zaino,cugino,regola,calendario
+età|age|âge|edad:candela,ruga,carta d'identità,bugia,ghiaccio,pensione,numero,Medioevo,ferro,infanzia,calendario,compleanno,documento,secolo,futuro,ufficio postale,nonno
+calendario|calendar|calendrier|calendario:mese,avvento,santo,Maya,modella,muro,camionista,domenica,anno,giorno,meccanico,settimana,data,camion,pompiere,età,miracolo
+libro|book|livre|libro:pagina,scrittore,biblioteca,copertina,Harry Potter,lettura,segnalibro,Gutenberg,scaffale,conoscenza,bibliotecario,cultura,studente,zaino,ricetta,quaderno,penna
+quaderno|notebook|cahier|cuaderno:righe,penna,quadretti,copertina,appunti,spirale,elementari,calligrafia,libro,foglio,pigiama,tovaglia,alfabeto,matita,rivista,lezione~scrivania
+penna|pen|stylo|bolígrafo:inchiostro,firma,Bic,taschino,blu,spada,scrittore,tappo,quaderno,contratto,scrivania,libro,matita,foglio,bottiglia,vasca~romanzo
+matita|pencil|crayon|lápiz:gomma,temperino,disegno,legno,Ikea,grafite,John Wick,punta,linea,architetto,colore,elezione,penna,foglio,cacciavite,quaderno,pagina
+foglio|sheet of paper|feuille de papier|hoja de papel:bianco,stampante,origami,A4,aeroplanino,albero,appunti,taglio,quaderno,matita,pagina,rasoio,penna,lavagna,ufficio,collega,lezione
+pagina|page|page|página:libro,numero,angolo piegato,voltare,Google,giornale,bianca,capitolo,sito web,foglio,lavagna,settimana,romanzo,matita,gomma~mattina,opinione
+lavagna|blackboard|tableau noir|pizarra:gesso,Bart Simpson,cancellino,interrogazione,nero,matematica,unghia,Einstein,insegnante,allenatore,scuola,pagina,gomma,noia,dito,foglio,forbici
+gomma|eraser|gomme|goma de borrar:matita,errore,cancellare,briciola,astuccio,rosa,cattivo odore,disegno,caramella,ruota,lavagna,forbici,linea,pagina,righello,esperienza,vergogna
+forbici|scissors|ciseaux|tijeras:tagliare,carta,parrucchiere,sasso,Edward,sarto,punta arrotondata,due lame,capelli,gomma,righello,colla,lavagna,misura,filo~coltello,sega
+righello|ruler|règle|regla:centimetro,linea,geometria,retta,trenta,plastica,suora severa,misura,forbici,colla,metropolitana,mese,cucchiaio,gomma,lezione~bottiglia,petrolio
+colla|glue|colle|pegamento:appiccicoso,carta,riparare,cavallo,Attak,figurina,bastoncino,slime,unghia,righello,lezione,forbici,marmellata,calciatore,esame~gomma,voto
+lezione|lesson|leçon|lección:noia,campanella,Piaget,appunti,guida,pianoforte,vita,Socrate,ora,museo,colla,esame,scuola,conoscenza,righello,voto,fila
+esame|exam|examen|examen:ansia,voto,università,patente,maturità,bocciatura,notte prima,suggerimento,studente,risultato,stress,incubo,lezione,palco,colla,domanda~autista
+voto|grade|note|nota:dieci,pagella,insufficienza,registro,premio,delusione,genitori,Fonzie,esame,opinione,democrazia,cittadino,diritto,insegnante,domanda,dito,sconfitta
+domanda|question|question|pregunta:risposta,punto interrogativo,quiz,curiosità,Amleto,bambino,polizia,Google,offerta,dubbio,voto,soluzione,conoscenza,esame,parola~internet,pagina
+risposta|answer|réponse|respuesta:domanda,quiz,42,Gerry Scotti,soluzione,eco,silenzio,dizionario,parola,offerta,problema,voto,lettera,dubbio,esempio~valle,galleria
+parola|word|mot|palabra:dizionario,Scarabeo,lettera,promessa,magica,cruciverba,silenzio,bocca,frase,linguaggio,risposta,rivista,domanda,esempio,labbra,tovagliolo~voto
+lettera|letter|lettre|carta:busta,francobollo,postino,amore,alfabeto,Hogwarts,Babbo Natale,scarlatta,parola,ufficio postale,sentimento,tastiera,frase,ordine,risposta,storia,invito
+frase|sentence|phrase|frase:verbo,punto,Baci Perugina,grammatica,parola,tatuaggio,celebre,soggetto,linguaggio,lettera,storia,geografia,passato,futuro,fine,gol,lingua straniera
+storia|history|histoire|historia:passato,Napoleone,guerra,data,Romani,Clio,bugia del bambino,museo,secolo,monumento,frase,geografia,esercito,aquila,arte,arma,lettera
+geografia|geography|géographie|geografía:mappa,capitale,fiume,atlante,mondo,bandiera,montagna,nomi cose città,penisola,paese,storia,matematica,valle,giro,frase,scienza~ponte
+matematica|mathematics|mathématiques|matemáticas:numero,Pitagora,calcolatrice,equazione,odio,Archimede,Beautiful Mind,quattro,ingegnere,esempio,risultato,problema,conto,lavagna,geografia,scienza,storia
+scienza|science|science|ciencia:laboratorio,Galileo,esperimento,microscopio,Nobel,fantascienza,teoria,Frankenstein,metodo,scienziato,matematica,arte,futuro,geografia,numero~telescopio,lente
+arte|art|art|arte:museo,Leonardo da Vinci,pennello,Rinascimento,banana con nastro adesivo,bellezza,Banksy,statua,scienza,numero,capolavoro,palloncino,storia,matematica,alfabeto~colore,vernice
+numero|number|nombre|número:matematica,tredici,Pitagora,telefono,lotteria,maglia,Fibonacci,infinito,giocatore,ingegnere,calcolatrice,età,data,pagina,radice,fortuna,arte
+alfabeto|alphabet|alphabet|alfabeto:lettera,ABC,ventisei,Morse,Grecia,elementari,ordine,Ouija,numero,dizionario,messaggio,quaderno,arte,linguaggio~scienza,debito,olio
+dizionario|dictionary|dictionnaire|diccionario:parola,lingua,Zingarelli,significato,pesante,sinonimo,traduzione,Scarabeo,esempio,risposta,linguaggio,alfabeto,numero,frase,anguria,pianoforte~bocca
+linguaggio|language|langage|lenguaje:parola,traduzione,grammatica,Babele,gesti,Duolingo,madrelingua,emoji,dizionario,lingua straniera,frase,alfabeto,torre~messaggio,sorriso,pesca,numero
+telefono|phone|téléphone|teléfono:chiamata,numero,iPhone,E.T.,cornetta,suoneria,Meucci,messaggio,squillo,satellite,segretaria,schermo,conversazione,problema,voce,computer,mela
+computer|computer|ordinateur|ordenador:tastiera,Bill Gates,virus,mouse,ufficio,programma,scacchi,gatto sulla tastiera,collega,scrivania,sistema,topo,segretaria,settimana,telefono,televisione,ricco
+televisione|television|télévision|televisión:telecomando,divano,telegiornale,pubblicità,canale,Netflix,antenna,Poltergeist,salotto,sera,programma,ricetta,radio,computer,schermo,serie,sito web
+radio|radio|radio|radio:musica,Marconi,automobile,frequenza,Queen,notizia,antenna,onda,canzone,televisione,tastiera,campione,computer,schermo,giornalista,giornale,tetto
+tastiera|keyboard|clavier|teclado:lettera,dito,computer,QWERTY,pianoforte,briciola,password,hacker,segretaria,radio,schermo,televisione,macchina fotografica,lezione~segreto,fiducia,internet
+schermo|screen|écran|pantalla:cinema,vetro,crepa,luce blu,telefono,pixel,Netflix,crema solare,tastiera,macchina fotografica,televisione,film,squillo,soffitto,radio,fotografia,sole
+macchina fotografica|camera|appareil photo|cámara de fotos:flash,obiettivo,Kodak,turista,sorriso,rullino,treppiede,paparazzo,fotografo,fotografia,schermo,tastiera,robot~radio,internet,cartolina,souvenir
+fotografia|photograph|photo|fotografía:album,cornice,ricordo,selfie,cheese,Instagram,matrimonio,flash,passato,cascata,monumento,turista,sorriso,formaggio,fotografo,macchina fotografica,robot
+robot|robot|robot|robot:metallo,Asimov,WALL-E,Terminator,intelligenza,Giappone,aspirapolvere,captcha,macchina,futuro,fotografia,internet,tappeto,macchina fotografica,messaggio~genio,delfino
+internet|internet|internet|internet:Google,wifi,gattini,password,sito,social network,pirata,video,robot,messaggio,sito web,mappa,fotografia,odio,opinione~tastiera,segreto
+messaggio|message|message|mensaje:WhatsApp,bottiglia,spunta blu,telefono,Morse,piccione,emoji,segreteria,squillo,fidanzato,internet,password,gruppo,alfabeto,robot,sito web~olio
+password|password|mot de passe|contraseña:segreto,123456,dimenticare,asterisco,Alì Babà,hacker,data di nascita,accesso,tastiera,internet,fiducia,messaggio,sito web,ombrello,videogioco~robot,batteria
+sito web|website|site web|sitio web:Google,browser,cookie,indirizzo,link,pagina,Amazon,pubblicità,password,videogioco,internet,libro,televisione,messaggio,batteria,casa,strada
+videogioco|video game|jeu vidéo|videojuego:Super Mario,joystick,PlayStation,Fortnite,adolescente,livello,Pac-Man,vite,esperienza,capo,sito web,batteria,giocatore,fantasma,password,macchina,cacciavite
+batteria|battery|pile|pila:Duracell,scarica,telecomando,polo,energia,coniglio rosa,caricatore,Volta,torcia,videogioco,macchina,sito web,motore~televisione,aria condizionata,cancello,divano
+macchina|machine|machine|máquina:ingranaggio,fabbrica,Turing,olio,caffè,tempo,rivoluzione industriale,robot,motore,batteria,videogioco,satellite,prodotto,operaio,aspirapolvere,futuro~sito web
+motore|engine|moteur|motor:Ferrari,rombo,olio,pistone,meccanico,cavallo,cofano,ricerca,ingegnere,macchina,satellite,felicità,batteria,telecamera~calciatore,rosso,velocità
+satellite|satellite|satellite|satélite:orbita,Sputnik,GPS,luna,parabola,spazio,telefono,spia,motore,telecamera,razzo,pianeta,macchina,microfono,programma~batteria,cuffie
+telecamera|video camera|caméra|videocámara:regista,film,sorveglianza,Grande Fratello,microfono,reality,ciak,candid,satellite,fratello,motore,cuffie~macchina,stampante,palco,giornalista,cantante
+microfono|microphone|micro|micrófono:cantante,Sanremo,voce,karaoke,discorso,fischio,podcast,Freddie Mercury,palco,telecamera,giornalista,canzone,cuffie,persona,satellite,stampante,premio
+cuffie|headphones|casque|auriculares:musica,orecchio,DJ,metropolitana,Bluetooth,isolamento,groviglio,gaming,nodo,microfono,stampante,discoteca,faro,telecamera,telecomando~radio,festa
+stampante|printer|imprimante|impresora:inchiostro,carta inceppata,ufficio,toner,odio,foglio,3D,colore,collega,cuffie,telecomando,microfono,elettricità~piuma,penna,tatuaggio,polpo
+telecomando|remote control|télécommande|mando a distancia:televisione,divano,batteria,zapping,litigio,canale,perduto,garage,aria condizionata,cancello,energia,stampante,elettricità,salotto,famiglia,cuffie,torcia
+elettricità|electricity|électricité|electricidad:fulmine,scossa,bolletta,Tesla,filo,presa,blackout,Frankenstein,lampadina,anguilla,corrente,elettricista,telecomando,energia,luce,fiume,stampante
+energia|energy|énergie|energía:sole,Red Bull,nucleare,petrolio,Einstein,batteria,bambino,crisi,telecomando,elettricità,filo,ala,barile,benzina,torcia,povero,governo
+filo|thread|fil|hilo:ago,Arianna,ragno,cucire,uncinetto,gatto,sarto,aquilone,elettricità,aspirapolvere,ragnatela,elettricista,palloncino,energia,vento,nonna,sciarpa
+martello|hammer|marteau|martillo:chiodo,Thor,falce,dito schiacciato,giudice,colpo,squalo,muro,ferro,morte,vite,quadro,tempesta,tuono~oceano,dente,pericolo
+chiodo|metal nail|clou|clavo:martello,croce,quadro,fisso,fachiro,ruggine,gomma bucata,punta,muro,cacciavite,ferro,vite,trapano,museo~vampiro,chiesa,cimitero
+vite|screw|vis|tornillo:cacciavite,Ikea,Archimede,girare,filetto,bullone,trapano,occhiali,videogioco,scaffale,chiodo,elettricista,martello,sega,vasca,matematica,maniglia
+cacciavite|screwdriver|tournevis|destornillador:vite,croce,Ikea,elettricista,girare,manico,Doctor Who,punta,chiodo,trapano,sega,matita,interruttore,videogioco,scaffale,maniglia~vampiro
+sega|saw|scie|sierra:legno,falegname,L'enigmista,mago,denti,tagliare,albero,prigione,ramo,ascia,cacciavite,trapano,vite,forchetta,pettine~coltello,forbici
+trapano|drill|perceuse|taladro:buco,rumore,dentista,muro,domenica mattina,vicino,punta,polvere,vite,tosaerba,cacciavite,sega,ascia,pala,chiodo,aspirapolvere~matita
+ascia|axe|hache|hacha:legna,Shining,boia,pompiere,vichingo,albero,Gimli,tagliare,sega,trapano,pala,camino,corno,nano,corda,fuoco,scala
+pala|shovel|pelle|pala:buco,neve,tesoro,tomba,sabbia,cantiere,terra,pirata,ascia,corda,trapano,catena,mappa,orecchino~isola,operaio,muratore
+corda|rope|corde|cuerda:nodo,arrampicata,saltare,marinaio,cowboy,campana,tiro,legare,violino,chitarra,aquilone,salto,pala,catena,roccia,gioia,ascia
+catena|chain|chaîne|cadena:bicicletta,prigioniero,anello,cane,neve,fantasma,sant'Antonio,oro,altalena,corda,tubo,pala,bianco,silenzio,campanello,postino,palla
+tubo|pipe|tuyau|tubo:idraulico,acqua,Super Mario,gas,perdita,YouTube,annaffiare,topo,rubinetto,catena,mattone,pianta,pubblicità,corda,cemento~fagiolo,accendino
+mattone|brick|brique|ladrillo:muro,rosso,LEGO,tre porcellini,Pink Floyd,muratore,Tetris,libro noioso,cemento,tubo,vernice,luna,forma,catena,giocattolo,pezzo,lupo
+cemento|concrete|béton|hormigón:grigio,betoniera,grattacielo,mafia,muro,duro,ponte,impronta,palazzo,muratore,mattone,vernice,pietra,tubo,pennello,argento,nebbia
+vernice|paint|peinture|pintura:pennello,colore,imbianchino,muro,odore,fresca,panchina,rullo,secchio,cemento,pittore,mattone,tamburo,ago~arte,naso,benzina
+pennello|brush|pinceau|pincel:pittore,vernice,Cinghiale,trucco,setola,tela,barba,Bob Ross,colore,arte,ago,cemento,torcia,quadro,muro,secchio,ragno
+ago|needle|aiguille|aguja:pagliaio,filo,siringa,Bella Addormentata,sarta,agopuntura,cruna,tatuaggio,sarto,vaccino,bottone,punto,bussola,pennello,torcia,infermiere,sonno
+torcia|flashlight|lampe torche|linterna:buio,batteria,campeggio,blackout,grotta,statua della Libertà,storia di paura,Olimpiadi,ago,accendino,pennello,scatola,telecomando,energia,delfino,cerchio~elettricità
+accendino|lighter|briquet|mechero:sigaretta,fiamma,gas,concerto,Zippo,tasca,rubato,candela,fuoco,torcia,scatola,ago,sacco~balcone,fumo,abitudine,fagiolo
+scatola|box|boîte|caja:trasloco,Pandora,scarpa,cioccolatini,cartone,gatto,sorpresa,Schrödinger,cosa,biscotto,accendino,sacco,curiosità,pizza,torcia,cestino,caos
+sacco|sack|sac|saco:Babbo Natale,pugile,patata,pelo,farina,ladro,spazzatura,juta,scatola,cestino,guanto,polpo,accendino,barile,asciugamano~pane,pasta
+cestino|basket|panier|cesta:Cappuccetto Rosso,picnic,mela,bicicletta,carta,vimini,fungo,Yoghi,bosco,sacco,barile,orso,scatola~nonna,lupo,cacciatore,accendino
+barile|barrel|tonneau|barril:petrolio,vino,Donkey Kong,birra,Diogene,rum,Niagara,legno,cestino,pirata,cascata,sacco,energia,benzina~pancia,amicizia,amico
+musica|music|musique|música:cuffia,ballare,Mozart,Spotify,ritmo,strumento,radio,festa,cuffie,sedia,canzone,musicista,chitarra,discoteca,flauto,tamburo,cuore
+canzone|song|chanson|canción:ritornello,cantante,Sanremo,radio,amore,testo,karaoke,doccia,microfono,musica,palco,chitarra,pianoforte,onda~voce,violino,tamburo
+chitarra|guitar|guitare|guitarra:corda,Jimi Hendrix,flamenco,falò,plettro,rock,elettrica,Coco,unghia,violino,canzone,pianoforte,esperienza,gonna,musica~salto,aquilone
+pianoforte|piano|piano|piano:tasto,bianco e nero,Chopin,coda,Einaudi,sgabello,Beethoven,pesante,lezione,tastiera,dito,chitarra,violino,calcolatrice,gioia,canzone,tamburo
+violino|violin|violon|violín:Stradivari,archetto,Paganini,Einstein,Vivaldi,Titanic,mento,corda,chitarra,pianoforte,tamburo,barba,flauto~estate,inverno,primavera,autunno
+tamburo|drum|tambour|tambor:ritmo,bacchette,Ringo Starr,rumore,tribù,battaglia,Jumanji,rullo,violino,flauto,riso,giungla,vernice,pianoforte,tromba,cuore,musica
+flauto|flute|flûte|flauta:Mozart,topo,Hamelin,soffio,scuola media,buco,Pan,serpente,tamburo,tromba,formaggio,violino,campana,musicista,musica~lingua,giungla
+tromba|trumpet|trompette|trompeta:jazz,Louis Armstrong,ottone,Apocalisse,guance,esercito,sordina,Miles Davis,flauto,campana,fine,tamburo,fischio,battaglia,nazione~violino,concerto
+campana|bell|cloche|campana:chiesa,Notre-Dame,domenica,mucca,matrimonio,bronzo,Hemingway,Pasqua,prete,suono,corda,tromba,fischio,schiena,flauto,concerto~uovo
+fischio|whistle|sifflet|silbato:arbitro,treno,pecora,labbra,cane,vigile,gol,Morricone,partita,muratore,taxi,microfono,campana,concerto,tromba,ballo,incrocio
+concerto|concert|concert|concierto:palco,Coldplay,biglietto,folla,San Siro,transenna,bis,accendino,applauso,stadio,gente,cantante,fila,maglietta,musicista,fischio,ballo
+ballo|dance|danse|baile:tango,Cenerentola,discoteca,coppia,TikTok,valzer,piedi pestati,John Travolta,ritmo,passo,invito,concerto,suono,fischio,rumore~crisi,litigio
+suono|sound|son|sonido:orecchio,velocità,volume,onda,campana,eco,rumore,cassa,sveglia,ballo,tuono,concerto,silenzio~cuffie,orecchino,conchiglia,gara
+rumore|noise|bruit|ruido:trapano,vicino,traffico,Shakespeare,tappi,bambino,fastidio,decibel,suono,tosaerba,elicottero,cascata,tamburo,tuono,aspirapolvere,silenzio,curiosità
+silenzio|silence|silence|silencio:biblioteca,oro,agnello,notte,mimo,neve,imbarazzo,dito sulle labbra,bibliotecario,solitudine,conversazione,campagna,minuto,risposta,pubblico,rumore,ritmo
+ritmo|rhythm|rythme|ritmo:tamburo,cuore,ballo,samba,piede,rap,metronomo,Brasile,musica,passo,silenzio,caffè,rumore~invito,coppia,pavimento,scarpa
+film|movie|film|película:popcorn,regista,Oscar,cinema,Netflix,attore,trailer,sottotitoli,telecamera,capolavoro,patatina,pianto,bacio,lacrima,cartone animato,sedile,schermo
+cartone animato|cartoon|dessin animé|dibujos animados:Disney,bambino,Topolino,Simpson,sabato mattina,colore,sigla,merenda,infanzia,fumetto,film,fantasia,romanzo,famiglia,giallo~zaino,bambinaia
+fumetto|comic|bande dessinée|cómic:Topolino,Marvel,nuvoletta,edicola,Tex,vignetta,supereroe,manga,bolla,eroe,lampadina,cartone animato,romanzo,formica,pensiero,aiuto,film
+romanzo|novel|roman|novela:scrittore,amore,capitolo,I promessi sposi,spiaggia,rosa,trama,giallo,poesia,fumetto,pagina,promessa,cartone animato,fiaba~libro,penna,fantasia
+poesia|poem|poème|poema:rima,Leopardi,verso,imparare a memoria,amore,Ungaretti,Dante,cuore,memoria,poeta,romanzo,fiaba,sentimento,fumetto,leggenda,dolore~paura
+fiaba|fairy tale|conte de fées|cuento de hadas:c'era una volta,Grimm,principessa,lupo,morale,nonna,lieto fine,fata,poesia,leggenda,figlia,bacchetta,romanzo,giornale~pecora,bosco,fame
+leggenda|legend|légende|leyenda:Artù,Atlantide,mito,Loch Ness,Will Smith,Zelda,mistero,anziano,fiaba,giornale,felicità,nebbia,poesia,rivista,cavaliere,re,mostro
+giornale|newspaper|journal|periódico:notizia,edicola,caffè,titolo,pesce,strillone,Gazzetta dello Sport,quarto potere,bar,mattina,opinione,pagina,giornalista,leggenda,rivista,fiaba,radio
+rivista|magazine|magazine|revista:Vogue,parrucchiere,copertina,gossip,sala d'attesa,oroscopo,modella,cruciverba,moda,giornale,notizia,medico,parola,leggenda,pubblicità,libro,quaderno
+notizia|news|nouvelle|noticia:telegiornale,falsa,giornalista,urgente,buona,edizione straordinaria,Twitter,colpo di scena,giornale,radio,rivista,pubblicità,uccello,sorpresa,spettacolo,televisione,servizio
+pubblicità|advertisement|publicité|publicidad:televisione,Coca-Cola,cartellone,interruzione,slogan,YouTube,persuasione,Mad Men,sito web,notizia,spettacolo,tubo,rivista,gioco~giornale,giocattolo,salotto
+spettacolo|show|spectacle|espectáculo:sipario,applauso,Truman,fuochi d'artificio,Broadway,luci,biglietto,Freddie Mercury,circo,teatro,mago,pubblicità,gioco,compagnia,tenda,pubblico,discoteca
+gioco|game|jeu|juego:regola,dado,bambino,Monopoli,vincere,trono,calamaro,squadra,cugino,fratello,infanzia,spettacolo,giocattolo,scommessa,pubblicità,bambola,progetto
+giocattolo|toy|jouet|juguete:Toy Story,LEGO,Natale,bambola,rotto,soffitta,trenino,batteria non inclusa,gioco,palla,spettacolo,mattone,pezzo,spazzola,figlia~pubblicità,pallone
+bambola|doll|poupée|muñeca:Barbie,Chucky,vudù,porcellana,vestito,Russia,capelli,Lars,giocattolo,spazzola,figlia,palla,fidanzato,mosca,gioco,pallone~spettacolo
+palla|ball|balle|pelota:rimbalzare,cane,tennis,rotondo,cannone,neve,Natale,bowling,bambola,pallone,giocattolo,materasso,servizio,inverno,catena,carta da gioco~gioco
+pallone|football|ballon|balón:calcio (sport),gol,Maradona,cuoio,cortile,parco,bucato,rigore,calcio,calciatore,ragazzo,sport,stadio,palla,carta da gioco,cintura,bullo
+carta da gioco|playing card|carte à jouer|naipe:asso,poker,briscola,cuore,Las Vegas,mago,mazzo,Regina di cuori,pallone,dado,coppia,chiave,palla,scacchi~bambola,puzzle,poesia
+dado|dice|dé|dado:sei,Giulio Cesare,Monopoli,fortuna,cubo,brodo,Yahtzee,lanciare,gioco,possibilità,lato,quadrato,minestra,carta da gioco,scacchi,pallone,puzzle
+scacchi|chess|échecs|ajedrez:re,Kasparov,cavallo,regina,strategia,La regina degli scacchi,morte,64,pezzo,quadrato,cavaliere,torre,intelligenza,genio,bandiera,dado,puzzle
+puzzle|jigsaw puzzle|puzzle|rompecabezas:pezzo mancante,pazienza,mille,bordo,Ravensburger,cornice,tavolo,vecchi,pezzo,scacchi,aquilone,marciapiede,dado,altalena,pescatore,fila,quadro
+aquilone|kite|cerf-volant|cometa:vento,corda,Afghanistan,spiaggia,cielo,coda,Mary Poppins,volare,filo,puzzle,altalena,ombrello,gente,scacchi,regalo~salto,chitarra
+altalena|swing|balançoire|columpio:parco,spinta,dondolare,bambino,catena,ginocchia sbucciate,umore,albero,giardino,aquilone,regalo,bullo,culla,puzzle,palloncino,fantasma,bicicletta
+regalo|gift|cadeau|regalo:Natale,fiocco,compleanno,sorpresa,carta,riciclato,Babbo Natale,calzino,cosa,negozio,ospite,vaso,profumo,palloncino,altalena,nascita,pacco
+palloncino|balloon|ballon de baudruche|globo:elio,compleanno,Up,Banksy,scoppiare,IT,filo,Nena,pagliaccio,aria,festa,regalo,scommessa,arte,bolla,altalena,lotteria
+scommessa|bet|pari|apuesta:cavallo,quota,vincere,Pascal,bookmaker,azzardo,fortuna,debito,sistema,lotteria,palloncino,gioco,calcolatrice,rischio,regalo,sogno~dado
+lotteria|lottery|loterie|lotería:numero,milionario,biglietto,fortuna,sogno,Capodanno,gratta e vinci,Napoli,possibilità,premio,scommessa,palloncino,incubo~dado,ruota,spettacolo,concerto
+sogno|dream|rêve|sueño:Freud,letto,Martin Luther King,Inception,incubo,cassetto,volare,cuscino,lotteria,fantasia,futuro,camera,sonno,madre,discorso,scommessa~mutande
+incubo|nightmare|cauchemar|pesadilla:Freddy Krueger,sudore,urlo,mostro,letto,cadere,Tim Burton,esame,sogno,lotteria,buio,armadio~scommessa,risultato,studente,patente,stress
+sport|sport|sport|deporte:palestra,sudore,medaglia,pallone,salute,scarpe da ginnastica,doping,record,sete,borsone,squadra,corpo,partita,corsa~calciatore,calcio,ragazzo
+squadra|team|équipe|equipo:maglia,capitano,allenatore,unione,undici,spogliatoio,A-Team,geometria,gruppo,progetto,gioco,giocatore,sport,partita,nave,calcio,piano
+partita|match|match|partido:novanta minuti,domenica,arbitro,birra,stadio,risultato,divano,fischio,marito,squadra,giocatore,famiglia,sport,gol~decisione,errore,regola
+giocatore|player|joueur|jugador:maglia,numero,Ready Player One,panchina,contratto,infortunio,casinò,joystick,squadra,partita,gol,firma,rischio,videogioco,medaglia~calciatore,vernice
+gol|goal|but|gol:rete da calcio,portiere (sport),esultanza,urlo,rigore,VAR,punto,fuorigioco,pallone,calciatore,fischio,arbitro,calcio,giocatore,medaglia,vittoria,guanto
+medaglia|medal|médaille|medalla:oro,podio,collo,inno,guerra,mordere,eroe,terzo posto,campione,coraggio,orgoglio,sport,vittoria,gol,gara,collana,unghia
+gara|race|course|carrera:traguardo,velocità,cronometro,partenza,tartaruga,pistola,sudore,Formula 1,proiettile,medaglia,premio,viaggio,gol,vittoria,fine,obiettivo~suono
+premio|prize|prix|premio:Oscar,Nobel,busta,discorso,lotteria,coppa,produzione,applauso,voto,vittoria,gara,campione,medaglia,sconfitta,invito,lettera,microfono
+vittoria|victory|victoire|victoria:podio,Nike,coppa,due dita,esultanza,Churchill,trionfo,spumante,successo,campione,premio,medaglia,sconfitta,gol,bolla,gara,gioia
+sconfitta|defeat|défaite|derrota:Waterloo,lacrima,Caporetto,perdere,delusione,scusa,Napoleone,ultimo posto,vittoria,campione,battaglia,voto,premio,corsa,storia,esercito~bugia
+campione|champion|champion|campeón:Queen,coppa,medaglia,Rocky,cintura,podio,gratuito,Ali,esempio,vittoria,boxe,sconfitta,corsa,premio,radio,salto,sedile
+corsa|running|course à pied|carrera a pie:Forrest Gump,fiatone,maratona,scarpe da ginnastica,Bolt,parco,ladro,oro,campione,salto,sconfitta,calcio,piuma,gambero,distanza,serie,sport
+salto|jump|saut|salto:canguro,asta,Super Mario,trampolino,corda,rana,cavalletta,paracadute,cascata,delfino,corsa,calcio,tasca,piscina,rischio,campione,nuoto
+calcio|soccer|football|fútbol:pallone,rigore,Maradona,undici,stadio,fuorigioco,Mondiali,FIFA,gol,salto,nuoto,calciatore,squadra,corsa,sci,mano,regola
+nuoto|swimming|natation|natación:piscina,cuffia,Phelps,stile libero,delfino,cloro,spalla,corsia,farfalla,calcio,sci,costume da bagno,salto,tennis,intelligenza,tatuaggio,zaino
+sci|skiing|ski|esquí:neve,Tomba,montagna,settimana bianca,scarponi,slalom,seggiovia,gesso alla gamba,inverno,gamba,nuoto,tennis,bandierina,calcio,boxe~salto,pugno
+tennis|tennis|tennis|tenis:racchetta,Federer,Wimbledon,rete da tennis,pallina gialla,Sinner,terra rossa,ace,servizio,palla,sci,boxe,nuoto,pugno,erba,fragola~calcio
+boxe|boxing|boxe|boxeo:guantoni,Rocky,ring,Ali,pugno,KO,paradenti,Tyson,incontro,campione,tennis,quadrato,rabbia,sci~palestra,tigre,nuoto
+pugno|fist|poing|puño:boxe,mano chiusa,rissa,Bud Spencer,occhio nero,Tyson,tavolo,Hokuto,rabbia,incontro,tennis,fagiolo,camion~sci,tovaglia,gamba,puzzle
+soldi|money|argent|dinero:portafoglio,banca,ricco,Paperone,felicità,ABBA,dollaro,mazzetta,successo,potere,banconota,moneta,zio,sentimento,sorriso~ladro,debito
+moneta|coin|pièce de monnaie|moneda:testa o croce,fontana di Trevi,euro,Super Mario,salvadanaio,metallo,Giuda,cambio,borsellino,decisione,fontana,carrello,scelta,testa,argento,banconota,soldi
+banconota|banknote|billet de banque|billete:euro,falsario,carta,portafoglio,filigrana,Totò,bancomat,La casa di carta,Leonardo da Vinci,presidente,mancia,regina,moneta,soldi,prezzo,elicottero,stipendio
+prezzo|price|prix|precio:sconto,etichetta,inflazione,cartellino,Iva Zanicchi,contrattare,zero,99 centesimi,qualità,benzina,banconota,stipendio,prodotto,moneta,tassa,arbitro,mercato
+stipendio|salary|salaire|sueldo:fine mese,busta paga,aumento,capo,sciopero,tasse,affitto,calciatore,mese,lavoro,prezzo,tassa,azienda,ginocchio,banconota,debito,cittadino
+tassa|tax|impôt|impuesto:Stato,evasione,Robin Hood,commercialista,IVA,Al Capone,morte,odio,stipendio,debito,prigione,calcolatrice,prezzo,conto~povero,bosco,ladro
+debito|debt|dette|deuda:mutuo,Grecia,Lannister,rata,banca,Squid Game,usuraio,pubblico,scommessa,tassa,conto,servizio,stipendio,azienda,casa~ladro,soldi
+conto|bill|addition|cuenta:cameriere,ristorante,dividere,scontrino,mancia,matematica,Dracula,sorpresa,banca,debito,azienda,metà,tassa,lavoro,negozio,spesa,vampiro
+azienda|company|entreprise|empresa:capo,ufficio,fatturato,Apple,dipendente,logo,fallimento,riunione,padrone,lavoro,conto,stipendio,collega,scrivania,segretaria,debito~tassa
+lavoro|job|travail|trabajo:stipendio,ufficio,colloquio,Jobs,curriculum,fatica,lunedì,repubblica,giorno,stress,azienda,esperienza,candidato,riunione,capo,cravatta,settimana
+riunione|meeting|réunion|reunión:Zoom,poteva essere una email,sbadiglio,tavolo,PowerPoint,capo,caffè,verbale,azienda,noia,ufficio,collega,lavoro,cliente,sonno,progetto,prodotto
+cliente|customer|client|cliente:sempre ragione,negozio,cassa,recensione,avvocato,sconto,fedeltà,reclamo,commesso,affare,riunione,prodotto,supermercato,contratto,opinione,cane,lavoro
+prodotto|product|produit|producto:scaffale,etichetta,marca,fabbrica,moltiplicazione,Amazon,scadenza,supermercato,contratto,cliente,affare,carrello,prezzo,riunione,operaio,macchina~bibliotecario
+affare|deal|affaire|negocio:stretta di mano,Trump,sconto,firma,Wall Street,occasione,mercatino,diavolo,contratto,cliente,prodotto,documento,elezione,oggetto,lupo,borsa valori~fiducia
+contratto|contract|contrat|contrato:firma,clausola,avvocato,diavolo,penna,indeterminato,scadenza,Sirenetta,giocatore,affare,prodotto,documento,cliente,divorzio~forchetta,voce,pettine
+firma|signature|signature|firma:penna,contratto,autografo,assegno,falsificare,documento,Zorro,scarabocchio,affare,decisione,divorzio,giocatore,ricco,maschera,spada~portafoglio,data
+documento|document|document|documento:carta d'identità,firma,fotocopia,archivio,PDF,passaporto,cartella,polizia,data,portafoglio,contratto,ricco,affare,età,povero~crisi,penna
+ricco|rich person|riche|rico:Paperone,yacht,Bill Gates,villa,cammello nella cruna,maggiordomo,Dubai,caviale,soldi,documento,povero,computer,cancello,grattacielo,firma,crisi,zio
+povero|poor person|pauvre|pobre:elemosina,Robin Hood,Cenerentola,strada,San Francesco,mensa,Oliver Twist,crisi,ricco,documento,borsa valori,vassoio,pranzo,governo,energia~bosco,ladro
+crisi|crisis|crise|crisis:1929,economia,nervi,governo,coppia,Lehman Brothers,mezza età,astinenza,povero,energia,ministro,borsa valori,ricco,assicurazione,fiducia~ballo,litigio
+borsa valori|stock market|bourse|bolsa de valores:Wall Street,azioni,toro,grafico,crollo,DiCaprio,rischio,Milano,mercato,crisi,assicurazione,orso,povero,lupo,affare,corno,rosso
+assicurazione|insurance|assurance|seguro:incidente,polizza,automobile,vita,truffa,agente,Gli Incredibili,grandine,rischio,borsa valori,vittima,crisi,incrocio,ambulanza,lezione,acqua~povero
+paese|country|pays|país:bandiera,inno,confine,Alice,nazionale,mappa,presidente,capitale,nazione,geografia,mondo,governo,medaglia,coniglio,curiosità~elicottero,banconota
+nazione|nation|nation|nación:bandiera,inno,ONU,popolo,Sei Nazioni,esercito,confine,patria,Italia,Francia,passaporto,calcio (sport),frontiera,paese,governo,ambasciata,legge
+governo|government|gouvernement|gobierno:ministro,crisi,Palazzo Chigi,tasse,ladro,elezione,opposizione,caduta,fiducia,nazione,legge,ginocchio,paese,diritto,povero,energia,stipendio
+legge|law|loi|ley:giudice,Murphy,avvocato,tribunale,gravità,infrangere,Hammurabi,codice,cittadino,diritto,governo,giustizia,causa,divorzio,regola,nazione,elezione
+diritto|right|droit|derecho:costituzione,dovere,avvocato,donna,sciopero,voto,Beastie Boys,uguaglianza,cittadino,legge,elezione,governo,politica~fabbrica,operaio,stipendio,nazione
+elezione|election|élection|elección:scheda,urna,matita,candidato,comizio,sondaggio,Trump,domenica,partito,politico,governo,democrazia,risultato,sindaco,programma,diritto,politica
+politica|politics|politique|política:partito,destra e sinistra,parlamento,promessa,litigio a tavola,Aristotele,potere,corruzione,politico,elezione,diritto,bandiera,conoscenza,poltrona~ministro,democrazia,legge
+partito|political party|parti|partido político:elezione,tessera,simbolo,comunista,comizio,segretario,parlamento,sinistra,politica,politico,bandiera,democrazia,biblioteca,polizia~piazza,ministro,diritto
+bandiera|flag|drapeau|bandera:colore,pirata,vento,luna,tricolore,scacchi,nazione,asta,ambasciata,paese,geografia,mondo,presidente,partito,polizia,quadro,politica
+polizia|police|police|policía (cuerpo):sirena,manette,Sting,pistola,multa,ladro,distintivo,113,crimine,uniforme,arma,domanda,incidente,patente,documento,poliziotto,bandiera
+esercito|army|armée|ejército:soldato,carro armato,terracotta,generale,mimetica,guerra,marcia,Napoleone,battaglia,tromba,nazione,polizia,pace,storia,bandiera,funerale,sconfitta
+guerra|war|guerre|guerra:pace,Tolstoj,soldato,bomba,Troia,trincea,Star Wars,mondiale,esercito,nemico,arma,nonno,petrolio,ferita,storia,rifugio,cavallo
+pace|peace|paix|paz:colomba,guerra,John Lennon,hippie,Gandhi,Nobel,arcobaleno,ramo d'ulivo,litigio,battaglia,esercito,Pasqua,rivoluzione~premio,scrittore,scienziato,scienza
+battaglia|battle|bataille|batalla:Waterloo,spada,navale,cuscino,esercito,Braveheart,Lepanto,generale,tamburo,nemico,campo,pace,rivoluzione,giustizia,sconfitta,guerra,libertà
+rivoluzione|revolution|révolution|revolución:Francia,Che Guevara,ghigliottina,1789,Lenin,barricata,Copernico,industriale,popolo,battaglia,libertà,testa,pace,giustizia~guerra,democrazia,cornetto
+libertà|freedom|liberté|libertad:statua,New York,prigione,Mandela,uccello,William Wallace,Delacroix,farfalla,democrazia,rivoluzione,giustizia,gabbia,ala,battaglia~arte,pietra,museo
+giustizia|justice|justice|justicia:bilancia,tribunale,Batman,benda,giudice,Themis,spada,vendetta,libertà,democrazia,battaglia,cavaliere,legge,avvocato,pirata,rivoluzione,potere
+democrazia|democracy|démocratie|democracia:voto,Atene,dittatura,parlamento,popolo,elezione,Pericle,libertà,giustizia,potere,partito,sciopero,abitante,nazione~politica,ministro,rivoluzione
+potere|power|pouvoir|poder:trono,Spider-Man,anello,Machiavelli,presidente,soldi,Voldemort,corruzione,politica,conoscenza,poltrona,democrazia,sciopero,principe,giustizia,crimine,morte
+sciopero|strike|grève|huelga:treno,venerdì,sindacato,operaio,Francia,piazza,fame,cartello,fabbrica,diritto,stipendio,potere,crimine,democrazia,omicidio,fine settimana,pesce
+crimine|crime|crime|crimen:prigione,CSI,ladro,Gotham,indizio,polizia,mafia,castigo,sciopero,omicidio,pistola,microscopio,città,angolo,potere,rapina~prova
+omicidio|murder|meurtre|asesinato:arma,Cluedo,detective,sangue,movente,alibi,Agatha Christie,Orient Express,indizio,crimine,rapina,vittima,sciopero,pistola,treno,assassino~prova
+rapina|robbery|braquage|atraco:banca,passamontagna,pistola,La casa di carta,ostaggio,Dalí,gioielleria,fuga,borsone,piano,ladro,omicidio,crimine,fucile,banconota,baffi,maschera
+pistola|gun|pistolet|pistola:proiettile,James Bond,cowboy,acqua,duello,polizia,roulette russa,grilletto,rapina,gara,poliziotto,spada,fucile,arma,crimine,argento,omicidio
+fucile|rifle|fusil|fusil:cacciatore,cecchino,soldato,Cechov,Garibaldi,doppietta,safari,mirino,binocolo,pistola,spada,barba,rapina,bomba~omicidio,proiettile,coraggio
+spada|sword|épée|espada:Excalibur,cavaliere,Zorro,laser,duello,samurai,roccia,Damocle,giustizia,battaglia,trono,penna,pistola,arma,fucile,bomba,proiettile
+bomba|bomb|bombe|bomba:Hiroshima,esplosione,filo rosso,conto alla rovescia,Oppenheimer,calorie,artificieri,terrorista,rifugio,guerra,spada,proiettile,esperimento,razzo,dieta,fucile,arma
+proiettile|bullet|balle de fusil|bala:pistola,Matrix,argento,foro,giubbotto,sceriffo,velocità,Kennedy,gara,bomba,arma,spada,vassoio,forchetta~suono,luce,poliziotto
+arma|weapon|arme|arma:Cluedo,guerra,delitto,porto d'armi,duello,museo,polizia,letale,omicidio,spada,proiettile,pistola,storia,bomba,indizio~coltello,assassino
+malattia|illness|maladie|enfermedad:febbre,letto,virus,ospedale,Molière,medicina,contagio,certificato,medico,zuppa,termometro,computer,farmacia,qualità,pigiama,raffreddore~tosse
+febbre|fever|fièvre|fiebre:termometro,trentotto,sudore,sabato sera,brivido,scuola saltata,aspirina,delirio,malattia,dolore,raffreddore,infermiere,tosse,freddo,paura,farmacia~gruppo di amici
+raffreddore|cold (illness)|rhume|resfriado:naso,fazzoletto,starnuto,inverno,tosse,tisana,Rudolph,vitamina C,arancia,freddo,febbre,malattia,dolore~miele,petto,caramella,tasca
+tosse|cough|toux|tos:sciroppo,gola,fumatore,teatro,miele,notte,gomito,caramella,raffreddore,petto,dolore,medicina,luna,braccio,bambino,febbre,ferita
+dolore|pain|douleur|dolor:aspirina,ferita,urlo,dentista,parto,cuore spezzato,Leopardi,mignolo contro lo spigolo,schiena,tacco,febbre,tosse,raffreddore,medicina,farmacia,poesia,poeta
+ferita|wound|blessure|herida:cerotto,sangue,sale,cicatrice,guerra,disinfettante,ginocchio,Harry Potter,dolore,operazione,medicina,siringa,tosse,pillola,alcol~gamba,preghiera
+medicina|medicine|médicament|medicina:pillola,sciroppo,foglietto illustrativo,ricetta,amara,zucchero,Ippocrate,dose,farmacia,malattia,farmacista,ferita,tosse,dolore,siringa~caffè,cucchiaio
+pillola|pill|pilule|pastilla:Matrix,acqua,blu,anticoncezionale,blister,dose,amara,Morpheus,medicina,farmacista,siringa,metodo,ferita,vaccino,ricetta~sistema,cappotto
+siringa|syringe|seringue|jeringuilla:ago,vaccino,paura,braccio,infermiere,sangue,Pulp Fiction,insulina,pillola,ferita,operazione,valigia,medicina,virus,veterinario,ambulanza,termometro
+vaccino|vaccine|vaccin|vacuna:Covid,braccio,ago,mucca,Pasteur,no vax,influenza,neonato,siringa,veterinario,virus,latte,pillola,operazione,maschera,minestra~spalla
+virus|virus|virus|virus:Covid,computer,mascherina,contagio,influenza,laboratorio,Wuhan,zombie,malattia,vaccino,operazione,carta igienica,siringa,allergia,maschera,minestra,cervello
+operazione|surgery|opération|operación:chirurgo,bisturi,anestesia,cicatrice,allegro chirurgo,sala,Grey's Anatomy,sangue,ospedale,ferita,virus,allergia,cerotto,siringa,guanto,dentista,vaccino
+allergia|allergy|allergie|alergia:primavera,polline,starnuto,arachide,gatto,polvere,prurito,occhi rossi,fiore,operazione,cerotto,zanzara,aspirapolvere,virus,gravidanza~Pasqua,fragola
+cerotto|plaster|pansement|tirita:ferita,ginocchio,strappare,sangue,bambino,vescica,nicotina,disinfettante,farmacista,farmacia,infermiere,allergia,gravidanza,operazione,biglietto,nascita,alcol
+gravidanza|pregnancy|grossesse|embarazo:nove mesi,pancia,voglie,cicogna,test,nausea,ecografia,Juno,madre,figlio,nascita,cerotto,risata,stomaco,allergia,morte,neonato
+nascita|birth|naissance|nacimiento:neonato,cicogna,Venere,ospedale,compleanno,cometa,fiocco,cordone,vita,gravidanza,morte,regalo,cerotto,funerale,pacco~donna,conchiglia
+morte|death|mort|muerte:falce,cimitero,Settimo sigillo,funerale,scheletro,nero,Venezia,Voldemort,vita,tassa,fine,scacchi,nascita,martello,applauso,gravidanza,croce
+funerale|funeral|enterrement|funeral:bara,nero,fiore,lacrima,prete,cimitero,marcia,quattro matrimoni,morte,applauso,vita,vampiro,nascita,salute,Bibbia,chiesa,croce
+vita|life|vie|vida:morte,Benigni,nascita,DNA,respiro,cellula,Monty Python,linea della mano,lezione,assicurazione,acqua,funerale,salute,microscopio,sonno,petto,aria
+salute|health|santé|salud:mela,medico,brindisi,starnuto,sport,dieta,ferro,desiderio di Capodanno,vitamina,acqua,sonno,verdura,corpo,succo,bicchiere,sete,vita
+sonno|sleep|sommeil|sueño (dormir):letto,Bella Addormentata,russare,pecora,cuscino,sbadiglio,otto ore,caffè,salute,camera,materasso,pigiama,culla,sveglia,notte,dieta,riunione
+dieta|diet|régime|dieta (alimentaria):bilancia,insalata,lunedì,mediterranea,fame,prova costume,calorie,Dukan,salute,peso,domani,linea,modella,sonno,sigaretta,bomba,droga
+sigaretta|cigarette|cigarette|cigarrillo:accendino,fumo,polmone,Marlboro,pausa,vizio,Humphrey Bogart,posacenere,abitudine,balcone,fuoco,dieta,droga,sonno,concerto,foresta pluviale,panino
+droga|drug|drogue|droga:Breaking Bad,Pablo Escobar,spacciatore,dipendenza,Trainspotting,cane antidroga,Amsterdam,overdose,sigaretta,farmacista,dieta~sonno,salute
+amore|love|amour|amor:San Valentino,bacio,Romeo,Cupido,farfalla,cieco,matrimonio,Beatles,cuore,odio,fidanzato,coppia,rosa,canzone,metà,felicità~mela
+odio|hate|haine|odio:nemico,amore,rabbia,vendetta,guerra,social network,suocera,bullo,tassa,stampante,sveglia,matematica,opinione,felicità,tristezza,giustizia,internet
+felicità|happiness|bonheur|felicidad:sorriso,Al Bano e Romina,Will Smith,gelato,lacrima,soldi,ricerca,Pharrell Williams,sentimento,tristezza,gioia,odio,leggenda,motore,amore,paura~potere
+tristezza|sadness|tristesse|tristeza:lacrima,pioggia,Inside Out,gelato,blu,pagliaccio,addio,lunedì,sentimento,felicità,gioia,paura,occhio,odio,rabbia~circo,trucco
+paura|fear|peur|miedo:buio,ragno,urlo,brivido,Halloween,fantasma,Dante,novanta,tuono,siringa,coraggio,dentista,rabbia,tristezza,felicità,gioia,febbre
+rabbia|anger|colère|ira:Hulk,rosso,urlo,cane,pugno,Achille,peccato capitale,traffico,odio,paura,gioia,boxe,orgoglio,tristezza,sorpresa,muscolo,verde
+gioia|joy|joie|alegría:sorriso,Beethoven,lacrima,Inside Out,esultanza,neonato,saltare,festa,sentimento,tristezza,sorpresa,felicità,rabbia,pianoforte,corda,pianto,paura
+sorpresa|surprise|surprise|sorpresa:uovo di Pasqua,Kinder,compleanno,regalo,bocca aperta,festa,colpo di scena,scatola,conto,gioia,cosa,speranza,notizia,rabbia,sentimento,biscotto~paura
+speranza|hope|espoir|esperanza:verde,ultima a morire,Pandora,Obama,Star Wars,naufrago,preghiera,luce,sorpresa,sentimento,cambiamento,isola,gelosia,gioia,bacio,scatola,curiosità
+sentimento|feeling|sentiment|sentimiento:cuore,amore,romanticismo,poeta,diario,nostalgia,Morris Albert,confuso,felicità,tristezza,lettera,gioia,lacrima,ricordo,speranza,bacio,poesia
+bacio|kiss|baiser|beso:labbra,Perugina,Klimt,rospo,vischio,Giuda,San Valentino,film,principe,rossetto,fidanzato,amore,stazione,bocca,lingua,sentimento,abbraccio
+abbraccio|hug|étreinte|abrazo:braccio,orso,amico,koala,gratis,addio,aeroporto,calore,madre,consiglio,bacio,gelosia,sentimento,vergogna~marmellata,miele,bianco
+gelosia|jealousy|jalousie|celos:Otello,fidanzato,verde,telefono controllato,ex,tradimento,fratello minore,litigio,figlia,abbraccio,vergogna,divorzio,fazzoletto,passato,speranza,bacio,orgoglio
+vergogna|shame|honte|vergüenza:guancia rossa,foglia di fico,Game of Thrones,nascondersi,Cersei,errore,nudo,Adamo,rosso,gelosia,orgoglio,corpo,abbraccio,coraggio,esperienza,gomma~foglia
+orgoglio|pride|fierté|orgullo:pregiudizio,leone,pavone,Jane Austen,peccato capitale,arcobaleno,medaglia,genitori,coraggio,vergogna,rabbia,gelosia,solitudine,esempio,voto~zoo,circo
+coraggio|courage|courage|valor:leone,eroe,cane fifone,soldato,Don Abbondio,Ribelle,medaglia,paura,pericolo,petto,orgoglio,solitudine,vergogna,amicizia,monumento~zoo,circo
+solitudine|loneliness|solitude|soledad:Garcia Marquez,cent'anni,isola,gatto,Robinson Crusoe,vecchiaia,silenzio,Pausini,coraggio,amicizia,orgoglio,ricordo~abitante,oceano,tesoro,vergogna,fortuna
+amicizia|friendship|amitié|amistad:cane,braccialetto,Frodo e Sam,fiducia,segreto,Facebook,birra,per sempre,amico,solitudine,ricordo,tatuaggio,coraggio,fortuna,faccia~pancia,barile
+ricordo|memory|souvenir (mémoire)|recuerdo (memoria):fotografia,elefante,nostalgia,Proust,Alzheimer,diario,infanzia,Dory,passato,momento,souvenir,memoria,sentimento,amicizia,fortuna,solitudine,sfortuna
+fortuna|luck|chance|suerte:quadrifoglio,ruota,coccinella,tredici,ferro di cavallo,lotteria,Gastone,bendata,scommessa,dado,numero,ricordo,sfortuna,borsellino,amicizia,noia~premio
+sfortuna|bad luck|malchance|mala suerte:gatto nero,specchio rotto,diciassette,Paperino,scala,Fantozzi,sale,nuvola,specchio,fortuna,noia,strega,anatra,ricordo,scherzo~pompiere,cantina
+noia|boredom|ennui|aburrimiento:sbadiglio,Moravia,riunione,domenica pomeriggio,pioggia,orologio,lezione,Bart Simpson,fila,museo,sfortuna,scherzo,ora,lavagna,fortuna,risata,sonno
+scherzo|joke|blague|broma:aprile,telefonata,risata,Amici miei,carnevale,cuscino rumoroso,Joker,amico,collega,campanello,noia,pesce,sfortuna,pianto,arancia,maschera~fortuna
+risata|laugh|rire|risa:barzelletta,iena,solletico,Joker,comico,pancia,contagiosa,Stanlio e Ollio,scherzo,pianto,zio,spalla,gravidanza,noia,urlo,piuma,piede
+pianto|crying|pleurs|llanto:lacrima,neonato,cipolla,fazzoletto,film,Titanic,muro,coccodrillo,risata,urlo,gioia,scherzo,stress,aglio~tasca,raffreddore,naso
+urlo|scream|cri|grito:Munch,paura,Tarzan,Tardelli,stadio,film horror,gola,mercato,folla,aiuto,rabbia,incubo,voce,dolore,gol,pianto,stress
+stress|stress|stress|estrés:lavoro,esame,traffico,yoga,capelli bianchi,pallina antistress,scadenza,cortisolo,problema,urlo,fiducia,giorno,tappeto,pianto~progetto,data,prodotto
+fiducia|trust|confiance|confianza:amico,banca,governo,segreto,bugia,cadere all'indietro,stretta di mano,password,amicizia,politico,stress,urlo,crisi,ministro~affare,incontro,tastiera
+idea|idea|idée|idea:lampadina,Platone,genio,invenzione,cervello,Eureka,Ikea,doccia,pensiero,lampada,scoperta,problema,ruota~grotta,metà,ombra,capolavoro
+pensiero|thought|pensée|pensamiento:Rodin,Cartesio,cervello,filosofo,nuvoletta,insonnia,viola,telepatia,idea,problema,dubbio,fumetto,soluzione,caffè,pecora~zombie,testa
+problema|problem|problème|problema:matematica,soluzione,Houston,compito,treno che parte alle nove,Fantozzi,telefono,stress,pensiero,ingegnere,numero,risposta,astronauta,idea,verità~scrivania,scuola
+soluzione|solution|solution|solución:problema,enigma,chimica,lente a contatto,Settimana Enigmistica,risposta,Sherlock Holmes,cubo di Rubik,verità,differenza,domanda,pensiero,bugia~detective,lente,indizio,idea
+verità|truth|vérité|verdad:bugia,giuramento,tribunale,X-Files,nuda,Pinocchio,obbligo,Jim Carrey,soluzione,Bibbia,maschera,problema,segreto~età,scusa,fiducia,politico
+bugia|lie|mensonge|mentira:naso,Pinocchio,gambe corte,politico,poligrafo,curriculum,scusa,tradimento,verità,età,fiducia,errore,segreto,motivo,soluzione,discorso,promessa
+segreto|secret|secret|secreto:diario,spia,cassaforte,Pulcinella,sussurro,password,Victoria,tomba,fiducia,amicizia,sorella,cosa,chiave,cassetto,amico,bugia,errore
+errore|mistake|erreur|error:gomma,matita rossa,404,scusa,umano,imparare,calcolo,arbitro,esperienza,vergogna,bugia,motivo,segreto,scelta,regola,ingegnere~ruota
+scelta|choice|choix|elección (opción):bivio,Matrix,Sophie,menù,dubbio,moneta,Hercules,cavo rosso o blu,possibilità,incrocio,decisione,errore,motivo,ristorante,segreto,regola~sistema
+motivo|reason|raison|motivo:perché,scusa,delitto,ragione,causa,melodia,ricorso,tappezzeria,errore,scelta,regola,bugia,effetto,ordine~sconfitta,segreto,caos
+regola|rule|règle (norme)|regla (norma):arbitro,Fight Club,gioco,scuola,eccezione,infrangere,fuorigioco,cartello,motivo,ordine,errore,infanzia,bambino,legge,scelta,caos,calcio
+ordine|order|ordre|orden:armadio,alfabeto,generale,Marie Kondo,caos,ristorante,Amazon,Fenice,metodo,uniforme,scaffale,capo,regola,lettera,motivo,cambiamento~camera
+caos|chaos|chaos|caos:disordine,farfalla,traffico,Joker,camera di un adolescente,universo,trasloco,greco antico,ordine,cambiamento,regola,inizio,cassetto,borsa,scatola~motivo,fine
+cambiamento|change|changement|cambio:bruco,Obama,trasloco,Gattopardo,camaleonte,climatico,taglio di capelli,Bowie,caos,inizio,farfalla,speranza,colore,ordine,fine,scatola~regola
+inizio|beginning|début|principio:alba,fine,via,Genesi,gennaio,prima pagina,Batman,seme,cambiamento,Bibbia,caos,causa,punto,sipario,palestra,anno~anguria
+fine|end|fin|fin:titoli di coda,morte,traguardo,The Doors,addio,punto,Apocalisse,inizio,sipario,causa,tromba,cambiamento,risultato,gara,obiettivo,frase,gol
+causa|cause|cause|causa:effetto,tribunale,avvocato,scintilla,domino,perché,ribelle senza,motivo,fine,risultato,legge,divorzio,farfalla,bacchetta,inizio,esempio~cambiamento
+risultato|result|résultat|resultado:partita,matematica,analisi del sangue,elezione,uguale,esame,totocalcio,somma,esempio,differenza,calcolatrice,causa,fine,marito,birra,gemello~inizio
+esempio|example|exemple|ejemplo:dizionario,imitare,genitori,insegnante,modello,campione,matematica,caso,risultato,differenza,incontro,causa,progetto,risposta,parola,orgoglio,voto
+differenza|difference|différence|diferencia:Settimana Enigmistica,sottrazione,gemello,resto,uguale,confronto,trova,raccolta,risultato,esempio,progetto,soluzione,piano~anima,fratello,sorella,causa
+progetto|project|projet|proyecto:architetto,Erasmus,Manhattan,scadenza,squadra,PowerPoint,futuro,strega di Blair,ingegnere,differenza,piano,riunione,esempio,consiglio,palazzo,lingua straniera,studente
+piano|plan|plan|plan:strategia,B,A-Team,rapina,professore,mappa,vacanza,Marshall,appartamento,palazzo,balcone,scala,ascensore,progetto,consiglio,turista,scacchi
+consiglio|advice|conseil|consejo:nonna,amico,oroscopo,non richiesto,psicologo,saggio,gratis,TripAdvisor,aiuto,abbraccio,piano,barba,progetto,promessa~rivista,mese,destino
+aiuto|help|aide|ayuda:SOS,Beatles,112,urlo,mano,amico,volontario,supereroe,consiglio,promessa,gruppo,fumetto,piano,decisione~mela,fragola,amore
+promessa|promise|promesse|promesa:mignolo,politico,anello,matrimonio,marinaio,I promessi sposi,dito incrociato,Capodanno,politica,domani,candidato,parola,terra,aiuto,decisione,romanzo,mano
+decisione|decision|décision|decisión:moneta,giudice,capo,bivio,dubbio,firma,arbitro,Ponzio Pilato,scelta,promessa,opinione,aiuto,esperienza~fischio,errore,partita,regola
+opinione|opinion|avis|opinión:sondaggio,social network,suocera,talk show,recensione,litigio,voto,giornale,odio,decisione,esperienza,elezione,cliente,promessa,conoscenza,internet,ospite
+esperienza|experience|expérience|experiencia:curriculum,colloquio,barba bianca,Jimi Hendrix,errore,viaggio,anziano,videogioco,candidato,lavoro,opinione,conoscenza,Dio,chitarra,capo,decisione,intelligenza
+conoscenza|knowledge|connaissance|conocimiento:libro,mela,Adamo,scuola,Wikipedia,potere,Socrate,curiosità,esperienza,intelligenza,paradiso,lezione,domanda,zaino,opinione,politica,poltrona
+intelligenza|intelligence|intelligence|inteligencia:Einstein,artificiale,quoziente,ChatGPT,delfino,scacchi,volpe,secchione,genio,cervello,robot,conoscenza,curiosità,esperienza,fantasia,nuoto,tatuaggio
+curiosità|curiosity|curiosité|curiosidad:gatto,bambino,serratura,Marte,Alice,scienziato,Pandora,vicino,conoscenza,domanda,fantasia,intelligenza,scatola,rumore,memoria,coniglio,paese
+fantasia|imagination|imagination|imaginación:bambino,unicorno,Rodari,Disney,scrittore,sogno,SpongeBob,arcobaleno,curiosità,memoria,cartone animato,corno,intelligenza,attenzione,ananas,quadrato~romanzo
+memoria|memory (mind)|mémoire|memoria:elefante,Memento,Dory,chiavetta USB,post-it,poesia,Alzheimer,gioco delle coppie,cervello,ricordo,fantasia,attenzione,lista,curiosità,dubbio~passo,zoo
+attenzione|attention|attention|atención:cartello,cane,pavimento bagnato,insegnante,gradino,like,scossa,fragile,memoria,dubbio,pericolo,vaso,fantasia,possibilità,scuola,esempio,marciapiede
+dubbio|doubt|doute|duda:Amleto,Cartesio,punto interrogativo,bivio,San Tommaso,quiz,indizio,sopracciglio alzato,decisione,scelta,domanda,attenzione,possibilità,pensiero,memoria,rischio,risposta
+possibilità|possibility|possibilité|posibilità:porta,probabilità,futuro,seconda,dado,scelta,lotteria,Eminem,dubbio,rischio,incrocio,attenzione,pericolo,progetto,domani~minestra,gioco
+rischio|risk|risque|riesgo:casinò,Risiko,equilibrista,paracadute,assicurazione,azzardo,casco,borsa,borsa valori,obiettivo,possibilità,pericolo,giocatore,salto,incidente,scommessa,dubbio
+pericolo|danger|danger|peligro:cartello,teschio,squalo,alta tensione,burrone,rosso,Dangerous,coraggio,rischio,successo,attenzione,possibilità,obiettivo,eroe,petto~regola,sciopero
+successo|success|succès|éxito:fama,tappeto rosso,vittoria,scala,Hollywood,invidia,applauso,soldi,pericolo,obiettivo,rischio,missione~pompiere,sfortuna,cantina,passo,attore
+obiettivo|goal (aim)|objectif|objetivo:bersaglio,fotografo,traguardo,Capodanno,missione,freccia,Risiko,lista,macchina fotografica,centro,rischio,successo,modella,pericolo,abitudine,gara,fine
+missione|mission|mission|misión:Tom Cruise,Apollo 13,Africa,suora,spia,impossibile,soldato,Dio,obiettivo,abitudine,binocolo,sorella,successo~fame,diamante,corno,padre
+abitudine|habit|habitude|costumbre:caffè,monaco,routine,mordersi le unghie,Svizzera,ripetizione,sigaretta,mattina,missione,colazione,obiettivo~accendino,balcone,fumo,successo,coltello,croce
+Dio|God|Dieu|Dios:chiesa,barba bianca,Bibbia,Morgan Freeman,preghiera,creazione,Michelangelo,cielo,padre,missione,settimana,luce,religione,croce,esperienza~speranza,ginocchio
+religione|religion|religion|religión:chiesa,papa,Bibbia,moschea,Marx,preghiera,Buddha,ora alternativa,Dio,croce,folla,pancia~speranza,ginocchio,suora,candela,matrimonio
+preghiera|prayer|prière|oración:mani giunte,ginocchio,Madonna,chiesa,rosario,Mecca,candela,Amen,religione,Dio,suora,speranza,croce,Bibbia,reggiseno~gamba,cerotto
+Bibbia|Bible|Bible|Biblia:Mosè,comodino d'albergo,Vangelo,Gutenberg,Genesi,prete,apostolo,giuramento,religione,Dio,preghiera,croce,libro,inizio,verità,angelo,mare
+croce|cross|croix|cruz:Gesù,chiesa,vampiro,pronto soccorso,Svizzera,tomba,cimitero,X,cacciavite,chiodo,preghiera,Bibbia,angelo,religione,Dio,diavolo,morte
+angelo|angel|ange|ángel:ala,aureola,Natale,Lucifero,Charlie,Victoria's Secret,custode,arpa,paradiso,cielo,croce,diavolo,museo,Bibbia,inferno~aereo,uccello
+diavolo|devil|diable|diablo:corna,Prada,inferno,Milan,forcone,Faust,coda,Tasmania,affare,incrocio,anima,contratto,angelo,capra,moda,contadino,momento
+inferno|hell|enfer|infierno:Dante,fuoco,diavolo,AC/DC,peccato,caldo,Virgilio,girone,paradiso,autostrada,angelo,fantasma~poesia,poeta,paura,sole,sud
+paradiso|paradise|paradis|paraíso:Adamo,angelo,Beatrice,nuvola,mela,spiaggia tropicale,Coolio,fiscale,cielo,anima,inferno,fantasma,conoscenza,diavolo,mostro,ala~foglia
+fantasma|ghost|fantôme|fantasma:lenzuolo,Ghostbusters,castello,catena,Casper,Pac-Man,Canterville,Patrick Swayze,cimitero,paura,bianco,letto,paradiso,mostro,videogioco,inferno,strega
+mostro|monster|monstre|monstruo:Loch Ness,Frankenstein,armadio,Halloween,biscotto,Monsters & Co.,letto,Medusa,incubo,buio,strega,fantasma,camera,paradiso,vampiro,leggenda,lago
+strega|witch|sorcière|bruja:scopa,Salem,cappello,gatto nero,Halloween,calderone,Hansel e Gretel,verruca,magia,unghia,pentola,mostro,caramella,vampiro,sfortuna,fantasma,drago
+vampiro|vampire|vampire|vampiro:Dracula,sangue,aglio,Twilight,pipistrello,croce,Transilvania,bara,invito,sete,collo,alba,dente,specchio,strega,drago,grotta
+drago|dragon|dragon|dragón:fuoco,San Giorgio,Il trono di spade,Cina,cavaliere,Smaug,uovo,Dragon Ball,principessa,vampiro,zombie,strega,alieno,inverno,nord,ginocchio,spada
+zombie|zombie|zombie|zombi:The Walking Dead,cervello,Michael Jackson,morto,apocalisse,Romero,lento,tomba,cimitero,virus,drago,alieno,giacca,corpo,vampiro,fata,tartaruga
+alieno|alien|extraterrestre|extraterrestre:E.T.,Area 51,UFO,Marte,verde,Sigourney Weaver,Roswell,cerchi nel grano,spazio,zombie,fata,drago,unicorno~dito,bicicletta,telefono,pianeta
+fata|fairy|fée|hada:bacchetta,Trilli,ali,Cenerentola,Pinocchio,topolino dei denti,bosco,turchina,fiaba,magia,alieno,unicorno,zombie,sirena,mago~fragola,cacciatore
+unicorno|unicorn|licorne|unicornio:corno,arcobaleno,cavallo,vergine,bambina,Scozia,rosa,start-up,fantasia,fata,sirena,gonna,alieno,magia~zombie,miracolo,pentola
+sirena|mermaid|sirène|sirena:Ariel,Ulisse,coda,Copenaghen,canto,Starbucks,scoglio,Andersen,poliziotto,ambulanza,pompiere,polizia,unicorno,magia,viaggio,balena,roccia
+magia|magic|magie|magia:Harry Potter,bacchetta,coniglio,Disney,Merlino,abracadabra,illusione,strega,mago,fata,sirena,miracolo,scopa,unicorno,tesoro~unghia,pentola
+miracolo|miracle|miracle|milagro:Lourdes,San Gennaro,pani e pesci,Gesù,Padre Pio,34ª strada,santo,acqua in vino,magia,tesoro,calendario,sirena,corona,grotta,suora~unicorno,trono
+tesoro|treasure|trésor|tesoro:pirata,mappa,Gollum,forziere,isola,oro,caccia,X,pala,corona,anello,miracolo,volpe,orecchino,magia,trono,croce
+corona|crown|couronne|corona:re,trono,oro,Elisabetta,dente,Netflix,Fabrizio,alloro,regina,ananas,tesoro,poeta,miracolo,maschera~gioco,potere,televisione
+trono|throne|trône|trono:re,spada,corona,bagno,Westeros,Uomini e donne,regina,erede,potere,gioco,maschera,scacchi,tesoro,destino,figlio,figlia~ananas
+maschera|mask|masque|máscara:carnevale,Venezia,Zorro,Batman,Jim Carrey,Covid,teatro,Dalí,attore,faccia,trono,destino,verità,corona,anima,arancia,scherzo
+destino|fate|destin|destino:oroscopo,Edipo,stella,Forza,mano,tarocchi,lettera nella bottiglia,moira,incontro,maschera,anima,trono,mito~rivista,consiglio,mese,futuro
+anima|soul|âme|alma:diavolo,corpo,gemello,21 grammi,musica nera,paradiso,Pixar,Dorian Gray,persona,destino,mito,cielo,maschera~differenza,fratello,sorella,trono
+mito|myth|mythe|mito:Zeus,Grecia,Ercole,Icaro,Minotauro,dei,James Dean,Olimpo,leggenda,anima,fulmine,eroe,destino,sole,ala~maschera,debito
+cane|dog|chien|perro:abbaiare,osso,guinzaglio,Lassie,fedeltà,pulce,cuccia,postino,padrone,campanello,amicizia,salsiccia,veterinario,attenzione,carta igienica,gatto,prosciutto
+gatto|cat|chat|gato:miagolare,sette vite,topo,Garfield,lettiera,Egitto,baffi,stivale,veterinario,padrone,solitudine,animale,tenda,aspirapolvere,unghia,cane,cavallo
+cavallo|horse|cheval|caballo:sella,Troia,cowboy,zoccolo,scacchi,Spirit,scommessa,carota,spazzola,colla,principe,binocolo,unicorno,motore,ferro,gatto,mucca
+mucca|cow|vache|vaca:latte,Milka,India,campanaccio,erba,bistecca,Svizzera,macchia,prato,carne,macellaio,panna,formaggio,hamburger,campagna,cavallo,maiale
+maiale|pig|cochon|cerdo:prosciutto,fango,Peppa Pig,rosa,salvadanaio,Orwell,grugnito,tre,salsiccia,mucca,pecora,panino,moneta,triangolo,cavallo,capra,animale
+pecora|sheep|mouton|oveja:lana,insonnia,Dolly,pastore,nera,lupo,formaggio,gregge,prato,fischio,sonno,capra,topo,maiale,mucca,caffè,pensiero
+capra|goat|chèvre|cabra:Sgarbi,Heidi,formaggio,corna,montagna,barba,Messi,Picasso,pecora,topo,diavolo,maiale,coniglio,pittore,blu~prato,nuvola
+topo|mouse (animal)|souris|ratón:formaggio,gatto,Mickey,buco,trappola,Ratatouille,Tom e Jerry,computer,elefante,flauto,campagna,spazzatura,tubo,cantina,metropolitana,capra,pecora
+coniglio|rabbit|lapin|conejo:carota,Pasqua,Alice,mago,Bugs Bunny,Playboy,orecchie,Roger,magia,spazzola,topo,leone,capra,tigre,cavallo,radice,curiosità
+leone|lion|lion|león:criniera,re,Simba,savana,Venezia,ruggito,Metro-Goldwyn-Mayer,agosto,orgoglio,zoo,coraggio,gabbia,circo,coniglio,tigre,vacanza,topo
+tigre|tiger|tigre|tigre:strisce,Shere Khan,India,Vita di Pi,arancione,Rocky,Salgari,cereali,giungla,gabbia,leone,elefante,coniglio,orso,parcheggio,ape,latte
+elefante|elephant|éléphant|elefante:proboscide,Dumbo,avorio,Annibale,memoria,topo,cristalleria,Babar,passo,zoo,ricordo,peso,tigre,orso,cervello,leone,lupo
+orso|bear|ours|oso:miele,letargo,Yoghi,Berlino,Baloo,abbraccio,salmone,DiCaprio,marmellata,bianco,elefante,lupo,inverno,cestino,borsa valori,tigre,volpe
+lupo|wolf|loup|lobo:Cappuccetto Rosso,luna,Roma,tre porcellini,ululato,branco,pecora,Wall Street,bosco,nonna,fiaba,fame,orso,volpe,elefante,scimmia,mattone
+volpe|fox|renard|zorro:furbizia,uva,Piccolo Principe,rosso,Pinocchio,gallina,caccia,pelliccia,principe,intelligenza,vino,lupo,scimmia,rosa,tesoro,orso,serpente
+scimmia|monkey|singe|mono:banana,Darwin,King Kong,albero,Gazzè,Tarzan,Gabbani,dispettoso,giungla,ramo,foresta pluviale,zoo,coda,frutta,volpe,serpente,grattacielo
+serpente|snake|serpent|serpiente:Eva,veleno,Voldemort,strisciare,Kaa,Cleopatra,muta,Medusa,flauto,giungla,lingua,pelle,scimmia,rana,volpe,uccello,donna
+rana|frog|grenouille|rana:stagno,principe,Kermit,salto,verde,Francia,mosca,gracidare,cascata,anatra,serpente,uccello,gallo,scimmia,gallina,delfino~ragno
+uccello|bird|oiseau|pájaro:ala,nido,Hitchcock,volare,piuma,gabbia,Twitter,ramo,binocolo,libertà,seme,cielo,rana,gallina,notizia,serpente,gallo
+gallina|hen|poule|gallina:uovo,pollaio,Rosita,fattoria,cresta,Banderas,brodo,Galline in fuga,pollo,mais,volpe,gallo,uccello,animale,rana,anatra,dado
+gallo|rooster|coq|gallo:alba,Francia,chicchirichì,cresta,San Pietro,pollaio,Tottenham,banderuola,mattina,giorno,gallina,anatra,pescatore,rana,uccello,aquila~papa
+anatra|duck|canard|pato:Paperino,stagno,arancia,Donald,brutto,becco,Ducati,quack,parco,rana,gallo,aquila,sfortuna,succo,moto,gallina,squalo
+aquila|eagle|aigle|águila:Lazio,America,rapace,Gandalf,montagna,Romani,vista,Hogwarts,anatra,squalo,storia,gallo,balena~occhiali,carota,occhio,lettera
+squalo|shark|requin|tiburón:pinna,Spielberg,dente,surf,Australia,sangue,Baby Shark,oceano,pericolo,martello,gabbia,balena,coccodrillo,aquila,onda,anatra,delfino
+balena|whale|baleine|ballena:Moby Dick,Pinocchio,Giona,oceano,gigante,plancton,Giappone,canto,stomaco,squalo,delfino,bianco,sirena,aquila,ape~uniforme,robot
+delfino|dolphin|dauphin|delfín:Flipper,intelligenza,acquario,salto,tatuaggio,mare,Olimpiadi,sonar,nuoto,pesce,balena,ape,marinaio,squalo,formica,cascata,rana
+ape|bee|abeille|abeja:miele,Maia,fiore,pungiglione,alveare,regina,Piaggio,strisce,primavera,formica,delfino,farfalla,balena,parcheggio,tigre~tosse,luna
+formica|ant|fourmi|hormiga:cicala,briciola,fila,zucchero,laboriosità,regina,Marvel,formicaio,ape,farfalla,linea,fumetto,delfino,ragno~caffè,cucchiaio,medicina
+farfalla|butterfly|papillon|mariposa:bruco,stomaco,ala,Belén,effetto,nuoto,Puccini,fiore,libertà,caos,pancia,amore,formica,ragno,ape,cambiamento,fame
+ragno|spider|araignée|araña:tela,Spider-Man,otto,paura,Aragog,mosca,soffitto,Lucia,filo,ragnatela,farfalla,polpo,formica,zanzara,pittore,pennello~zuppa
+mosca|fly|mouche|mosca:cacca,ronzio,Russia,Cronenberg,zuppa,ragno,cavallo,tazzina,ragnatela,rana,zanzara,pannolino,bambola,farfalla,tartaruga,cucchiaio,cipolla
+zanzara|mosquito|moustique|mosquito:estate,sangue,prurito,ronzio,malaria,notte,zampirone,Jurassic Park,tenda da campeggio,campeggio,mosca,dinosauro,tartaruga,allergia,ragno,coccodrillo~farfalla
+tartaruga|turtle|tortue|tortuga:guscio,Ninja,lento,Achille,lepre,cento anni,addominali,Momo,gara,zanzara,coccodrillo,mosca,dinosauro,uovo,noce,trattore,zombie
+coccodrillo|crocodile|crocodile|cocodrilo:lacrima,Capitan Uncino,Lacoste,Nilo,borsa,Australia,dente,palude,pianto,squalo,tartaruga,dinosauro,fiume,zanzara,animale,rischio,borsellino
+dinosauro|dinosaur|dinosaure|dinosaurio:Jurassic Park,meteorite,fossile,estinto,T-Rex,uovo,Barney,museo,osso,zanzara,coccodrillo,animale,nido,poeta,tartaruga,gabbia~padella
+animale|animal|animal|animal:zoo,Noè,fattoria,Orwell,istinto,Piero Angela,cane,domestico,gatto,giungla,cucciolo,zampa,veterinario,gabbia,dinosauro,gallina,coccodrillo
+gabbia|cage|cage|jaula:uccello,criceto,sbarre,zoo,Nicolas,prigione,canarino,matto,tigre,leone,pappagallo,squalo,veterinario,animale,nido,piuma,ala
+nido|nest|nid|nido:uovo,uccello,ramo,rondine,cuculo,vespa,Pechino,culla,casa,piuma,gabbia,ala,dinosauro,primavera,neonato,animale~albero
+piuma|feather|plume|pluma:uccello,cuscino,leggero,Forrest Gump,indiano,Dumbo,solletico,inchiostro,pollo,nido,ala,gabbia,coda,gambero,corsa,risata,piede
+ala|wing|aile|ala:aereo,uccello,Icaro,angelo,Red Bull,pollo,castello,farfalla,coda,cielo,piuma,nido,gabbia,libertà,energia,petto,corno
+coda|tail|queue|cola:scimmia,cane,capelli,diavolo,lucertola,cavallo,sirena,aereo,ufficio postale,gente,autostrada,aquilone,pianoforte,biglietto,supermercato,ala,corno
+corno|horn|corne|cuerno:toro,Napoli,rinoceronte,vichingo,unicorno,scaramanzia,Africa,tradimento,coda,ascia,fantasia,ala,borsa valori,rosso~fame,diamante,missione
+colore|colour|couleur|color:arcobaleno,pennello,semaforo,pittore,matita,Pantone,camaleonte,daltonico,quadro,vernice,cartone animato,stampante,frutta,bandiera,rosso,verde,cambiamento
+rosso|red|rouge|rojo:sangue,Ferrari,semaforo,fragola,toro,Taylor Swift,vino,vergogna,mutande,pericolo,anguria,ciliegia,rabbia,mattone,pomodoro,colore,blu
+blu|blue|bleu|azul:mare,Puffi,Avatar,cielo,Picasso,Modugno,sangue,jeans,pillola,tristezza,occhio,penna,terra,rosso,verde,colore,giallo
+verde|green|vert|verde:erba,Hulk,Irlanda,speranza,Shrek,semaforo,ecologia,rana,valle,collina,pera,anguria,alieno,campagna,gelosia,rosso,blu
+giallo|yellow|jaune|amarillo:sole,limone,Simpson,Pikachu,taxi,Coldplay,girasole,sottomarino,ufficio postale,mais,tassista,ananas,romanzo,grano,banana,verde,nero
+nero|black|noir|negro:notte,Batman,lutto,gatto,buco,caffè,Rolling Stones,pantera,carbone,pepe,ombra,funerale,petrolio,architetto,cioccolato,giallo,bianco
+bianco|white|blanc|blanco:neve,sposa,latte,Juventus,Moby Dick,dentifricio,orso,fantasma,panna,riso,foglio,soffitto,papa,lavatrice,farina,nero,forma
+forma|shape|forme|forma:cerchio,nuvola,torta,biscotto,geometria,palestra,Tetris,stampo,pera,ombra,bianco,linea,orecchino,mattone,budino,nero,quadrato
+cerchio|circle|cercle|círculo:compasso,ruota,Giotto,pi greco,Olimpiadi,fuoco,pizza,Il re leone,forma,orecchino,quadrato,bianco,triangolo,torcia,delfino~nero,linea
+quadrato|square (shape)|carré|cuadrato:quattro,SpongeBob,dado,scacchi,radice,ring,Kandinskij,Malevič,lato,punto,cerchio,triangolo,boxe,forma,linea,incrocio,matematica
+triangolo|triangle|triangle|triángulo:Pitagora,piramide,Bermuda,Renato Zero,Toblerone,tre,emergenza,amanti,lato,quadrato,linea,maiale,freno,cerchio,punto,numero,matematica
+linea|line|ligne|línea:righello,retta,metropolitana,dieta,telefono,rosa,geometria,confine,treno,matita,fila,arrivo,angolo,triangolo,punto,forma,gomma
+punto|dot|point|punto:finale,fine,G,esclamativo,ago,sutura,classifica,Kandinskij,frase,gol,quadrato,linea,angolo,triangolo,altezza,inizio,sipario
+angolo|corner|coin|esquina:novanta gradi,strada,castigo,calcio (sport),Dirty Dancing,geometria,ragnatela,cottura,linea,punto,altezza,crimine,peso~righello,forma,squadra,triangolo
+altezza|height|hauteur|altura:vertigini,basket,metro,torre,montagna,tacco,giraffa,Everest,grattacielo,palazzo,soffitto,tetto,scala,angolo,peso,misura,gigante
+peso|weight|poids|peso:bilancia,dieta,palestra,Messico,elefante,chilo,gravità,valigia,schiena,misura,altezza,velocità,centro,linea,angolo,distanza~giustizia
+velocità|speed|vitesse|velocidad:autovelox,Ferrari,Bolt,Flash,luce,Sonic,ghepardo,multa,gara,proiettile,suono,distanza,fulmine,peso,altezza,misura,corsa
+distanza|distance|distance|distancia:chilometro,mappa,sociale,relazione,Skype,maratona,luce,binocolo,misura,velocità,centro,spia,peso,serie,corsa~altezza,lato
+misura|size|taille|tamaño:metro,scarpa,sarto,righello,XL,litro,Hobbit,taglia,chilo,distanza,bilancia,cucchiaio,peso,centro,altezza,linea,collina
+centro|centre|centre|centro:bersaglio,freccia,commerciale,città,Guglielmo Tell,gravità,sociale,terra,obiettivo,distanza,misura,lato,peso,superficie~astronauta,legge,velocità
+lato|side|côté|lado:oscuro,triangolo,Darth Vader,dado,letto,quadrato,B,forza,centro,superficie,radice,piano,misura,metà,buio,padre,muscolo
+superficie|surface|surface|superficie:lago,tavolo,area,sottomarino,ghiaccio,liscia,pavimento,Microsoft,lato,metà,barca,giallo,centro,pezzo,scopa,tappeto~età
+metà|half|moitié|mitad:cinquanta percento,mela,amore,Thanos,torta,due,Platone,dividere,pezzo,superficie,coppia,conto,lato,gruppo~grotta,idea,ombra
+pezzo|piece|morceau|trozzo:puzzle,torta,LEGO,scacchi,formaggio,ricambio,torre,rompere,metà,gruppo,piatto,superficie,lista,giocattolo,mattone,principessa,altezza
+gruppo|group|groupe|grupo:WhatsApp,sangue,Beatles,amico,montagna,Mondiali,squadra,terapia,pezzo,lista,aiuto,messaggio,metà,bellezza,calcio,mondo,progetto
+lista|list|liste|lista:spesa,Schindler,Babbo Natale,Tarantino,invitato,desiderio,post-it,attesa,carrello,settimana,obiettivo,gruppo,bellezza,cinema,memoria,pezzo,moda
+bellezza|beauty|beauté|belleza:Miss Italia,Venere,specchio,Dostoevskij,estetista,grande,bestia,Elena di Troia,arte,lista,moda,unghia,gruppo,odore~nascita,donna,conchiglia
+moda|fashion|mode|moda:Milano,passerella,Armani,Prada,Vogue,Parigi,influencer,modella,rivista,bellezza,odore,diavolo,burro,lista,gusto~nebbia,borsa valori
+odore|smell|odeur|olor:naso,profumo,puzza,formaggio,cane,calzino,fiore,pioggia,cucina,vernice,benzina,moda,gusto,piede,buco,bellezza~lista
+gusto|taste|goût|gusto:gelato,lingua,amaro,ricetta,pistacchio,cinque,palato,cattivo,odore,moda~bocca,straniero,dizionario,bellezza,panna,cucchiaio,estate
+oggetto|object|objet|objeto:smarrito,museo,soffitta,mercatino,collezione,asta,desiderio,volante non identificato,cosa,quadro,capolavoro,affare,borraccia,cartolina,francobollo~salto,bandiera
+cosa|thing|chose|cosa:Fantastici Quattro,nomi città,nostra,oggetto,Addams,indovinello,soffitta,qualcosa,scatola,tasca,regalo,segreto,armadio,sorpresa,borraccia,fazzoletto,biscotto
+borraccia|water bottle|gourde|cantimplora:montagna,acqua,palestra,Greta Thunberg,ciclista,scuola,deserto,alluminio,cosa,fazzoletto,sete,oggetto,pettine,zaino~caldo,sabbia,spazzola
+fazzoletto|tissue|mouchoir|pañuelo:naso,raffreddore,lacrima,Otello,addio al treno,starnuto,mago,Tempo,pianto,tasca,borraccia,pettine,gelosia,cosa,spazzola~arancia,freddo
+pettine|comb|peigne|peine:capelli,denti,Fonzie,pidocchi,calvo,nodo,parrucchiere,Sirenetta,spazzola,shampoo,forchetta,fazzoletto,borraccia,rasoio,sega,giacca,voto
+spazzola|hairbrush|brosse à cheveux|cepillo:capelli,cento colpi,Rapunzel,microfono finto,phon,setola,bambola,cavallo,bagno,specchio,coniglio,treccia,doccia,parrucchiere,pettine,shampoo,rasoio
+rasoio|razor|rasoir|maquinilla de afeitar:barba,Gillette,Occam,schiuma,taglio,barbiere,Sweeney Todd,mattina,shampoo,spazzola,crema,foglio,pettine~fazzoletto,carta igienica,capra,pennello
+crema|cream (skin)|crème pour la peau|crema:sole,ruga,mano,spiaggia,tubetto,massaggio,spalmare,Nivea,pelle,cornetto,rasoio,shampoo,dentifricio,asciugamano,tramonto,spazzola,carta igienica
+shampoo|shampoo|shampooing|champú:capelli,doccia,schiuma,forfora,occhi che bruciano,flacone,parrucchiere,Gaber,pettine,spazzola,rasoio,crema,carta igienica,onda,pannolino~rivista,forbici
+carta igienica|toilet paper|papier toilette|papel higiénico:bagno,rotolo,lockdown,cane,mummia,strappo,scorta,mascherina,shampoo,pannolino,spazzola,pigiama,jeans,virus,crema,passeggino,ruota
+pannolino|diaper|couche|pañal:neonato,cacca,puzza,borotalco,cambio,notte insonne,papà,Pampers,bambinaia,passeggino,carta igienica,culla,mosca,moneta,shampoo~crema,busta
+passeggino|stroller|poussette|carrito de bebé:neonato,parco,ruota,mamma,scale,Potëmkin,sonnellino,marciapiede,pannolino,culla,strada,carta igienica,busta~shampoo,francobollo,corsa,bambino
+culla|cradle|berceau|cuna:neonato,ninna nanna,Gesù,dondolare,civiltà,sonno,legno,giostrina,nido,passeggino,busta,pannolino,figlio,bambinaia,altalena,francobollo~porta
+busta|envelope|enveloppe|sobre:lettera,francobollo,Oscar,Maria De Filippi,leccare,matrimonio,paga,rossa,premio,invito,culla,ufficio postale,sera,passeggino,pacco~cartolina,lente
+francobollo|stamp|timbre|sello:lettera,collezione,leccare,cartolina,Gronchi rosa,postino,regina,dentellato,busta,ufficio postale,lente,pacco,culla,borsone,oggetto~vacanza,saluto
+pacco|parcel|colis|paquete:Amazon,corriere,fiocco,Affari tuoi,Natale,nonna del Sud,scotch,campanello,postino,ufficio postale,carrello,francobollo,borsone,regalo,busta,nascita~ordine
+borsone|sports bag|sac de sport|bolsa de deporte:palestra,scarpe da ginnastica,calcetto,puzza,rapina,asciugamano,spalla,spogliatoio,sport,pacco,carrello,bagno,francobollo,bilancia,corsa,piano,banca
+carrello|shopping cart|chariot|carrito:supermercato,moneta,ruota storta,spesa,aeroporto,bambino,Amazon,Indiana Jones,cassa,frutta,lista,pacco,borsone,bilancia,succo,prodotto,cappello
+bilancia|scale|balance|balanza:dieta,peso,giustizia,zodiaco,bugiarda,farmacia,mercato,bagno,misura,carrello,termometro,ricetta,borsone,calcolatrice,anno,gemello~palestra
+termometro|thermometer|thermomètre|termómetro:febbre,mercurio,gradi,Celsius,ascella,estate,infermiere,carne al forno,bilancia,calcolatrice,malattia,uniforme,carrello,lente,siringa,ambulanza~borsone
+calcolatrice|calculator|calculatrice|calculadora:matematica,numero,tasto,commercialista,Casio,somma,Pascal,copiare,risultato,termometro,lente,ingegnere,pianoforte,tassa,scommessa,bilancia,magnete
+lente|lens|loupe|lupa:Sherlock Holmes,formica bruciata,occhio,francobollo,detective,occhiali,Galileo,indizio,telescopio,microscopio,calcolatrice,magnete,prova,termometro,lacrima~soluzione,scienza
+magnete|magnet|aimant|imán:frigorifero,ferro,polo,bussola,Magneto,attrazione,souvenir,opposti,nord,sud,lente,telescopio,turista,calcolatrice,microscopio~braccio,salute
+telescopio|telescope|télescope|telescopio:stella,Galileo,Hubble,luna,astronomo,lente,James Webb,osservatorio,pianeta,microscopio,magnete,notte,binocolo~scienza,metodo,indizio,detective
+microscopio|microscope|microscope|microscopio:cellula,laboratorio,batterio,vetrino,scienziato,lente,CSI,piccolo,scienza,telescopio,binocolo,esperimento,vita,crimine,villaggio,magnete,bandierina
+binocolo|binoculars|jumelles|prismáticos:spia,teatro,uccello,safari,lontano,cavallo,Hitchcock,soldato,distanza,fucile,microscopio,bandierina,missione,telescopio,etichetta~magnete,nodo
+bandierina|pennant|fanion|banderín:guardalinee,calcio d'angolo,golf,castello di sabbia,festa,slalom,tifoso,vento,buco,binocolo,etichetta,sci,microscopio,nodo,sciarpa,stadio~telescopio
+etichetta|label|étiquette|etiqueta:prezzo,vestito,vino,galateo,lavaggio,taglia,barattolo,Made in Italy,prodotto,qualità,bandierina,nodo,macchia,binocolo,buco,benzina,commesso
+nodo|knot|nœud|nudo:cravatta,scarpa,marinaio,corda,scout,Gordio,gola,cuffie,pettine,bussola,etichetta,buco,bandierina,bolla,tenda da campeggio~sete,urlo
+buco|hole|trou|agujero:calzino,ozono,formaggio,nero,golf,talpa,ciambella,serratura,topo,flauto,mutande,pala,orecchino,trapano,cintura,bandierina,nodo
+bolla|bubble|bulle|burbuja:sapone,spumante,gomma da masticare,scoppiare,fumetto,calciomercato,vasca,idromassaggio,buco,macchia,bagno,vittoria,palloncino,nodo,barattolo,eroe,lampadina
+macchia|stain|tache|mancha:sugo,camicia,Rorschach,dalmata,vino,lavatrice,Don Chisciotte,smacchiatore,tovaglia,tovagliolo,salsa,fango,rossetto,olio,mucca,bolla,barattolo
+barattolo|jar|bocal|tarro:marmellata,Nutella,coperchio,biscotto,nonna,vetro,conserva,Andy Warhol,fagiolo,etichetta,miele,macchia,gomma da masticare,pentola,bolla,burro,fragola
+gomma da masticare|chewing gum|chewing-gum|chicle:bolla,sotto il banco,scarpa,alito,menta,America,mascella,Brooklyn,dentifricio,barattolo,sapone,ponte,macchia~cipolla,aglio,scatola,piede
+nome|name|nom|nombre:rosa,anagrafe,battesimo,citofono,passaporto,Shakespeare,cognome,neonato,persona,campanello,gente,famiglia,moglie~compagnia,tempesta,teatro,rumore
+persona|person|personne|persona:folla,corpo,carattere,Bergman,gente,individuo,educazione,anima,nome,voce,identità,tovagliolo,microfono,concerto~gruppo di amici,conversazione
+gente|people|gens|gente:folla,piazza,coda,strada,metropolitana,concerto,chiacchiera,Mediaset,città,festa,spiaggia,persona,conversazione,musicista,biglietto,aquilone,nome
+folla|crowd|foule|multitud:stadio,concerto,claustrofobia,metropolitana,Manzoni,transenna,Black Friday,piazza,papa,urlo,mercato,gente,persona,gruppo di amici,pubblico,litigio,ascensore
+gruppo di amici|gang|bande|pandilla:adolescente,muretto,Goonies,bullo,motorino,Stand by Me,pizza,sabato sera,ragazzo,folla,conversazione,gente,discorso,vittima,odio~videogioco,ragazza
+conversazione|conversation|conversation|conversación:caffè,telefono,silenzio,meteo,cena,chiacchiera,ascolto,ascensore,salotto,gente,gruppo di amici,discorso,folla,litigio,tassista~saluto,maniglia
+discorso|speech|discours|discurso:microfono,re balbuziente,Oscar,politico,testimone di nozze,Martin Luther King,applauso,foglietto,premio,presidente,conversazione,litigio,sogno,gruppo di amici,saluto,bugia,promessa
+litigio|argument|dispute|discusión:piatto rotto,coppia,urlo,parcheggio,fratello,pace,porta sbattuta,eredità,famiglia,aria condizionata,sorella,opinione,gelosia,divorzio,telecomando,discorso,saluto
+saluto|greeting|salutation|saludo:mano,ciao,inchino,militare,bacio sulla guancia,cartolina,porta,Spock,litigio,incontro,discorso,appuntamento~servizio,stivale,uniforme,francobollo,vacanza
+incontro|encounter|rencontre|encuentro:appuntamento,Tinder,boxe,stretta di mano,caso,bar,terzo tipo,destino,saluto,pugno,esempio,litigio,invito,cornetto,bicchiere~affare,fiducia
+appuntamento|appointment|rendez-vous|cita:agenda,dentista,cena,fiore,ritardo,Tinder,primo,orologio,incontro,segretaria,fidanzato,ristorante,invito,scusa,stazione,tempo,minuto
+invito|invitation|invitation|invitación:festa,busta,matrimonio,RSVP,ballo,gufo,cena,vampiro,appuntamento,visita,incontro,scusa,premio,lettera~coppia,passo,ritmo
+visita|visit|visite|visita:museo,ospedale,nonna,medico,suocera,campanello,guida,prigione,monumento,invito,scusa,ricetta,minestra,appuntamento,lingua straniera~turista,lezione
+scusa|excuse|excuse|excusa:cane che ha mangiato i compiti,ritardo,fiore,traffico,Justin Bieber,bugia,mal di testa,perdono,sconfitta,motivo,errore,appuntamento,visita,lingua straniera,testa,invito,abitante
+lingua straniera|foreign language|langue étrangère|idioma extranjero:Duolingo,accento,viaggio,grammatica,Erasmus,the pen is on the table,traduttore,Babele,linguaggio,straniero,scusa,abitante,visita,popolo,frase,progetto,studente
+abitante|inhabitant|habitant|habitante:città,villaggio,casa,censimento,Terra,isola,quartiere,popolo,lingua straniera,pianeta,scusa,bambinaia,padrone,divorzio,nazione,democrazia~solitudine
+popolo|people (nation)|peuple|pueblo (gente):nazione,re,rivoluzione,Egitto,elezione,Mosè,piazza,sovranità,abitante,democrazia,bambinaia,gatto,lingua straniera,bullo,bandiera,frontiera,mare
+bambinaia|babysitter|nounou|niñera:Mary Poppins,Tata,pannolino,Mrs. Doubtfire,ninna nanna,parco,Tata Lucia,merenda,popolo,bullo,neonato,culla,abitante,cultura~zaino,cartone animato,infanzia
+bullo|bully|harceleur|matón:scuola,Nelson,merenda rubata,Biff,cortile,secchione,banda,spinta,gruppo di amici,vittima,odio,bambinaia,cultura,pallone,altalena,programma,popolo
+cultura|culture|culture|cultura:museo,libro,tradizione,Greci,teatro,viaggio,Alberto Angela,generale,bullo,programma,bambinaia,servizio~ordine,battaglia,esercito,esperienza,spazzolino
+tradizione|tradition|tradition|tradición:nonna,Natale,panettone,costume tipico,ricetta,processione,Violinista sul tetto,sagra,cultura,servizio,salsiccia,maglione,bullo,programma~bambinaia,giro,popolo
+servizio|service|service|servicio:cameriere,tennis,telegiornale,militare,tazza,piatto,pubblico,ace,tradizione,programma,palla,debito,cultura,giro,televisione,notizia,caffè
+programma|program|programme|programa:computer,televisione,scuola,agenda,codice,teatro,elezione,spazio,settimana,servizio,giro,cultura,bullo,tradizione,fila,sconto,legge
+giro|tour|tour|vuelta:Italia,giostra,turista,bicicletta,pista,mondo,Jules Verne,vinile,programma,fila,geografia,servizio,serie,viaggio~tradizione,capolavoro,nazione
+fila|queue|file d'attente|fila:posta,pazienza,supermercato,inglesi,furbo,numeretto,museo,formica,concerto,biglietto,noia,linea,giro,serie,capolavoro,ufficio postale,programma
+serie|series|série|serie:Netflix,puntata,Friends,divano,spoiler,stagione,A,maratona,fila,capolavoro,televisione,giro,invenzione,reggiseno,bar,distanza,corsa
+capolavoro|masterpiece|chef-d'œuvre|obra maestra:Monna Lisa,museo,Leonardo da Vinci,Louvre,genio,Cappella Sistina,film,asta,invenzione,quadro,serie,fila,oggetto,arte,scoperta,sorriso~lampada
+invenzione|invention|invention|invento:Edison,ruota,lampadina,Archimede Pitagorico,brevetto,Leonardo da Vinci,genio,telefono,idea,capolavoro,scoperta,lampada,serie,esperimento~fila,sistema,trattore
+scoperta|discovery|découverte|descubrimiento:Colombo,America,scienziato,1492,penicillina,acqua calda,canale TV,Eureka,esperimento,data,invenzione,idea,capolavoro,sistema,uovo~curiosità,microscopio
+esperimento|experiment|expérience scientifique|experimento:laboratorio,cavia,Frankenstein,esplosione,scienziato,provetta,Pavlov,fagiolo nel cotone,scienza,scoperta,sistema,microscopio,bomba,invenzione,metodo~curiosità,mostro
+sistema|system|système|sistema:solare,nervoso,computer,operativo,Matrix,organizzazione,scommessa,metrico,esperimento,metodo,cavallo,scoperta,qualità~pillola,cappotto,scelta,proiettile
+metodo|method|méthode|método:Montessori,Galileo,scienza,Stanislavskij,ricetta,anticoncezionale,ordine,passo,sistema,qualità,pillola,esperimento,effetto~telescopio,lente,scoperta,prova
+qualità|quality|qualité|calidad:prezzo,certificato,Made in Italy,controllo,difetto,marchio,vino,quantità,etichetta,metodo,effetto,malattia,sistema,prova,benzina~esperimento,indizio
+effetto|effect|effet|efecto:farfalla,speciale,placebo,causa,domino,serra,biliardo,cinema,qualità,prova,motivo,metodo,indizio~sistema,traccia,caos,ala
+prova|proof|preuve|prueba:indizio,tribunale,DNA,impronta,orale,camerino,detective,fuoco,costume da bagno,traccia,effetto,lente,negozio,qualità~vita,gemello,dubbio
+indizio|clue|indice|pista:Sherlock Holmes,impronta,Cluedo,detective,giallo,lente,soffiata,briciola,prova,crimine,dubbio,traccia,omicidio,effetto,spesa,arma~soluzione
+traccia|trace|trace|huella:impronta,neve,briciola,CD,tema di maturità,cane poliziotto,fango,DNA,indizio,prova,spesa,stivale,offerta~trattore,maiale,vita,gemello
+spesa|shopping|courses|compras:supermercato,lista,carrello,sacchetto,sabato,scontrino,frigorifero,offerta,negozio,traccia,indizio,sconto,mercato,fine settimana,conto~obiettivo,settimana
+offerta|special offer|promotion|oferta:3x2,Black Friday,volantino,messa,irrinunciabile,Il padrino,domanda,sconto,spesa,risposta,traccia,coppia,folla,prete,chiesa~indizio,compagnia
+sconto|discount|remise|descuento:saldi,percentuale,codice,Black Friday,cartellino,pena,contrattare,outlet,offerta,prezzo,commesso,affare,cliente,supermercato,coppia,spesa,compagnia
+coppia|couple|couple|pareja:due,amore,divorzio,San Valentino,Noè,poker,ballo,calzino,ciliegia,crisi,litigio,barca,sconto,compagnia,marito,metà,rosa
+compagnia|theater company|troupe|compañía:teatro,attore,anello,tournée,Shakespeare,circo,pullman,amico,coppia,aria condizionata,spettacolo,sipario,sconto,riscaldamento~pagliaccio,tenda da campeggio,palco
+aria condizionata|air conditioning|climatisation|aire acondicionado:estate,telecomando,torcicollo,ufficio,bolletta,freddo,litigio,treno,riscaldamento,compagnia,collo,gelato,coppia,rifugio~elettricità,luce,televisione
+riscaldamento|heating|chauffage|calefacción:inverno,termosifone,bolletta,gas,globale,condominio,muscolo,pantofola,aria condizionata,rifugio,compagnia,passo~elettricità,luce,fagiolo,accendino,tubo
+rifugio|shelter|refuge|refugio:montagna,cane abbandonato,polenta,bomba,tempesta,Anna Frank,alpinista,coperta,passo,riscaldamento,guerra,aria condizionata,mais,salsiccia,faro,fulmine,divano
+passo|step|pas|paso:Armstrong,ballo,piede,montagna,elefante,scala,Dolomiti,orma,metodo,rifugio,ritmo,riscaldamento,astronauta,luna~invito,coppia,pavimento
+mondo|world|monde|mundo:mappa,pianeta,Jules Verne,Mondiali,ottanta giorni,Sofia,bandiera,globo,geografia,giro,terra,viaggio,paese,nord,calcio,gruppo~sud
+terra|earth|terre|tierra:pianeta,contadino,blu,vaso,verme,luna,piatta,promessa,seme,pala,centro,patata,radice,mondo,nord,sud,pescatore
+nord|north|nord|norte:bussola,Babbo Natale,freddo,polo,stella,Vichingo,Il trono di spade,Lega,sud,magnete,terra,inverno,ghiaccio,mondo,borsellino,drago~mappa
+sud|south|sud|sur:mare,pinguino,caldo,Napoli,bussola,emigrante,polo,Benvenuti,nord,ghiaccio,magnete,borsellino,gambero,terra,padrone,freddo~sole
+borsellino|purse|porte-monnaie|monedero:moneta,nonna,spiccioli,cerniera,tasca,borsa,scippo,ferro di cavallo,metallo,mercato,Capodanno,sud,padrone,pantaloni,fortuna,nord,gambero
+padrone|owner|maître|dueño:cane,guinzaglio,servo,Arlecchino,Django,casa,azienda,gatto,borsellino,gambero,sud,polpo,divorzio,abitante,veterinario,animale~nord
+gambero|shrimp|crevette|gamba:Forrest Gump,rosa,indietro,salsa,crosta,sushi,mare,aperitivo,padrone,polpo,conchiglia,pesce,sud,pane,borsellino,piuma,corsa
+polpo|octopus|pieuvre|pulpo:tentacolo,otto,inchiostro,Paul,patata,Ursula,Galizia,ventosa,gambero,conchiglia,ragno,sacco,padrone,ragnatela~piuma,penna,stampante
+conchiglia|shell|coquillage|concha:mare,spiaggia,orecchio,Venere,collana,perla,Santiago,pasta,orecchino,polpo,ragnatela,gambero,collo,candidato,asciugamano,pentola,piatto
+ragnatela|cobweb|toile d'araignée|telaraña:soffitta,Spider-Man,Halloween,mosca,angolo,filo,castello,polvere,ragno,conchiglia,candidato,aspirapolvere,polpo,pubblico~zuppa,rana,grattacielo
+candidato|candidate|candidat|candidato:elezione,colloquio,cravatta,manifesto,promessa,curriculum,Oscar,dibattito,esperienza,lavoro,ragnatela,pubblico,politico,conchiglia,applauso~bugia,polpo
+pubblico|audience|public|público:teatro,applauso,stadio,De Filippi,poltrona,silenzio,standing ovation,concerto,servizio,debito,candidato,palco,folla,sipario,spettacolo,biglietto,ragnatela
+applauso|applause|applaudissements|aplauso:mano,teatro,concerto,aereo atterrato,bis,sipario,foca,funerale,pubblico,spettacolo,successo,premio,discorso,palco,tenda,morte,biglietto
+palco|stage|scène|escenario:cantante,Sanremo,sipario,microfono,attore,ansia,concerto,riflettori,teatro,applauso,stadio,canzone,sedile,voce,pubblico,esame,tosaerba
+sedile|seat|siège|asiento:automobile,cinema,treno,cintura,aereo,ribaltabile,cinepanettone,popcorn,palco,tosaerba,film,applauso,maniglia,pantaloni,campione~divano,mais
+tosaerba|lawnmower|tondeuse|cortacésped:prato,rumore,domenica mattina,benzina,vicino,Hank Hill,siepe,giardiniere,trapano,sedile,maniglia,palco,campanello~automobile,petrolio,garage,giardino
+maniglia|handle|poignée|manija:porta,scassinatore,amore,cassetto,panico,girare,ascensore,metallo,campanello,tosaerba,sedile,sipario,vite,cacciavite~mutande,scrivania,sogno
+campanello|doorbell|sonnette|timbre:porta,postino,ospite,scherzo,bicicletta,testimoni di Geova,cane,citofono,pacco,visita,maniglia,sipario,collega,nome,catena,tosaerba,penisola
+sipario|stage curtain|rideau de scène|telón:teatro,rosso,applauso,fine,velluto,attore,Muppets,palco,spettacolo,tenda,campanello,penisola,compagnia,pubblico,pomodoro,maniglia,bacchetta
+penisola|peninsula|péninsule|península:Italia,mare,Florida,iberica,geografia,istmo,Corea,stivale,sipario,bacchetta,campanello,squillo~contadino,pescatore,gatto,fango,maniglia
+bacchetta|wand|baguette magique|varita:mago,Harry Potter,fata,orchestra,Cenerentola,sambuco,scintilla,Olivander,magia,penisola,squillo,fiaba,musicista,causa,sipario~campanello,coniglio
+squillo|ring tone|sonnerie|tono de llamada:telefono,cinema,Nokia,imbarazzo,sveglia,messaggio,tasca,scuola,bacchetta,schermo,silenzio,penisola~orologio,mattina,colazione,bottiglia,fidanzato
 `,
 
 animals: `
-@z: animale, documentario, natura
-@felino: artigli, baffi, predatore, agile, fusa
-@savana: savana, Africa, safari, Il re leone, branco
-@canide: muso, zampa, ululato, branco, fiuto
-@fatt: fattoria, stalla, contadino, campagna, fieno
-@cortile: pollaio, uovo, becco, piuma, contadino, fattoria
-@casa: domestico, veterinario, cuccia, bambino, coccole, gabbia
-@uccello: becco, piuma, ala, volare, nido
-@rapace: rapace, artigli, preda, vista
-@acq: stagno, lago, acqua, zampa palmata
-@mare: mare, oceano, acquario, nuotare, Alla ricerca di Nemo
-@pesce: pinna, branchie, pescatore, rete da pesca
-@cetaceo: mammifero, respiro, freddo, pinna
-@inv: scogli, ristorante, spiaggia, senza ossa
-@rett: rettile, squame, sangue freddo, coda, terrario
-@serp: veleno, strisciare, lingua biforcuta, paura, muta
-@anf: anfibio, stagno, umidità, girino, pelle
-@ins: insetto, sei zampe, estate, antenna, ronzio, giardino
-@picc: giardino, piccolo, schifo, foglia, sasso, terra
-@bosco: bosco, autunno, cacciatore, foglia, tana, Bambi
-@mont: montagna, neve, altitudine, arrampicata, corna, sentiero
-@rod: roditore, denti, tana, noce, coda, piccolo
-@prim: scimmia, albero, banana, Darwin, giungla, mani
-@aus: Australia, marsupio, Sydney, isola, eucalipto
-@polo: ghiaccio, freddo, polo, neve, riscaldamento globale
-@des: deserto, sabbia, caldo, sete, Sahara
-@sud: Sudamerica, Ande, Perù, foresta, Amazzonia
-@nord: Nordamerica, bosco, Canada, notte, coda
 #base
-Leone|Lion|Lion|León @z @felino @savana: criniera, re, ruggito, Simba, zodiaco, Metro-Goldwyn-Mayer, Venezia
-Tigre|Tiger|Tigre|Tigre @z @felino: strisce, arancione, India, Shere Khan, Vita di Pi, giungla, cereali, Rocky, Cina
-Leopardo|Leopard|Léopard|Leopardo @z @felino @savana: macchie, pelliccia, moda, albero, veloce, notte
-Ghepardo|Cheetah|Guépard|Guepardo @z @felino @savana: velocità, corsa, macchie, gazzella, cento all'ora, magro
-Giaguaro|Jaguar|Jaguar|Jaguar @z @felino @sud: automobile, macchie, Maya, forte, nuotare, Aztechi
-Puma|Cougar|Puma|Puma @z @felino: scarpe, montagna, America, sport, salto, marca, solitario, Ande
-Gatto|Cat|Chat|Gato @z @felino @casa: miagolare, sette vite, topo, lettiera, Garfield, stivale, croccantini
-Lince|Lynx|Lynx|Lince @z @felino: vista, orecchie, bosco, neve, coda corta, Iberia, raro, ciuffi
-Cane|Dog|Chien|Perro @z @casa: abbaiare, guinzaglio, osso, Lassie, fedeltà, palla, scodinzolare, postino
-Lupo|Wolf|Loup|Lobo @z @canide: Cappuccetto Rosso, luna, Roma, tre porcellini, pecora, bosco, Wall Street, fame
-Volpe|Fox|Renard|Zorro @z @bosco: furbizia, uva, Piccolo Principe, gallina, pelliccia, Pinocchio, rossa, coda
-Sciacallo|Jackal|Chacal|Chacal @z @canide @savana: carogna, Anubi, Egitto, avanzi, opportunista
-Coyote|Coyote|Coyote|Coyote @z @canide: Willy, deserto, Messico, dinamite, Beep Beep, cactus, America, tequila
-Dingo|Dingo|Dingo|Dingo @z @canide @aus: selvatico, cane, arancione, gallina, recinto
-Mucca|Cow|Vache|Vaca @z @fatt: latte, macchie, campanaccio, formaggio, India, erba, bistecca, muggito
-Maiale|Pig|Cochon|Cerdo @z @fatt: prosciutto, fango, rosa, Peppa Pig, grugnito, salvadanaio, coda arricciata, salame
-Pecora|Sheep|Mouton|Oveja @z @fatt: lana, insonnia, Dolly, gregge, pastore, nera, lupo, belare
-Capra|Goat|Chèvre|Cabra @z @fatt: barba, corna, formaggio, Heidi, latte, montagna, Messi, arrampicata
-Cavallo|Horse|Cheval|Caballo @z @fatt: sella, zoccolo, Troia, cowboy, ippodromo, carota, scacchi, criniera
-Asino|Donkey|Âne|Burro @z @fatt: orecchie, testardo, Shrek, raglio, Pinocchio, scuola, soma, presepe
-Gallina|Hen|Poule|Gallina @z @cortile: brodo, cresta, coccodè, volpe, pulcino, cova, Galline in fuga
-Gallo|Rooster|Coq|Gallo @z @cortile: alba, chicchirichì, Francia, cresta, sveglia, San Pietro, combattimento
-Oca|Goose|Oie|Ganso @z @cortile: Campidoglio, foie gras, giuoco da tavolo, collo, Aristogatti, Nils Holgersson
-Anatra|Duck|Canard|Pato @z @uccello @acq: Paperino, arancia, quack, brutto, fila, Pechino, pane
-Tacchino|Turkey|Dinde|Pavo @z @cortile: Ringraziamento, America, Natale, ripieno, bargiglio, novembre, Mr. Bean
-Coniglio|Rabbit|Lapin|Conejo @z @casa: carota, orecchie, Pasqua, mago, Alice, Bugs Bunny, tana, salto
-Criceto|Hamster|Hamster|Hámster @z @casa @rod: ruota, guance, semi di girasole, notte, letargo
-Cavia|Guinea pig|Cochon d'Inde|Cobaya @z @casa @rod: laboratorio, esperimento, Perù, pelo, fischio
-Furetto|Ferret|Furet|Hurón @z @casa: lungo, puzza, tubo, Draco Malfoy, caccia, dispettoso, dormire, coniglio
-Pappagallo|Parrot|Perroquet|Loro @z @uccello: pirata, parlare, ripetere, verde, trespolo, giungla, gabbia, Portobello, colori
-Elefante|Elephant|Éléphant|Elefante @z @savana: proboscide, zanne, avorio, memoria, Dumbo, Annibale, grigio, topo
-Rinoceronte|Rhinoceros|Rhinocéros|Rinoceronte @z @savana: corno, carica, Dürer, bracconiere, grigio, pelle spessa, estinzione
-Ippopotamo|Hippopotamus|Hippopotame|Hipopótamo @z @savana: fiume, bocca, Pippo, pesante, fango, pannolini, Gloria, dorso
-Bufalo|Buffalo|Buffle|Búfalo @z @savana: mozzarella, corna, Toro Seduto, ali di pollo, mandria, carica, Bill, formaggio, prateria, mucca
-Giraffa|Giraffe|Girafe|Jirafa @z @savana: collo, alta, macchie, foglia, torcicollo, Melman, lingua blu
-Zebra|Zebra|Zèbre|Cebra @z @savana: strisce, bianco e nero, pedone, cavallo, Marty, leone, codice a barre, Juventus
-Gnu|Wildebeest|Gnou|Ñu @z @savana: migrazione, corna, mandria, fiume, Mufasa, coccodrillo, polvere, Linux
-Antilope|Antelope|Antilope|Antílope @z @savana: corna, corsa, salto, leone, elegante, erba, fuga
-Gazzella|Gazelle|Gazelle|Gacela @z @savana: corsa, ghepardo, elegante, Adidas, salto, occhi, preda, fuga
-Iena|Hyena|Hyène|Hiena @z @savana: risata, Tarantino, carogna, Scar, notte, brutta, televisione
-Aquila|Eagle|Aigle|Águila @z @uccello @rapace: Romani, America, montagna, Gandalf, Napoleone, Lazio, regina
-Falco|Hawk|Faucon|Halcón @z @uccello @rapace: velocità, picchiata, Egitto, guanto, cavaliere, Ladyhawke, Millennium
-Gufo|Owl|Hibou|Búho @z @uccello @rapace: notte, Harry Potter, saggezza, occhi, menagramo, albero, testa girevole
-Civetta|Little owl|Chouette|Lechuza @z @uccello @rapace: Atene, notte, sfortuna, Minerva, seduttrice, occhi, saggezza
-Avvoltoio|Vulture|Vautour|Buitre @z @uccello @rapace: carogna, deserto, morte, calvo, western, Libro della giungla, attesa
-Cigno|Swan|Cygne|Cisne @z @uccello @acq: Čajkovskij, balletto, collo, bianco, nero, brutto anatroccolo, elegante
-Pellicano|Pelican|Pélican|Pelícano @z @uccello @acq: pesce, sacca, mare, Bianca e Bernie, New Orleans, grande, bocca
-Fenicottero|Flamingo|Flamant rose|Flamenco @z @uccello @acq: rosa, una zampa, gonfiabile, gamberetto, Sardegna, Alice, Camargue
-Airone|Heron|Héron|Garza @z @uccello @acq: risaia, gambe, collo, Miyazaki, grigio, immobile, pesce
-Tucano|Toucan|Toucan|Tucán @z @uccello @sud: colori, Brasile, frutta, cereali, giungla
-Pavone|Peacock|Paon|Pavo real @z @uccello: ruota, colori, vanità, coda, occhi, giardino, India, blu, zoo
-Colibrì|Hummingbird|Colibri|Colibrí @z @uccello: nettare, piccolo, fiore, velocissimo, Pocahontas, fermo in aria, Messico, cuore, colori
-Struzzo|Ostrich|Autruche|Avestruz @z @uccello: sabbia, corsa, uovo, gambe, Africa, testa nascosta, bistecca, collo, savana
-Pinguino|Penguin|Manchot|Pingüino @z @polo: Antartide, frac, Madagascar, Batman, pesce, uovo, scivolare, bianco e nero
-Emù|Emu|Émeu|Emú @z @uccello @aus: guerra, corsa, gambe, collo, uovo verde
-Kiwi|Kiwi|Kiwi|Kiwi @z @uccello: Nuova Zelanda, frutto, rugby, notte, tondo, verde, isola, vitamina, lucido da scarpe
-Piccione|Pigeon|Pigeon|Paloma @z @uccello: piazza, cacca, messaggio, Venezia, statua, briciola, viaggiatore, grigio, città
-Colomba|Dove|Colombe|Paloma blanca @z @uccello: pace, bianca, Noè, Pasqua, Picasso, ramo d'ulivo, matrimonio, mago, sapone
-Passero|Sparrow|Moineau|Gorrión @z @uccello: Édith Piaf, briciola, Jack, solitario, Leopardi, piccolo, marrone, città, grondaia
-Corvo|Crow|Corbeau|Cuervo @z @uccello: nero, Edgar Allan Poe, intelligenza, cimitero, formaggio, Brandon Lee, Il trono di spade, malaugurio, noce
-Gabbiano|Seagull|Mouette|Gaviota @z @uccello: porto, Jonathan Livingston, patatina, spiaggia, urlo, Sepúlveda, bianco, discarica, Čechov
-Rondine|Swallow|Hirondelle|Golondrina @z @uccello: primavera, migrazione, coda, tetto, Pascoli, Africa, insetti, frac, cielo
-Squalo|Shark|Requin|Tiburón @z @mare @pesce: Spielberg, dente, surf, sangue, martello, Baby Shark
-Orca|Orca|Orque|Orca @z @mare @cetaceo: assassina, bianco e nero, Free Willy, foca, SeaWorld, delfino
-Barracuda|Barracuda|Barracuda|Barracuda @z @mare @pesce: denti, veloce, lungo, tropici, predatore, Heart
-Tonno|Tuna|Thon|Atún @z @mare @pesce: scatoletta, sushi, insalata, olio, tagliare con un grissino, pizza
-Pesce spada|Swordfish|Espadon|Pez espada @z @mare: spada, Messina, naso, griglia, duello, scherma, Travolta, veloce, Modugno
-Delfino|Dolphin|Dauphin|Delfín @z @mare @cetaceo: intelligenza, Flipper, salto, sonar, tatuaggio, sorriso
-Balena|Whale|Baleine|Ballena @z @mare @cetaceo: Moby Dick, Pinocchio, gigante, plancton, spruzzo, canto, Giona
-Foca|Seal|Phoque|Foca @z @polo: baffi, palla, circo, applauso, pelliccia, orca, pesce
-Tricheco|Walrus|Morse|Morsa @z @polo: zanne, baffi, Beatles, grasso, Alice, ostrica, dentista
-Polpo|Octopus|Pieuvre|Pulpo @z @mare @inv: tentacolo, otto, inchiostro, patata, Paul, ventosa, intelligenza
-Calamaro|Squid|Calmar|Calamar @z @mare @inv: fritto, anelli, Squid Game, inchiostro, gigante, tentacolo, limone
-Granchio|Crab|Crabe|Cangrejo @z @mare @inv: chele, di lato, Sebastian, sabbia, zodiaco, rosso, guscio
-Medusa|Jellyfish|Méduse|Medusa @z @mare @inv: puntura, trasparente, Gorgone, tentacolo, estate, SpongeBob, serpente
-Stella marina|Starfish|Étoile de mer|Estrella de mar @z @mare @inv: cinque, Patrick, cielo, ricresce, sabbia, collezione, arancione
-Aragosta|Lobster|Homard|Langosta @z @mare @inv: lusso, chele, bollire, Friends, bavaglino, rosso, Dalí
-Coccodrillo|Crocodile|Crocodile|Cocodrilo @z @rett: lacrima, Nilo, Capitan Uncino, Lacoste, borsa, palude, denti, Dundee
-Alligatore|Alligator|Alligator|Caimán @z @rett: Florida, palude, New Orleans, fogne, denti, borsa, golf, bayou
-Pitone|Python|Python|Pitón @z @rett @serp: stritolare, borsa, programmazione, Monty, Kaa
-Anaconda|Anaconda|Anaconda|Anaconda @z @rett @serp @sud: Jennifer Lopez, gigante, Nicki Minaj, stritolare
-Varano|Monitor lizard|Varan|Varano @z @rett: Komodo, Indonesia, lucertola, drago, grande, preistoria, saliva, isola
-Serpente|Snake|Serpent|Serpiente @z @rett @serp: Eva, mela, Nokia, Voldemort, farmacia, uovo
-Cobra|Cobra|Cobra|Cobra @z @rett @serp: incantatore, India, flauto, cappuccio, Karate Kid, mangusta
-Vipera|Viper|Vipère|Víbora @z @rett @serp: Cleopatra, seno, montagna, siero, pettegola, automobile
-Lucertola|Lizard|Lézard|Lagarto @z @rett: coda staccata, muro, sole, verde, estate, Jim Morrison, sasso, gatto
-Camaleonte|Chameleon|Caméléon|Camaleón @z @rett: colori, mimetismo, lingua, occhi, politico, Rapunzel, lento, Boy George
-Geco|Gecko|Gecko|Geco @z @rett: soffitto, muro, ventosa, zanzara, notte, portafortuna, casa, estate
-Iguana|Iguana|Iguane|Iguana @z @rett: verde, Galápagos, cresta, Messico, sole, drago, albero, vacanza
-Rana|Frog|Grenouille|Rana @z @anf: principe, salto, Kermit, verde, gracidare, mosca, Francia, bacio
-Rospo|Toad|Crapaud|Sapo @z @anf: principe, verruca, strega, bacio, Super Mario, brutto, gracidare, inghiottire
-Salamandra|Salamander|Salamandre|Salamandra @z @anf: fuoco, giallo e nero, bosco, coda, Harry Potter, Escher, pioggia, lucertola
-Tritone|Newt|Triton|Tritón @z @anf: Sirenetta, Poseidone, coda, fontana, Newt Scamander, lucertola, musica, piccolo
-Ape|Bee|Abeille|Abeja @z @ins: miele, Maia, pungiglione, alveare, regina, fiore, giallo e nero
-Vespa|Wasp|Guêpe|Avispa @z @ins: pungiglione, Piaggio, vita stretta, nido, fastidio, giallo e nero, Bruno
-Formica|Ant|Fourmi|Hormiga @z @ins: cicala, briciola, fila, laboriosità, regina, zucchero, Z
-Termite|Termite|Termite|Termita @z @ins: legno, mobile, Africa, colonia, regina, distruggere, casa, formichiere
-Farfalla|Butterfly|Papillon|Mariposa @z @ins: bruco, stomaco, colori, ali, nuoto, Belén, effetto, bozzolo
-Libellula|Dragonfly|Libellule|Libélula @z @ins: stagno, elicottero, ali, colori, leggera, preistoria, tatuaggio
-Zanzara|Mosquito|Moustique|Mosquito @z @ins: sangue, prurito, malaria, notte, zampirone, orecchio, Jurassic Park
-Mosca|Fly|Mouche|Mosca @z @ins: cacca, Russia, zuppa, ragno, Cronenberg, fastidio, cavallo, vetro
-Ragno|Spider|Araignée|Araña @z @picc: tela, Spider-Man, otto zampe, Aragog, soffitto, mosca, paura, vedova nera
-Scorpione|Scorpion|Scorpion|Escorpión @z @des @picc: pungiglione, veleno, zodiaco, chele, novembre, scarpa, coda
-Scarabeo|Beetle|Scarabée|Escarabajo @z @ins: Egitto, cacca, La Mummia, portafortuna, gioco di parole, faraone, corno, corazza
-Coccinella|Ladybug|Coccinelle|Mariquita @z @ins: fortuna, puntini, rossa, Miraculous, sette, foglia, afidi, desiderio
-Cavalletta|Grasshopper|Sauterelle|Saltamontes @z @ins: salto, Egitto, piaga, prato, verde, Karate Kid, invasione, erba
-Lumaca|Snail|Escargot|Caracol @z @picc: guscio, lenta, bava, pioggia, Francia, aglio, lattuga, casa in spalla
-Cervo|Deer|Cerf|Ciervo @z @bosco: corna, Babbo Natale, Harry Potter, autostrada, trofeo, Miyazaki, elegante, Jägermeister
-Cinghiale|Wild boar|Sanglier|Jabalí @z @bosco: Obelix, zanne, Roma, polenta, setola, Pumbaa, pappardelle, Umbria
-Tasso|Badger|Blaireau|Tejón @z @bosco: Tassorosso, strisce, notte, letargo, barba, pennello, dormire, scavare
-Riccio|Hedgehog|Hérisson|Erizo @z @bosco: aculei, Sonic, letargo, castagna, palla, notte, eleganza, strada
-Lepre|Hare|Lièvre|Liebre @z @bosco: tartaruga, corsa, orecchie, marzo, salmì, salto, campo, Dürer
-Scoiattolo|Squirrel|Écureuil|Ardilla @z @bosco @rod: ghianda, Scrat, Cip e Ciop, coda, albero, parco
-Stambecco|Ibex|Bouquetin|Íbice @z @mont: Gran Paradiso, parete, diga, equilibrio, Alpi, barba, sale, zodiaco
-Camoscio|Chamois|Chamois|Rebeco @z @mont: Abruzzo, pelle, scarpe, Alpi, salto, parete, branco, giacca
-Marmotta|Marmot|Marmotte|Marmota @z @rod: letargo, montagna, cioccolato, dormire, fischio, Bill Murray, prato, Alpi, giorno
-Orso|Bear|Ours|Oso @z @bosco: miele, letargo, Yoghi, Baloo, salmone, abbraccio, Berlino, peluche
-Topo|Mouse|Souris|Ratón @z @rod: formaggio, gatto, trappola, Topolino, buco, Ratatouille, Jerry, computer, cantina
-Ratto|Rat|Rat|Rata @z @rod: peste, fogna, Ratatouille, nave, Splinter, Hamelin, New York, laboratorio, Camus
-Castoro|Beaver|Castor|Castor @z @rod: diga, legno, fiume, Canada, coda piatta, ingegnere, Narnia, Mel Gibson
-Lontra|Otter|Loutre|Nutria @z @acq: fiume, pesce, mano nella mano, pancia, giocherellona, pelliccia, sasso, sushi, simpatica
-Salmone|Salmon|Saumon|Salmón @z @pesce: Norvegia, sushi, controcorrente, orso, affumicato, rosa, fiume, Capodanno, omega 3
-Trota|Trout|Truite|Trucha @z @pesce: fiume, montagna, Bossi, Schubert, mosca, padella, lago, mandorle, arcobaleno
-Scimmia|Monkey|Singe|Mono @z @prim: Gabbani, dispettosa, coda, tre sagge, zoo, Tarzan, spulciare, gabbia, Jumanji, King Kong, Giocattolo, coda
-Gorilla|Gorilla|Gorille|Gorila @z @prim: King Kong, petto, forte, nebbia, Harambe, buttafuori, Donkey Kong
-Orango|Orangutan|Orang-outan|Orangután @z @prim: arancione, Borneo, olio di palma, Re Luigi, pelo, solitario, Indonesia
-Scimpanzé|Chimpanzee|Chimpanzé|Chimpancé @z @prim: Jane Goodall, Cita, intelligenza, Africa, risata, DNA, spazio
-Babbuino|Baboon|Babouin|Babuino @z @prim: sedere rosso, Rafiki, Egitto, denti, savana, branco, via di Roma
-Lemure|Lemur|Lémurien|Lémur @z @prim: Madagascar, Re Julien, coda a righe, occhi, notte, isola, ballo
-Canguro|Kangaroo|Kangourou|Canguro @z @aus: salto, boxe, tasca, coda, cucciolo, bandiera, Quantas
-Koala|Koala|Koala|Koala @z @aus: dormire, albero, abbraccio, incendio, orecchie, pigrizia, peluche
-Ornitorinco|Platypus|Ornithorynque|Ornitorrinco @z @aus: becco, uovo, Perry, strano, mammifero, castoro, anatra
-Wombat|Wombat|Wombat|Wómbat @z @aus: cacca a cubetti, tana, tozzo, notte, peluche, scavare, erba
-Orso polare|Polar bear|Ours polaire|Oso polar @z @polo: Coca-Cola, foca, bianco, banchisa, Lost, estinzione, Svalbard
-Renna|Reindeer|Renne|Reno @z @polo: Babbo Natale, slitta, Rudolph, corna, Lapponia, Sven, naso rosso
-Volpe artica|Arctic fox|Renard polaire|Zorro ártico @z @polo: bianca, pelliccia, Islanda, mimetismo, inverno, piccola, Svezia, zaino
-Cammello|Camel|Chameau|Camello @z @des: gobbe, sigarette, Re Magi, cruna, oasi, sputo, carovana
-Dromedario|Dromedary|Dromadaire|Dromedario @z @des: una gobba, Arabia, Tunisia, carovana, corsa, beduino, sputo, turista
-Suricato|Meerkat|Suricate|Suricato @z @des: Timon, in piedi, sentinella, famiglia, Africa, tana, Hakuna Matata, scorpione
-Fennec|Fennec fox|Fennec|Fénec @z @des: orecchie, volpe, piccolo, notte, Piccolo Principe, Zootropolis, Algeria, carino
-Panda|Panda|Panda|Panda @z: bambù, Cina, bianco e nero, WWF, Kung Fu, Fiat, estinzione, dormire, carino, orso, occhiaie, diplomazia
-Tartaruga|Turtle|Tortue|Tortuga @z @rett: guscio, lenta, Ninja, lepre, cento anni, lattuga, Achille, addominali
-Bradipo|Sloth|Paresseux|Perezoso @z @sud: lento, pigrizia, dormire, Zootropolis, L'era glaciale, ramo, sorriso, tartaruga, divano, lunedì
-Lama|Llama|Lama|Llama @z @sud: sputo, lana, Dalai, Kuzco, Machu Picchu, collo, sella
-Alpaca|Alpaca|Alpaga|Alpaca @z @sud: lana, maglione, ciuffo, morbido, carino, pecora, collo
-Condor|Condor|Condor|Cóndor @z @uccello @sud: Simon e Garfunkel, apertura alare, carogna, tre giorni
-Armadillo|Armadillo|Tatou|Armadillo @z @sud: corazza, palla, Texas, Mondiali, Aerosmith, scavare, tana
-Procione|Raccoon|Raton laveur|Mapache @z @nord: mascherina, spazzatura, Rocket, ladro, Meeko, lavare, mani
-Puzzola|Skunk|Mouffette|Mofeta @z @nord: puzza, spray, Pepé Le Pew, bianco e nero, Fiore, pomodoro, scappare
-Opossum|Opossum|Opossum|Zarigüeya @z @nord: morto finto, coda, L'era glaciale, spazzatura, marsupio, cuccioli sulla schiena, brutto, gatto, albero, notte, topo
-Alce|Moose|Élan|Alce @z @nord: corna, Svezia, enorme, neve, sbirro, cartello stradale, Alaska, lago
-Pipistrello|Bat|Chauve-souris|Murciélago @z: Batman, grotta, vampiro, notte, testa in giù, sonar, Halloween, Covid, ali, cieco, soffitta, Bacardi
-Talpa|Mole|Taupe|Topo @z @bosco: tunnel, cieca, giardino, spia, scavare, occhiali, buio, metropolitana
+Leone|Lion|Lion|León: criniera, re, Simba, zodiaco, Metro-Goldwyn-Mayer, Venezia, gazzella, Narnia, San Marco, Atlante, pigrizia, Clarence, circo, caccia, codardo, Totò, artigli, savana, Il re leone, safari ~ agile
+Tigre|Tiger|Tigre|Tigre: arancione, India, Vita di Pi, giungla, cereali, Rocky, Cina, Bengala, Winnie the Pooh, circo, Sandokan, pelliccia, Hobbes, tappeto, Corea, Siberia, artigli ~ agile
+Leopardo|Leopard|Léopard|Leopardo: macchie, pelliccia, moda, albero, gazzella, neve, Dolce e Gabbana, tappeto, Tarzan, iena, artigli, savana, Il re leone, safari ~ agile, notte, veloce
+Ghepardo|Cheetah|Guépard|Guepardo: velocità, macchie, gazzella, magro, antilope, lacrima, Bolt, cuccioli, Namibia, coda, accelerazione, artigli, savana, Il re leone, safari ~ agile, corsa
+Giaguaro|Jaguar|Jaguar|Jaguar: automobile, macchie, Maya, forte, nuotare, Aztechi, Messico, Mowgli, Brasile, Apocalypto, Jacksonville, Inghilterra, tatuaggio, carro armato, fiume, Bagheera, artigli, Ande, Amazzonia ~ agile
+Puma|Cougar|Puma|Puma: scarpe, montagna, America, sport, salto, marca, solitario, Ande, Buffon, California, Germania, Pelé, Adidas, canyon, Hollywood, Bolt, artigli ~ agile
+Gatto|Cat|Chat|Gato: sette vite, topo, Garfield, stivale, croccantini, tetto, strega, Egitto, Istanbul, divano, gomitolo, Aristogatti, tigre, pesce, internet, artigli, veterinario, coccole ~ agile
+Lince|Lynx|Lynx|Lince: vista, orecchie, bosco, neve, coda corta, Iberia, raro, ciuffi, Spagna, occhio, Svizzera, Accademia, lepre, foresta, elicottero, artigli ~ agile
+Cane|Dog|Chien|Perro: osso, Lassie, fedeltà, palla, scodinzolare, postino, Pluto, stelle, Hachiko, polizia, cieco, Laika, gatto, slitta, tartufo, pulce, veterinario, coccole
+Lupo|Wolf|Loup|Lobo: Cappuccetto Rosso, luna, Roma, tre porcellini, pecora, bosco, Wall Street, fame, Jack London, mannaro, Gubbio, Balto, Hobbes, Mosè, Abruzzo, Twilight, Kevin Costner, nonna, fiuto, branco
+Volpe|Fox|Renard|Zorro: furbizia, uva, Piccolo Principe, gallina, pelliccia, Pinocchio, rossa, coda, gatto, Robin Hood, caccia inglese, coda di paglia, deserto, Rommel, Esopo, polmoni, FedEx, astuzia, Zorro, autunno, cacciatore
+Sciacallo|Jackal|Chacal|Chacal: carogna, Anubi, Egitto, avanzi, opportunista, terremoto, Frederick Forsyth, De Gaulle, leone, tomba, iena, deserto, Bruce Willis, fiuto, branco, savana, Il re leone, safari ~ notte
+Coyote|Coyote|Coyote|Coyote: Willy, deserto, Messico, dinamite, Beep Beep, cactus, America, tequila, ululato, Texas, precipizio, Phoenix, ragazze, confine, Los Angeles, prateria, Route 66, spiaggia, cane, fiuto, branco
+Dingo|Dingo|Dingo|Dingo: selvatico, cane, arancione, gallina, recinto, Uluru, Sydney, canguro, Meryl Streep, recinzione lunghissima, tenda, giallo, aborigeni, fiuto, branco, marsupio ~ muso, zampa, ululato, Australia, isola, eucalipto
+Mucca|Cow|Vache|Vaca: latte, macchie, campanaccio, formaggio, India, erba, bistecca, muggito, Milka, Olanda, toro, stomaco, gas serra, Svizzera, pascolo, mozzarella, sacra, stalla, fieno
+Maiale|Pig|Cochon|Cerdo: prosciutto, fango, rosa, Peppa Pig, grugnito, salvadanaio, coda arricciata, salame, George Orwell, Babe, Parma, tartufo, Porco Rosso, Circe, ghianda, Miss Piggy, stalla, fieno
+Pecora|Sheep|Mouton|Oveja: lana, insonnia, Dolly, gregge, pastore, nera, lupo, belare, Scozia, tosatura, Shaun, cane, pecorino, Sardegna, Abruzzo, presepe, sonno, Nuova Zelanda, stalla, fieno
+Capra|Goat|Chèvre|Cabra: barba, corna, formaggio, Heidi, latte, montagna, Messi, arrampicata, Sgarbi, cavolo, Sardegna, cashmere, tibetana, diavolo, Pan, yogurt, barattolo, stalla, fieno
+Cavallo|Horse|Cheval|Caballo: sella, zoccolo, Troia, cowboy, ippodromo, carota, scacchi, Caligola, Furia, zar, Siena, Toro Seduto, biada, Ferrari, Varenne, Zorro, ferro, polo, stalla, fieno
+Asino|Donkey|Âne|Burro: orecchie, testardo, Shrek, raglio, Pinocchio, scuola, soma, presepe, Buridano, Sancho Panza, Sardegna, carota, Cleopatra, latte, mulino, Winnie the Pooh, Gesù, Apuleio, volare, stalla, fieno
+Gallina|Hen|Poule|Gallina: brodo, cresta, volpe, pulcino, cova, Galline in fuga, uova d'oro, dente, Cochi e Renato, strada, zampa, piuma, Padova, pollaio, uovo ~ becco, contadino, fattoria
+Gallo|Rooster|Coq|Gallo: alba, Francia, cresta, sveglia, San Pietro, combattimento, Portogallo, Chianti, banderuola, pollaio, Kellogg's, Torino, vino, uova, calendario cinese, uovo ~ becco, piuma, contadino, fattoria
+Oca|Goose|Oie|Ganso: Campidoglio, foie gras, giuoco da tavolo, collo, Aristogatti, Nils Holgersson, piumino, penna, Konrad Lorenz, Roma, pelle, uova d'oro, Natale, Canada, pollaio, uovo ~ becco, piuma, contadino, fattoria
+Anatra|Duck|Canard|Pato: Paperino, arancia, fila, Pechino, pane, Donald, orso, bagnetto, stagno, Leonardo, Duchamp, Orlando, Parigi, muta, Daffy, richiamo, nido, zampa palmata ~ brutto
+Tacchino|Turkey|Dinde|Pavo: Ringraziamento, America, Natale, ripieno, bargiglio, novembre, Mr. Bean, Stati Uniti, Casa Bianca, Messico, castagne, forno, Benjamin Franklin, panino, dieta, pellegrini, pollaio, uovo
+Coniglio|Rabbit|Lapin|Conejo: carota, orecchie, Pasqua, mago, Alice, Bugs Bunny, tana, salto, Playboy, Ischia, cilindro, orologio, Roger, Donnie Darko, Australia, Monty Python, zampa portafortuna, Bianconiglio, veterinario, coccole
+Criceto|Hamster|Hamster|Hámster: ruota, guance, semi di girasole, letargo, gabbia, Siria, palla, Rhino, dormire, Ebichu, gatto, tubi, regalo di compleanno, veterinario, coccole, roditore, tana ~ notte
+Cavia|Guinea pig|Cochon d'Inde|Cobaya: laboratorio, esperimento, Perù, pelo, fischio, Ande, vaccino, G-Force, spiedo, insalata, scienziato, porcellino, veterinario, coccole, roditore, tana ~ domestico, cuccia, bambino, gabbia, denti, noce, coda, piccolo
+Furetto|Ferret|Furet|Hurón: lungo, puzza, tubo, Draco Malfoy, caccia, dispettoso, dormire, coniglio, Tamigi, donnola, Leonardo, dama, ermellino, cavi, veterinario, coccole ~ domestico, cuccia, bambino, gabbia
+Pappagallo|Parrot|Perroquet|Loro: pirata, parlare, ripetere, trespolo, giungla, gabbia, Portobello, colori, Brasile, spalla, Iago, Rio, Flaubert, cocorita, Monty Python, ospedale, nocciolina, nido ~ verde
+Elefante|Elephant|Éléphant|Elefante: proboscide, zanne, avorio, memoria, Dumbo, Annibale, grigio, topo, circo, India, Catania, cristalleria, Babar, stanza, Drogba, cimitero, repubblicani, orecchie, savana, Il re leone, safari
+Rinoceronte|Rhinoceros|Rhinocéros|Rinoceronte: corno, carica, Dürer, bracconiere, grigio, pelle spessa, estinzione, Ionesco, Sudafrica, Jumanji, Namibia, uccellino, safari, Fellini, unicorno, savana, Il re leone
+Ippopotamo|Hippopotamus|Hippopotame|Hipopótamo: fiume, bocca, Pippo, pesante, fango, pannolini, Gloria, dorso, Pablo Escobar, Fantasia, Fiona, Egitto, Colombia, denti, balletto, Nilo, Mosca, Botswana, savana, Il re leone, safari
+Bufalo|Buffalo|Buffle|Búfalo: mozzarella, corna, Toro Seduto, ali di pollo, mandria, carica, Bill, formaggio, prateria, mucca, Campania, Kevin Costner, New York, indiani, savana, Paestum, stadio, leone, borotalco, Nebraska, whisky, Il re leone, safari
+Giraffa|Giraffe|Girafe|Jirafa: collo, alta, macchie, foglia, torcicollo, Melman, lingua blu, Dalí, Sophie, Medici, zoo, Namibia, acacia, Parigi, savana, Il re leone, safari
+Zebra|Zebra|Zèbre|Cebra: strisce, bianco e nero, pedone, cavallo, Marty, leone, codice a barre, Juventus, Madagascar, pigiama, pianoforte, arbitro, ospedale, New York, strada, Siena, savana, Il re leone, safari
+Gnu|Wildebeest|Gnou|Ñu: migrazione, corna, mandria, fiume, Mufasa, coccodrillo, polvere, Linux, Serengeti, sistema operativo, Kenya, leone, coda, Tanzania, barba, Richard Stallman, David Attenborough, savana, Il re leone, safari
+Antilope|Antelope|Antilope|Antílope: corna, salto, leone, elegante, erba, fuga, Namibia, canyon, Arizona, orice, bracconiere, corna a spirale, Angola, ghepardo, savana, Il re leone, safari ~ corsa
+Gazzella|Gazelle|Gazelle|Gacela: ghepardo, elegante, Adidas, salto, preda, fuga, carabinieri, scarpe, Wilma Rudolph, leone, mattino, Sahara, zampe sottili, savana, Il re leone, safari ~ occhi, corsa
+Iena|Hyena|Hyène|Hiena: Tarantino, carogna, Scar, brutta, televisione, Shenzi, Le Iene, Davide Parenti, ossa, leone, Harley Quinn, branco, Simba, savana, Il re leone, safari ~ notte
+Aquila|Eagle|Aigle|Águila: Romani, America, montagna, Gandalf, Napoleone, Lazio, regina, nido, Eagles, Germania, Albania, Zeus, Abruzzo, dollaro, Asterix, Polonia, Bond, Rocky, Trento, preda, vista
+Falco|Hawk|Faucon|Halcón: velocità, picchiata, Egitto, guanto, cavaliere, Ladyhawke, Millennium, Maltese, Malta, Dubai, Vienna, Top Gun, Horus, Hollywood, Bogart, Atlanta, colombe, nido, preda, vista
+Gufo|Owl|Hibou|Búho: Harry Potter, saggezza, menagramo, albero, testa girevole, Anacleto, posta, civetta, Winnie the Pooh, bosco, Blade Runner, Trivago, nido, preda, vista ~ occhi, notte
+Civetta|Little owl|Chouette|Lechuza: Atene, sfortuna, Minerva, seduttrice, saggezza, euro, Hegel, Sciascia, Siena, locandina, cimitero, automobile, Ulisse, gufo, Duolingo, nido, preda, vista ~ occhi, notte
+Avvoltoio|Vulture|Vautour|Buitre: carogna, deserto, morte, calvo, western, Libro della giungla, attesa, Raúl, Beatles, Prometeo, Zio Paperone, Tibet, Andalusia, nido, preda, vista ~ becco, piuma, ala, volare, rapace, artigli
+Cigno|Swan|Cygne|Cisne: Čajkovskij, balletto, collo, bianco, nero, brutto anatroccolo, elegante, Zeus, Leda, Natalie Portman, lago, Björk, Swarovski, ultimo canto, Oscar, van Basten, Ludwig, nido, stagno, zampa palmata
+Pellicano|Pelican|Pélican|Pelícano: pesce, sacca, mare, Bianca e Bernie, New Orleans, bocca, Louisiana, prua, porto, Mykonos, becco, Denzel Washington, Miami, nido, stagno, zampa palmata ~ grande
+Fenicottero|Flamingo|Flamant rose|Flamenco: rosa, una zampa, gonfiabile, gamberetto, Sardegna, Alice, Camargue, Cagliari, Miami, Kenya, laguna, Las Vegas, Orbetello, yoga, nido, stagno, zampa palmata
+Airone|Heron|Héron|Garza: risaia, gambe, collo, Miyazaki, grigio, immobile, pesce, Coppi, Bassani, Po, Caracciolo, compagnia aerea, stagno, Padania, nido, zampa palmata ~ becco, piuma, ala, volare, lago, acqua
+Tucano|Toucan|Toucan|Tucán: colori, Brasile, frutta, cereali, giungla, Guinness, Costa Rica, Zazu, Froot Loops, becco enorme, Amazzonia, Colombia, Pantanal, Sam, nido, Ande ~ becco, piuma, ala, volare, Sudamerica, Perù, foresta
+Pavone|Peacock|Paon|Pavo real: ruota, colori, vanità, coda, giardino, India, blu, zoo, NBC, Giunone, Argo, corteggiamento, corona, matrimonio, Versailles, Iran, nido ~ occhi
+Colibrì|Hummingbird|Colibri|Colibrí: nettare, fiore, velocissimo, Pocahontas, fermo in aria, Messico, cuore, colori, Sandro Veronesi, Costa Rica, ali, Frida Kahlo, Favino, Nazca, zucchero, Cuba, elicottero, nido ~ piccolo
+Struzzo|Ostrich|Autruche|Avestruz: sabbia, uovo, gambe, Africa, testa nascosta, bistecca, collo, savana, Einaudi, Sudafrica, omelette, Fantasia, Beep Beep, boa, Namibia, borsa, nido ~ corsa
+Pinguino|Penguin|Manchot|Pingüino: Antartide, frac, Madagascar, Batman, pesce, uovo, scivolare, bianco e nero, Linux, Pingu, Happy Feet, gelato, Lego, Morgan Freeman, De'Longhi, Sudafrica, foca, ghiaccio, riscaldamento globale
+Emù|Emu|Émeu|Emú: guerra, gambe, collo, uovo verde, esercito, Queensland, stemma, struzzo, canguro, olio, Rod Hull, Perth, nido, Sydney, marsupio ~ corsa, becco, piuma, ala, volare, Australia, isola, eucalipto
+Kiwi|Kiwi|Kiwi|Kiwi: Nuova Zelanda, frutto, rugby, tondo, isola, vitamina, lucido da scarpe, Latina, scarpe, All Blacks, Wellington, dollaro, pavlova, Maori, macedonia, Air New Zealand, nido ~ verde, notte
+Piccione|Pigeon|Pigeon|Paloma: piazza, cacca, messaggio, Venezia, statua, briciola, viaggiatore, grigio, città, Milano, Trafalgar Square, Patrick Süskind, Povia, panchina, Seconda guerra mondiale, fava, davanzale, nido
+Colomba|Dove|Colombe|Paloma blanca: pace, bianca, Noè, Pasqua, Picasso, ramo d'ulivo, matrimonio, mago, sapone, San Francesco, Spirito Santo, mandorle, Medio Oriente, diluvio, falchi, cioccolato, uovo, Bauli, nido
+Passero|Sparrow|Moineau|Gorrión: Édith Piaf, briciola, Jack, solitario, Leopardi, marrone, città, grondaia, Lesbia, Catullo, Johnny Depp, Parigi, Recanati, tetto, La vie en rose, Francia, gatto, nido ~ piccolo
+Corvo|Crow|Corbeau|Cuervo: nero, intelligenza, cimitero, formaggio, Brandon Lee, Il trono di spade, malaugurio, noce, Torre di Londra, Vaticano, Hitchcock, La Fontaine, spaventapasseri, Odino, Palermo, Van Gogh, Baltimora, Notre-Dame, nido
+Gabbiano|Seagull|Mouette|Gaviota: porto, Jonathan Livingston, patatina, spiaggia, urlo, Sepúlveda, bianco, discarica, Čechov, Roma, gatto, pesce, Alla ricerca di Nemo, Trieste, cassonetto, Brighton, traghetto, nido
+Rondine|Swallow|Hirondelle|Golondrina: primavera, migrazione, coda, tetto, Pascoli, Africa, frac, cielo, San Benedetto, Oscar Wilde, 10 agosto, tatuaggio, marinaio, fienile, Cesare Cremonini, filo della luce, nido ~ insetti
+Squalo|Shark|Requin|Tiburón: Spielberg, dente, surf, sangue, martello, Baby Shark, Nemo, gabbia, Discovery Channel, Sydney, Phelps, Nibali, finanza, James Bond, Damien Hirst, acquario, Alla ricerca di Nemo, rete da pesca, branchie
+Orca|Orca|Orque|Orca: assassina, bianco e nero, Free Willy, foca, SeaWorld, delfino, Islanda, pinguino, Orlando, Gibilterra, yacht, salmone, Vancouver, Norvegia, matriarca, acquario, Alla ricerca di Nemo, mammifero, respiro
+Barracuda|Barracuda|Barracuda|Barracuda: denti, lungo, tropici, predatore, Heart, Florida, Cuba, Nemo, immersione, Charlie's Angels, acquario, Alla ricerca di Nemo, rete da pesca, branchie ~ veloce, mare, oceano, nuotare, pinna, pescatore
+Tonno|Tuna|Thon|Atún: scatoletta, sushi, insalata, olio, tagliare con un grissino, pizza, Favignana, Sicilia, Rio Mare, Giappone, Calabria, fagioli, cipolla, asta, vitello, mercurio, maionese, acquario, Alla ricerca di Nemo, rete da pesca, branchie
+Pesce spada|Swordfish|Espadon|Pez espada: Messina, griglia, duello, scherma, Travolta, Modugno, Halle Berry, Hemingway, Calabria, Scilla, siciliana, Sicilia, Mediterraneo, rosmarino, acquario, Alla ricerca di Nemo ~ veloce
+Delfino|Dolphin|Dauphin|Delfín: intelligenza, Flipper, salto, sonar, tatuaggio, sorriso, Miami, Francia, Pescara, Rimini, erede al trono, tonno, Delfi, militare, acquario, Alla ricerca di Nemo, mammifero, respiro
+Balena|Whale|Baleine|Ballena: Moby Dick, Pinocchio, gigante, plancton, spruzzo, canto, Giona, Achab, Melville, Giappone, Islanda, cuore enorme, Greenpeace, Azzorre, bianca, Dory, Star Trek, olio, acquario, Alla ricerca di Nemo, mammifero, respiro
+Foca|Seal|Phoque|Foca: baffi, palla, circo, applauso, pelliccia, orca, pesce, Sardegna, Brigitte Bardot, San Francisco, Monaco, Canada, Navy, pinguino, Groenlandia, ghiaccio, riscaldamento globale
+Tricheco|Walrus|Morse|Morsa: zanne, baffi, Beatles, grasso, Alice, ostrica, dentista, Islanda, carpentiere, Paul McCartney, Svalbard, Freya, eschimese, avorio, 50 volte il primo bacio, ghiaccio, riscaldamento globale
+Polpo|Octopus|Pieuvre|Pulpo: tentacolo, otto, inchiostro, patata, Paul, ventosa, intelligenza, Galizia, Polignano, Netflix, Mondiali 2010, Ursula, Octopussy, tre cuori, Pogba, James Bond, Osaka, multitasking, acquario, Alla ricerca di Nemo, scogli, ristorante
+Calamaro|Squid|Calmar|Calamar: fritto, Squid Game, inchiostro, gigante, tentacolo, limone, Corea del Sud, Jules Verne, Netflix, paranza, Splatoon, seppia, ripieno, abissi, plastica, acquario, Alla ricerca di Nemo, scogli, ristorante
+Granchio|Crab|Crabe|Cangrejo: chele, di lato, Sebastian, sabbia, zodiaco, rosso, guscio, Alaska, blu, Maryland, Moeche, Red Lobster, Venezia, errore, bambini in spiaggia, secchiello, acquario, Alla ricerca di Nemo, scogli, ristorante
+Medusa|Jellyfish|Méduse|Medusa: puntura, trasparente, Gorgone, tentacolo, SpongeBob, serpente, Versace, Perseo, Caravaggio, urina, Géricault, specchio, zattera, Atlantide, ombrello, acquario, Alla ricerca di Nemo, scogli, ristorante ~ estate
+Stella marina|Starfish|Étoile de mer|Estrella de mar: cinque, Patrick, cielo, ricresce, sabbia, collezione, arancione, Bikini Bottom, Barriera corallina, Maldive, Procida, braccia, Alla ricerca di Nemo, costume, acquario, scogli, ristorante
+Aragosta|Lobster|Homard|Langosta: lusso, chele, bollire, Friends, bavaglino, rosso, Dalí, Maine, Alghero, Sardegna, telefono, Colin Farrell, Boston, Sebastian, vino bianco, Annie Hall, matrimonio, acquario, Alla ricerca di Nemo, scogli, ristorante
+Coccodrillo|Crocodile|Crocodile|Cocodrilo: lacrima, Nilo, Capitan Uncino, Lacoste, borsa, palude, denti, Dundee, Peter Pan, Zecchino d'Oro, Australia, tennis, Steve Irwin, Egitto, rimorso, giornale, Sobek, dentista, sangue freddo, squame
+Alligatore|Alligator|Alligator|Caimán: Florida, palude, New Orleans, fogne, denti, borsa, golf, bayou, Miami, Louis, Carlotto, Disney World, Louisiana, Mississippi, sangue freddo, squame ~ rettile, coda, terrario
+Pitone|Python|Python|Pitón: stritolare, borsa, programmazione, Monty, Kaa, Delfi, codice, Apollo, Miami, Britney Spears, Birmania, Harry Potter, Guido van Rossum, sangue freddo, squame, veleno, muta, lingua biforcuta
+Anaconda|Anaconda|Anaconda|Anaconda: Jennifer Lopez, gigante, Nicki Minaj, stritolare, Brasile, Ice Cube, Rio delle Amazzoni, fiume, Jack Black, giaguaro, Venezuela, Sir Mix-a-Lot, Jon Voight, Jumanji, sangue freddo, squame, veleno, muta, lingua biforcuta, Ande, Amazzonia
+Varano|Monitor lizard|Varan|Varano: Komodo, Indonesia, lucertola, drago, preistoria, saliva, isola, Skyfall, Bali, veleno, dinosauro, Godzilla, zoo, Flores, James Bond, terrario, sangue freddo, squame ~ grande
+Serpente|Snake|Serpent|Serpiente: Eva, mela, Nokia, Voldemort, farmacia, uovo, Adamo, Indiana Jones, tatuaggio, Mosè, stivali, Taylor Swift, Laocoonte, Texas, Il piccolo principe, Kaa, sangue freddo, squame, veleno, muta, lingua biforcuta
+Cobra|Cobra|Cobra|Cobra: incantatore, India, flauto, cappuccio, Karate Kid, mangusta, Sylvester Stallone, faraone, elicottero, Indiana Jones, Rikki-Tikki-Tavi, Shelby, Marrakech, sangue freddo, squame, veleno, muta, lingua biforcuta
+Vipera|Viper|Vipère|Víbora: Cleopatra, seno, montagna, siero, pettegola, automobile, Dodge, Antonio, Abruzzo, sasso, Black Mamba, Trono di spade, sangue freddo, squame, veleno, muta, lingua biforcuta
+Lucertola|Lizard|Lézard|Lagarto: coda staccata, muro, sole, Jim Morrison, sasso, gatto, Doors, Los Angeles, Spider-Man, tetto, Lanzarote, abbronzatura, Pompei, sangue freddo, squame ~ estate, verde
+Camaleonte|Chameleon|Caméléon|Camaleón: colori, mimetismo, lingua, politico, Rapunzel, lento, Boy George, Madagascar, Woody Allen, Zelig, Culture Club, Johnny Depp, Rango, trasformista, Kenya, David Bowie, sangue freddo, squame ~ occhi
+Geco|Gecko|Gecko|Geco: soffitto, muro, ventosa, zanzara, portafortuna, casa, Hawaii, Thailandia, adesivo, Maiorca, Bali, Sardegna, sangue freddo, squame ~ estate, notte, rettile, coda, terrario
+Iguana|Iguana|Iguane|Iguana: Galápagos, cresta, Messico, sole, drago, albero, vacanza, Tennessee Williams, Ecuador, Iggy Pop, terrario, Darwin, Miami, Florida, Acapulco, sangue freddo, squame ~ verde
+Rana|Frog|Grenouille|Rana: principe, salto, mosca, Francia, bacio, nuoto, Esopo, Miss Piggy, risotto, Budweiser, Egitto, stagno, Magnolia, Adam Peaty, Vercelli, Tiana, girino, umidità ~ verde
+Rospo|Toad|Crapaud|Sapo: principe, verruca, strega, bacio, Super Mario, gracidare, inghiottire, Paolo Sorrentino, Magnolia, Australia, Mario Kart, Umbridge, fungo, Biancaneve, Vento nei salici, girino, umidità ~ brutto
+Salamandra|Salamander|Salamandre|Salamandra: fuoco, giallo e nero, bosco, coda, Harry Potter, Escher, pioggia, lucertola, Francesco I, Alpi, Ray Bradbury, alchimia, Leonardo, camino, pompieri, stufa, grotta, girino, umidità
+Tritone|Newt|Triton|Tritón: Sirenetta, Poseidone, coda, fontana, Newt Scamander, lucertola, musica, Roma, Ariel, Bernini, mare, piazza, Nettuno, tre semitoni, tridente, Palazzo Barberini, girino, umidità ~ piccolo
+Ape|Bee|Abeille|Abeja: miele, Maia, pungiglione, alveare, regina, fiore, giallo e nero, Einstein, Napoleone, Piaggio, Muhammad Ali, Bee Movie, Manchester, polline, cera, Winnie the Pooh, estinzione, sciame, sei zampe, antenna
+Vespa|Wasp|Guêpe|Avispa: pungiglione, Piaggio, vita stretta, nido, fastidio, giallo e nero, Bruno, Vacanze romane, Pontedera, bicicletta, Lùnapop, porta a porta, Gregory Peck, picnic, calabrone, Ant-Man, sei zampe, antenna
+Formica|Ant|Fourmi|Hormiga: cicala, briciola, fila, laboriosità, regina, zucchero, Z, Esopo, A Bug's Life, Ant-Man, cucina anni Sessanta, Woody Allen, picnic, elefante, Dalí, lente d'ingrandimento, sei zampe, antenna
+Termite|Termite|Termite|Termita: legno, mobile, Africa, colonia, regina, distruggere, casa, formichiere, Australia, Jumanji, polvere, New Orleans, Namibia, trave, sei zampe, antenna ~ insetto, estate, ronzio, giardino
+Farfalla|Butterfly|Papillon|Mariposa: stomaco, colori, ali, nuoto, Belén, effetto, bozzolo, Muhammad Ali, Puccini, caos, Papillon, Sanremo, Nabokov, pasta, ginocchio, ginnastica ritmica, sei zampe, antenna
+Libellula|Dragonfly|Libellule|Libélula: stagno, elicottero, ali, colori, leggera, preistoria, tatuaggio, Trilussa, Ortigia, Miyazaki, risaia, Giappone, D'Annunzio, Bianca e Bernie, Lalique, fiume, Rio delle Amazzoni, sei zampe, antenna
+Zanzara|Mosquito|Moustique|Mosquito: sangue, prurito, malaria, zampirone, orecchio, Jurassic Park, Cruciani, citronella, Ferrara, padule, Autan, Pianura Padana, Bill Gates, David Parenzo, candela, sei zampe, antenna ~ estate, notte
+Mosca|Fly|Mouche|Mosca: cacca, Russia, zuppa, ragno, Cronenberg, fastidio, cavallo, vetro, David Lynch, Cremlino, William Golding, pesca, Breaking Bad, tequila, Walter White, Montale, sei zampe, antenna
+Ragno|Spider|Araignée|Araña: Spider-Man, otto zampe, Aragog, soffitto, mosca, paura, vedova nera, Charlotte, Tobey Maguire, Louise Bourgeois, Bilbao, Aracne, Australia, Harry Potter, buco, Taranto, Frodo, schifo, sasso
+Scorpione|Scorpion|Scorpion|Escorpión: pungiglione, veleno, zodiaco, chele, novembre, scarpa, coda, Mortal Kombat, Orione, Ryan Gosling, Messico, Germania, rana, René Higuita, Egitto, Francesco Totti, sete, Sahara, schifo, sasso
+Scarabeo|Beetle|Scarabée|Escarabajo: Egitto, cacca, La Mummia, portafortuna, gioco di parole, faraone, corno, corazza, Volkswagen, parole, Kafka, D'Annunzio, Liverpool, Scrabble, Aprilia, Tutankhamon, Blue Beetle, amuleto, sei zampe, antenna
+Coccinella|Ladybug|Coccinelle|Mariquita: fortuna, puntini, rossa, Miraculous, sette, foglia, afidi, desiderio, Fiat 500, Parigi, Herbie, giardino, Germania, primavera, bambina, sei zampe, antenna
+Cavalletta|Grasshopper|Sauterelle|Saltamontes: salto, Egitto, piaga, prato, Karate Kid, invasione, erba, bastone, carestia, Bibbia, David Carradine, Mosè, Giovanni Battista, A Bug's Life, Marocco, sei zampe, antenna ~ verde
+Lumaca|Snail|Escargot|Caracol: guscio, lenta, pioggia, Francia, aglio, lattuga, casa in spalla, Cherasco, Turbo, crema per il viso, burro, Gary, lentezza, Slow Food, Roma, posta, schifo, sasso
+Cervo|Deer|Cerf|Ciervo: corna, Babbo Natale, Harry Potter, autostrada, trofeo, Miyazaki, elegante, Jägermeister, Natale, Nara, Bambi, freccia, Sant'Uberto, Michael Cimino, Abruzzo, autunno, cacciatore
+Cinghiale|Wild boar|Sanglier|Jabalí: Obelix, zanne, Roma, polenta, setola, Pumbaa, pappardelle, Umbria, Asterix, Toscana, Maremma, Calabria, Porcellino di Firenze, Hakuna Matata, Grosseto, autostrada, autunno, cacciatore
+Tasso|Badger|Blaireau|Tejón: Tassorosso, strisce, letargo, barba, pennello, dormire, scavare, mutuo, Gerusalemme, Vento nei salici, Hinault, Wisconsin, Sorrento, banca, Torquato, volpe, autunno, cacciatore ~ notte
+Riccio|Hedgehog|Hérisson|Erizo: aculei, Sonic, letargo, castagna, palla, eleganza, strada, Muriel Barbery, Schopenhauer, castagne, SEGA, spaghetti, Germania, Beatrix Potter, Natale, autunno, cacciatore ~ notte
+Lepre|Hare|Lièvre|Liebre: tartaruga, orecchie, marzo, salmì, salto, campo, Dürer, Alice, Esopo, polenta, coniglio, maratona, Joseph Beuys, cioccolato, luna, autunno, cacciatore ~ corsa
+Scoiattolo|Squirrel|Écureuil|Ardilla: ghianda, Scrat, Cip e Ciop, coda, albero, parco, nocciola, Central Park, Willy Wonka, banca, Stoccolma, Gran Bretagna, New York, noce, autunno, cacciatore, roditore, tana
+Stambecco|Ibex|Bouquetin|Íbice: Gran Paradiso, parete, diga, equilibrio, Alpi, barba, sale, zodiaco, Valle d'Aosta, Vittorio Emanuele, capricorno, Svizzera, corna a spirale, Lombardia, Aosta, Piemonte, altitudine, arrampicata
+Camoscio|Chamois|Chamois|Rebeco: Abruzzo, pelle, scarpe, Alpi, salto, parete, branco, giacca, Gran Sasso, borsello, Tirolo, automobile, Dolomiti, cappello, Majella, stivaletto, Austria, pennello, altitudine, arrampicata
+Marmotta|Marmot|Marmotte|Marmota: letargo, montagna, cioccolato, dormire, fischio, Bill Murray, prato, Alpi, giorno, 2 febbraio, Pennsylvania, Milka, Andie MacDowell, confezionare, Svizzera, Livigno, pelliccia, tana, sentinella, Gran Paradiso, roditore
+Orso|Bear|Ours|Oso: miele, letargo, Yoghi, Baloo, salmone, abbraccio, Berlino, peluche, Trentino, Siberia, Canada, DiCaprio, Russia, Winnie the Pooh, Goldilocks, borsa, California, Paddington, Masha, autunno, cacciatore
+Topo|Mouse|Souris|Ratón: formaggio, gatto, trappola, buco, Ratatouille, Jerry, computer, cantina, Mortimer, Walt Disney, biblioteca, Stuart Little, ballerina, Steinbeck, Geronimo Stilton, dentino, roditore, tana
+Ratto|Rat|Rat|Rata: peste, fogna, Ratatouille, nave, Splinter, Hamelin, New York, laboratorio, Camus, Londra, Parigi, Sabine, metropolitana, Medioevo, Tartarughe Ninja, Banksy, Orwell, India, roditore, tana
+Castoro|Beaver|Castor|Castor: diga, legno, fiume, Canada, coda piatta, ingegnere, Narnia, Mel Gibson, MIT, cappello, Toronto, palude, monetina, dentoni, roditore, tana ~ denti, noce, coda, piccolo
+Lontra|Otter|Loutre|Nutria: fiume, pesce, mano nella mano, pancia, giocherellona, pelliccia, sasso, sushi, simpatica, California, Scozia, Pixar, cozza, Tarka, tane sul fiume, vibrisse, stagno, zampa palmata
+Salmone|Salmon|Saumon|Salmón: Norvegia, sushi, controcorrente, orso, affumicato, fiume, Capodanno, omega 3, Scozia, Alaska, Philadelphia, New York, bagel, Yemen, canapé, Seattle, rete da pesca, branchie
+Trota|Trout|Truite|Trucha: fiume, montagna, Bossi, Schubert, mosca, padella, lago, mandorle, arcobaleno, Val d'Aosta, Brad Pitt, Ernest Hemingway, Montana, Trentino, laghetto, quintetto, rete da pesca, branchie
+Scimmia|Monkey|Singe|Mono: Gabbani, dispettosa, coda, tre sagge, zoo, Tarzan, spulciare, gabbia, Jumanji, King Kong, Giocattolo, Darwin, vestaglia, Bruce Willis, Frida Kahlo, Gibilterra, Bali, New York, Beatles, banana
+Gorilla|Gorilla|Gorille|Gorila: King Kong, petto, forte, nebbia, Harambe, buttafuori, Donkey Kong, Ruanda, Dian Fossey, De André, Sigourney Weaver, New York, Damon Albarn, Phil Collins, Tarzan, Cadbury, Chiellini, Darwin, banana
+Orango|Orangutan|Orang-outan|Orangután: arancione, Borneo, olio di palma, Re Luigi, pelo, solitario, Indonesia, Clint Eastwood, Malesia, Mowgli, Sumatra, Terry Pratchett, frutta, deforestazione, rosso di capelli, Darwin, banana
+Scimpanzé|Chimpanzee|Chimpanzé|Chimpancé: Jane Goodall, Cita, intelligenza, Africa, risata, DNA, spazio, Michael Jackson, Ronald Reagan, Tarzan, Tanzania, Congo, sigaretta, linguaggio dei segni, NASA, Cesare, Banksy, Darwin, banana
+Babbuino|Baboon|Babouin|Babuino: sedere rosso, Rafiki, Egitto, denti, savana, branco, via di Roma, Simba, Campo Marzio, Sudafrica, Etiopia, Namibia, Kenya, Darwin, banana ~ scimmia, albero, giungla, mani
+Lemure|Lemur|Lémurien|Lémur: Madagascar, Re Julien, coda a righe, isola, ballo, antica Roma, fantasma, baobab, David Attenborough, Hugh Laurie, sole, John Cleese, Darwin, banana ~ notte, occhi, scimmia, albero, giungla, mani
+Canguro|Kangaroo|Kangourou|Canguro: salto, boxe, tasca, coda, cucciolo, bandiera, Quantas, Skippy, James Cook, Perth, All Blacks, Tasmania, bistecca, Winnie the Pooh, pugile, Sydney, marsupio
+Koala|Koala|Koala|Koala: dormire, albero, abbraccio, incendio, orecchie, pigrizia, peluche, Brisbane, Melbourne, foglie, Sing, San Diego, tronco, Sydney, orso, marsupio ~ Australia, isola, eucalipto
+Ornitorinco|Platypus|Ornithorynque|Ornitorrinco: becco, uovo, Perry, strano, mammifero, castoro, anatra, Umberto Eco, Kant, Tasmania, Phineas e Ferb, veleno, Australia, Sydney 2000, scherzo della natura, Sydney, marsupio
+Wombat|Wombat|Wombat|Wómbat: cacca a cubetti, tana, tozzo, peluche, scavare, erba, Tasmania, Australia, tunnel, cubo, talpa, Sydney, carriola, marsupio al contrario, marsupio ~ notte, isola, eucalipto
+Orso polare|Polar bear|Ours polaire|Oso polar: Coca-Cola, foca, bianco, banchisa, Lost, estinzione, Svalbard, Knut, Berlino, pinguino, Greenpeace, Natale, pattinaggio, tricheco, Churchill, La bussola d'oro, Canada, ghiaccio, riscaldamento globale
+Renna|Reindeer|Renne|Reno: Babbo Natale, slitta, Rudolph, corna, Lapponia, Sven, naso rosso, Finlandia, Natale, Rovaniemi, Frozen, carote, Svezia, maglione, Norvegia, Kristoff, comignolo, ghiaccio, riscaldamento globale
+Volpe artica|Arctic fox|Renard polaire|Zorro ártico: bianca, pelliccia, Islanda, mimetismo, inverno, piccola, Svezia, zaino, Fjällräven, lemming, aurora boreale, Svalbard, slitta, guanti, Groenlandia, Alaska, ghiaccio, riscaldamento globale
+Cammello|Camel|Chameau|Camello: gobbe, sigarette, Re Magi, cruna, oasi, sputo, carovana, Lawrence d'Arabia, cappotto, Marlboro, Egitto, Epifania, Mongolia, ago, matrimonio, Marco Polo, presepe, sete, Sahara
+Dromedario|Dromedary|Dromadaire|Dromedario: una gobba, Arabia, Tunisia, carovana, beduino, sputo, turista, Marrakech, Dubai, Djerba, Sahara, Lawrence d'Arabia, latte, cammello, Pechino Express, turbante, sete ~ corsa
+Suricato|Meerkat|Suricate|Suricato: Timon, in piedi, sentinella, famiglia, Africa, tana, Hakuna Matata, scorpione, Kalahari, Meerkat Manor, Pumbaa, Namibia, mangusta, Vita di Pi, Botswana, vedetta, Il re leone, sete, Sahara
+Fennec|Fennec fox|Fennec|Fénec: orecchie, volpe, Piccolo Principe, Zootropolis, Algeria, Saint-Exupéry, tè nel deserto, Marocco, Tunisia, insonnia, Pokémon, nazionale algerina, duna, radar, sete, Sahara ~ carino, notte, piccolo
+Panda|Panda|Panda|Panda: bambù, Cina, bianco e nero, WWF, Kung Fu, estinzione, dormire, orso, occhiaie, diplomazia, Torino, Jack Black, automobile, foresta, Sichuan, Washington, Greenpeace, Dreamworks, zoo, Pechino, 4x4 ~ carino
+Tartaruga|Turtle|Tortue|Tortuga: guscio, lenta, Ninja, lepre, cento anni, lattuga, Achille, addominali, Galápagos, Michelangelo, Leonardo, Zenone, Splinter, Caretta, Lampedusa, Bernini, Momo, Esopo, legione romana, Terry Pratchett, sangue freddo, squame
+Bradipo|Sloth|Paresseux|Perezoso: lento, pigrizia, dormire, Zootropolis, L'era glaciale, ramo, sorriso, tartaruga, divano, lunedì, Sid, Costa Rica, Flash, motorizzazione, Panama, alghe, Colombia, lunedì mattina, Ande, Amazzonia
+Lama|Llama|Lama|Llama: sputo, lana, Dalai, Kuzco, Machu Picchu, collo, sella, Perù, Disney, Inca, Bolivia, Tibet, Tintin, Napoleon Dynamite, matrimonio, imperatore, Ande, Amazzonia
+Alpaca|Alpaca|Alpaga|Alpaca: lana, maglione, ciuffo, morbido, pecora, collo, Cile, Bolivia, poncho, cappotto, Inca, Machu Picchu, sciarpa, lama, Ande, Amazzonia ~ carino
+Condor|Condor|Condor|Cóndor: Simon e Garfunkel, apertura alare, carogna, tre giorni, Robert Redford, Tintin, Cile, Bolivia, Colca, dittature, Colombia, Pinochet, nido, Ande, Amazzonia ~ becco, piuma, ala, volare, Sudamerica, Perù, foresta
+Armadillo|Armadillo|Tatou|Armadillo: corazza, palla, Texas, Mondiali, Aerosmith, scavare, tana, Zerocalcare, Messico, Fuleco, Brasile, pangolino, Netflix, stivali da cowboy, Ande, Amazzonia ~ Sudamerica, Perù, foresta
+Procione|Raccoon|Raton laveur|Mapache: mascherina, spazzatura, Rocket, ladro, Meeko, lavare, mani, Marvel, Pocahontas, Germania, Toronto, Davy Crockett, bidone, Tom Nook, New York, cappello, Bradley Cooper, Nordamerica, Canada
+Puzzola|Skunk|Mouffette|Mofeta: puzza, spray, Pepé Le Pew, bianco e nero, Fiore, pomodoro, scappare, Bambi, Chanel, Looney Tunes, Francia, innamorato, Canada, Texas, cane, riga bianca, Nordamerica
+Opossum|Opossum|Opossum|Zarigüeya: coda, L'era glaciale, spazzatura, marsupio, cuccioli sulla schiena, gatto, albero, topo, Virginia, Ozzy, Alabama, cassonetto, Crash, Tennessee, Sid, Nordamerica, Canada ~ notte, brutto
+Alce|Moose|Élan|Alce: corna, Svezia, enorme, neve, sbirro, cartello stradale, Alaska, lago, Ikea, Norvegia, Canada, Animal House, campeggio, birra, Theodore Roosevelt, Fratello Orso, Sarah Palin, Mercedes, Nordamerica
+Pipistrello|Bat|Chauve-souris|Murciélago: grotta, vampiro, testa in giù, sonar, Halloween, Covid, ali, cieco, soffitta, Bacardi, Dracula, Transilvania, Strauss, Valencia, rum, Austin, Halle Berry, Wuhan, Ozzy Osbourne, Robin ~ notte
+Talpa|Mole|Taupe|Topo: tunnel, cieca, giardino, spia, scavare, occhiali, buio, metropolitana, Le Carré, Paola Perego, KGB, giardiniere, Mercury, Seattle, Colin Firth, Il vento nei salici, Pollicina, autunno, cacciatore
 `,
 
 cities: `
-@c: città, turista
-@cap: capitale, parlamento
-@nord: Scandinavia, freddo, biondo, vichingo, Baltico, design
-@balt: Baltico, Unione Sovietica, freddo, NATO, foresta, medievale, ambra
-@ceu: Mitteleuropa, birra, castello, fiume, inverno, guerra mondiale, tram
-@balc: Balcani, Danubio, Jugoslavia, grigliata, rakija, inverno, est
-@med: Mediterraneo, sole, sud, mare, ulivo, estate
-@oeu: Europa occidentale, Unione Europea, monarchia, museo, pioggia, treno
-@est: Est, Unione Sovietica, vodka, inverno, neve, cirillico, metropolitana
-@asia: Asia, riso, traffico, tempio, grattacielo, umidità, street food
-@golfo: Golfo Persico, petrolio, deserto, sceicco, moschea, grattacielo, caldo, Islam
-@nam: America, bandiera, presidente, museo, inverno, metropoli
-@sam: Sudamerica, calcio (sport), spagnolo, Ande, Libertadores, inflazione, colonia
-@afr: Africa, caldo, mercato, colonia, polvere, sole, minareto
-@oce: Oceania, surf, lontano, canguro, inglese, rugby, jet lag, emisfero sud
-@usa: Stati Uniti, America, grattacielo, hamburger, taxi, film, metropoli
 #base
-Stoccolma|Stockholm|Stockholm|Estocolmo @c @cap @nord: Svezia, sindrome, Nobel, ABBA, isole, Ikea, Vasa
-Oslo @c @cap @nord: Norvegia, Munch, fiordo, Nobel per la pace, caro, sci, tigre
-Copenaghen|Copenhagen|Copenhague|Copenhague @c @cap @nord: Danimarca, Sirenetta, bicicletta, Tivoli, Christiania, Andersen, LEGO
-Helsinki @c @cap @nord: Finlandia, sauna, Nokia, Babbo Natale, La casa di carta, cattedrale bianca, renna
-Reykjavík|Reykjavík|Reykjavík|Reikiavik @c @cap @nord: Islanda, vulcano, geyser, Björk, aurora boreale, terme, elfo
-Tallinn @c @cap @balt: Estonia, torri, Skype, mura, digitale, traghetto, Finlandia
-Riga @c @cap @balt: Lettonia, art nouveau, Porziņģis, Daugava, mercato, gatto nero, Bruno
-Vilnius|Vilnius|Vilnius|Vilna @c @cap @balt: Lituania, barocco, Užupis, basket, collina, mongolfiera, Zappa
-Vienna|Vienna|Vienne|Viena @c @cap @ceu: Austria, valzer, Sissi, Sachertorte, Freud, Mozart, Klimt
-Praga|Prague|Prague|Praga @c @cap @ceu: Repubblica Ceca, Kafka, ponte Carlo, orologio astronomico, Moldava, primavera, addio al celibato
-Budapest @c @cap @ceu: Ungheria, terme, gulasch, Danubio, Grand Hotel, ruin bar, due città
-Bratislava @c @cap @ceu: Slovacchia, Danubio, vicino a Vienna, UFO, Hamšík, piccola, Hostel
-Berlino|Berlin|Berlin|Berlín @c @cap @ceu: Germania, muro, techno, currywurst, orso, Guerra Fredda, cielo sopra
-Varsavia|Warsaw|Varsovie|Varsovia @c @cap @ceu: Polonia, Chopin, ghetto, Il pianista, Vistola, ricostruita, patto
-Lubiana|Ljubljana|Ljubljana|Liubliana @c @cap @ceu: Slovenia, drago, tre ponti, Dončić, verde, piccola, Plečnik
-Belgrado|Belgrade|Belgrade|Belgrado @c @cap @balc: Serbia, Djokovic, Stella Rossa, vita notturna, Sava, Tito, bianca
-Zagabria|Zagreb|Zagreb|Zagreb @c @cap @balc: Croazia, Modrić, cravatta, mercatini di Natale, funicolare, tetto colorato, relazioni finite
-Sarajevo @c @cap @balc: Bosnia, Francesco Ferdinando, assedio, ponte, Olimpiadi 1984, burek, moschea
-Skopje @c @cap @balc: Macedonia, Teresa di Calcutta, statua, Alessandro Magno, terremoto, bazar, kitsch
-Tirana @c @cap @balc: Albania, aquila, bunker, piazza Skanderbeg, palazzi colorati, Hoxha, piramide, Edi Rama
-Sofia|Sofia|Sofia|Sofía @c @cap @balc: Bulgaria, Nevskij, rosa, yogurt, nome di donna, cupola, Stoichkov
-Bucarest|Bucharest|Bucarest|Bucarest @c @cap @balc: Romania, Ceaușescu, Palazzo del Parlamento, Dracula, Hagi, Steaua, piccola Parigi, rivoluzione
-Podgorica @c @cap @balc: Montenegro, Titograd, piccola, Vučinić, montagne nere, Savićević, sconosciuta
-Roma|Rome|Rome|Roma @c @cap @med: Colosseo, papa, lupa, carbonara, gladiatore, sette colli, Vacanze romane, Totti
-Madrid @c @cap @med: Spagna, Prado, Real, Almodóvar, orso, tapas, movida, Gran Vía
-Lisbona|Lisbon|Lisbonne|Lisboa @c @cap @med: Portogallo, fado, tram 28, Belém, azulejos, baccalà, Pessoa, oceano
-Atene|Athens|Athènes|Atenas @c @cap @med: Grecia, Partenone, Acropoli, Socrate, Olimpiadi 2004, filosofia, civetta, gyros
-Nicosia @c @cap @med: Cipro, muro, divisa in due, Turchia, isola, linea verde, Afrodite, halloumi
-La Valletta|Valletta|La Valette|La Valeta @c @cap @med: Malta, cavalieri, Caravaggio, isola, inglese, bastioni, croce, Popeye
-Parigi|Paris|Paris|París @c @cap @oeu: Francia, Torre Eiffel, baguette, amore, Louvre, moda, Notre-Dame, Ratatouille
-Londra|London|Londres|Londres @c @cap @oeu: Big Ben, Tamigi, tè, regina, Sherlock Holmes, autobus rosso, Harry Potter, Brexit
-Bruxelles|Brussels|Bruxelles|Bruselas @c @cap @oeu: Belgio, cavolini, Atomium, Manneken Pis, cioccolato, waffle, Tintin
-Amsterdam @c @cap @oeu: Olanda, canali, bicicletta, coffee shop, tulipano, quartiere a luci rosse, Van Gogh, Anna Frank
-Dublino|Dublin|Dublin|Dublín @c @cap @oeu: Irlanda, Guinness, Joyce, San Patrizio, pub, U2, trifoglio, Temple Bar
-Lussemburgo|Luxembourg|Luxembourg|Luxemburgo @c @cap @oeu: banche, granducato, ricco, piccola, Corte di giustizia, Juncker, benzina, trasporti gratuiti
-Berna|Bern|Berne|Berna @c @cap @oeu: Svizzera, orso, Einstein, Aare, portici, neutralità, orologio, non Zurigo
-Mosca|Moscow|Moscou|Moscú @c @cap @est: Russia, Cremlino, Putin, piazza Rossa, San Basilio, KGB, Bolshoi, colbacco
-Kiev|Kyiv|Kiev|Kiev @c @cap @est: Ucraina, Zelensky, Shevchenko, Maidan, pollo, cupole d'oro, Dnipro, guerra
-Minsk @c @cap @est: Bielorussia, Lukashenko, accordi, trattore, hockey, dittatura, patata, isolata
-Tokyo|Tokyo|Tokyo|Tokio @c @cap @asia: Giappone, sushi, Shibuya, manga, Godzilla, Pokémon, ciliegio, robot
-Pechino|Beijing|Pékin|Pekín @c @cap @asia: Cina, Città Proibita, Grande Muraglia, anatra, Mao, Tienanmen, smog, panda
-Seul|Seoul|Séoul|Seúl @c @cap @asia: Corea del Sud, K-pop, Gangnam Style, Samsung, BTS, kimchi, Parasite, Olimpiadi 1988
-Nuova Delhi|New Delhi|New Delhi|Nueva Delhi @c @cap @asia: India, Gandhi, curry, tuk-tuk, inquinamento, mucca, Bollywood, spezie
-Bangkok @c @cap @asia: Thailandia, tuk-tuk, Una notte da leoni 2, massaggio, Buddha, muay thai, mercato galleggiante, pad thai
-Hanoi|Hanoi|Hanoï|Hanói @c @cap @asia: Vietnam, Ho Chi Minh, pho, motorino, guerra, lago, cappello a cono, caffè all'uovo
-Jakarta @c @cap @asia: Indonesia, Giava, affonda, Bali, vulcano, batik, isola, sovraffollata
-Manila @c @cap @asia: Filippine, Pacquiao, Ali contro Frazier, busta, jeepney, tifone, karaoke, Imelda
-Riad|Riyadh|Riyad|Riad @c @cap @golfo: Arabia Saudita, Cristiano Ronaldo, re, donne al volante, bin Salman, Expo 2030, datteri
-Abu Dhabi|Abu Dhabi|Abu Dhabi|Abu Dabi @c @cap @golfo: Emirati, Formula 1, Louvre, Ferrari World, Sheikh Zayed, Verstappen, Garfield, ricco
-Doha @c @cap @golfo: Qatar, Mondiali 2022, Al Jazeera, aeroporto, Messi, perla, aria condizionata
-Kuwait City @c @cap @golfo: Guerra del Golfo, Saddam Hussein, torri, 1990, emiro, invasione, dinaro
-Manama @c @cap @golfo: Bahrein, Formula 1, isola, perle, ponte, Grosjean, piccola
-Mascate|Muscat|Mascate|Mascate @c @cap @golfo: Oman, incenso, sultano, Sindbad, montagne, bianca, tranquilla
-Washington @c @cap @nam: Casa Bianca, Lincoln, Obama, Pentagono, obelisco, Capitol Hill, D.C., Watergate, House of Cards
-Ottawa @c @cap @nam: Canada, foglia d'acero, Trudeau, pattinare sul canale, non Toronto, castoro, francese, hockey, Alanis Morissette
-Città del Messico|Mexico City|Mexico|Ciudad de México @c @cap @nam: tacos, Frida Kahlo, sombrero, Azteca, smog, Día de Muertos, Maradona, Aztechi, tequila
-Brasilia|Brasília|Brasilia|Brasilia @c @cap @sam: Brasile, Niemeyer, aeroplano, costruita da zero, non Rio, Lula, modernista
-Buenos Aires @c @cap @sam: Argentina, tango, Maradona, Boca Juniors, Evita, asado, papa Francesco, Borges
-Lima @c @cap @sam: Perù, ceviche, fagiolo, oceano Pacifico, Paddington, Machu Picchu, pisco, unghia
-Santiago del Cile|Santiago|Santiago du Chili|Santiago de Chile @c @cap @sam: Pinochet, Allende, Neruda, terremoto, Vidal, vino, Coppa Davis 1976, Isola di Pasqua
-Bogotà|Bogotá|Bogota|Bogotá @c @cap @sam: Colombia, caffè, Shakira, altitudine, Escobar, Betty la fea, museo dell'oro, Botero
-Montevideo @c @cap @sam: Uruguay, 1930, mate, Mujica, Suárez, Centenario, Galeano, rambla
-Quito @c @cap @sam: Ecuador, equatore, altitudine, vulcano, metà del mondo, Galápagos, banana, chiese
-Caracas @c @cap @sam: Venezuela, Chávez, Maduro, petrolio, Miss Universo, arepas, Bolívar, teleferica
-Il Cairo|Cairo|Le Caire|El Cairo @c @cap @afr: Egitto, piramide, Sfinge, Nilo, Tutankhamon, faraone, Salah, traffico
-Rabat @c @cap @afr: Marocco, re, non Casablanca, couscous, oceano, Hassan, kasbah, Hakimi
-Tunisi|Tunis|Tunis|Túnez @c @cap @afr: Tunisia, Cartagine, Craxi, gelsomini, Annibale, Sidi Bou Said, Bardo, harissa
-Algeri|Algiers|Alger|Argel @c @cap @afr: Algeria, battaglia, Camus, casbah, Francia, Pontecorvo, Mahrez, bianca
-Nairobi @c @cap @afr: Kenya, La casa di carta, La mia Africa, safari, Obama, maratona, giraffa, Masai
-Pretoria @c @cap @afr: Sudafrica, Mandela, Pistorius, jacaranda, tre capitali, apartheid, Elon Musk, boeri
-Abuja @c @cap @afr: Nigeria, non Lagos, petrolio, Osimhen, costruita da zero, Nollywood, roccia, moschea dorata
-Addis Abeba|Addis Ababa|Addis-Abeba|Adís Abeba @c @cap @afr: Etiopia, Lucy, Mussolini, caffè, Unione Africana, nuovo fiore, altitudine, Selassié
-Accra @c @cap @afr: Ghana, cacao, oro, bare strane, golfo di Guinea, Boateng, Essien, Black Stars
-Canberra @c @cap @oce: Australia, non Sydney, compromesso, pianificata, politica, lago artificiale, noiosa
-Wellington @c @cap @oce: Nuova Zelanda, vento, Peter Jackson, manzo, Waterloo, Hobbit, stivali
-Sydney|Sydney|Sydney|Sídney @c @oce: Australia, Opera House, Olimpiadi 2000, baia, Nemo, Capodanno, ponte, squalo
-Melbourne @c @oce: Australia, tennis, caffè, Formula 1, tram, cricket, Medibank, street art
-Auckland @c @oce: Nuova Zelanda, vela, Sky Tower, Maori, All Blacks, America's Cup, Luna Rossa, kiwi
-New York @c @usa: Statua della Libertà, Friends, mela, Central Park, Times Square, King Kong, Brooklyn, 11 settembre
-Los Angeles @c @usa: Hollywood, Lakers, spiaggia, La La Land, angelo, autostrada, Malibù, Beverly Hills
-Chicago @c @usa: Al Capone, Michael Jordan, vento, musical, blues, pizza alta, gangster, fagiolo
-San Francisco @c @usa: Golden Gate, Alcatraz, nebbia, tram, Silicon Valley, hippie, arcobaleno, terremoto
-Miami @c @usa: Florida, spiaggia, Scarface, CSI, bikini, Messi, art déco, Dexter
-Boston @c @usa: tè, Celtics, Harvard, maratona, irlandesi, aragosta, Red Sox, rivoluzione
-Las Vegas @c @usa: casinò, deserto, Elvis, matrimonio, Una notte da leoni, slot machine, neon, Ocean's Eleven
-Seattle @c @usa: Grey's Anatomy, Starbucks, Nirvana, pioggia, Space Needle, Bill Gates, Amazon, grunge
-Shanghai|Shanghai|Shanghai|Shanghái @c @asia: Cina, porto, Expo 2010, Bund, torre delle perle, treno veloce, Tesla, metropoli
-Hong Kong @c @asia: Bruce Lee, Cina, Inghilterra, ombrelli, Jackie Chan, borsa valori, baia, dim sum
-Mumbai|Mumbai|Bombay|Bombay @c @asia: India, Bollywood, The Millionaire, slum, Bombay, cricket, monsone, Shantaram
-Osaka @c @asia: Giappone, castello, Expo 2025, polpo, takoyaki, Naomi, Kansai, baseball
-Singapore|Singapore|Singapour|Singapur @c @asia: gomma da masticare vietata, Formula 1, piscina sul tetto, pulita, leone, multa, isola, finanza
-Kuala Lumpur @c @asia: Malesia, torri gemelle, Petronas, Entrapment, giungla, scalo aereo, Sandokan, grotte
-Barcellona|Barcelona|Barcelone|Barcelona @c @med: Gaudí, Sagrada Família, Messi, rambla, Catalogna, Olimpiadi 1992, paella, spiaggia, Erasmus
-Venezia|Venice|Venise|Venecia @c @med: gondola, canali, carnevale, acqua alta, piccione, ponte di Rialto, Casanova, Mostra del cinema, laguna
-Istanbul|Istanbul|Istanbul|Estambul @c @med: Turchia, kebab, Bosforo, due continenti, Santa Sofia, Costantinopoli, gatto, bazar, trapianto di capelli, minareto
-Dubai|Dubai|Dubaï|Dubái @c @golfo: Burj Khalifa, influencer, lusso, palma artificiale, centro commerciale, hotel a vela, Emirates, tasse, cioccolato al pistacchio
-San Paolo|São Paulo|São Paulo|São Paulo @c @sam: Brasile, Senna, metropoli, Interlagos, elicotteri, santo, Corinthians, grattacielo, italiani
-Rio de Janeiro @c @sam: Cristo Redentore, carnevale, Copacabana, samba, favela, bikini, Maracanã, pappagallo blu, Olimpiadi 2016
+Stoccolma|Stockholm|Stockholm|Estocolmo: sindrome, Nobel, ABBA, isole, Ikea, Vasa, Greta Thunberg, Ibrahimović, Volvo, Pippi Calzelunghe, metropolitana, Spotify, Avicii, Bergman, Palme, Scandinavia, biondo, vichingo, Baltico, design
+Oslo: Norvegia, Munch, fiordo, Nobel per la pace, caro, sci, tigre, L'urlo, Ibsen, Haaland, petrolio, salmone, Jo Nesbø, Lillehammer, A-ha, Vigeland, Scandinavia, biondo, vichingo, Baltico, design
+Copenaghen|Copenhagen|Copenhague|Copenhague: Danimarca, Sirenetta, bicicletta, Tivoli, Christiania, Andersen, LEGO, Noma, Metallica, Amleto, birra Carlsberg, Mikkelsen, Malmö, porto colorato, Eriksen, hygge, Scandinavia, biondo, vichingo, Baltico, design
+Helsinki: Finlandia, Nokia, Babbo Natale, La casa di carta, cattedrale bianca, renna, Räikkönen, Marimekko, design, Tallinn, tram, Olimpiadi 1952, Kaurismäki, Aalto, buio, Scandinavia, biondo, vichingo, Baltico
+Reykjavík|Reykjavík|Reykjavík|Reikiavik: Islanda, vulcano, geyser, Björk, aurora boreale, terme, elfo, Sigur Rós, balene, Eyjafjallajökull, banche, scacchi, Bobby Fischer, squalo fermentato, cavalli, Trono di spade, Scandinavia, biondo, vichingo, Baltico, design
+Tallinn: Estonia, torri, Skype, mura, digitale, traghetto, Finlandia, Unione Sovietica, Wise, mercatini di Natale, sauna, marzapane, Helsinki, Tenet, coro, voto elettronico, addio al celibato, Baltico, NATO, foresta, medievale
+Riga: Lettonia, art nouveau, Porziņģis, Daugava, gatto nero, Bruno, Ventspils, Baryšnikov, addio al celibato, balsamo nero, Ėjzenštejn, albero di Natale, hockey, zeppelin, Baltico, Unione Sovietica, NATO, foresta, medievale ~ mercato
+Vilnius|Vilnius|Vilnius|Vilna: Lituania, barocco, Užupis, basket, collina, mongolfiera, Zappa, Sabonis, Romain Gary, ghetto, Hannibal, NATO, Trakai, cattedrale, ambra, Baltico, Unione Sovietica, foresta, medievale
+Vienna|Vienna|Vienne|Viena: Austria, valzer, Sissi, Sachertorte, Freud, Mozart, Klimt, psicoanalisi, Prater, Klopp, Strauss, Congresso, Capodanno, cavalli, assedio, Falco, Mitteleuropa, guerra mondiale ~ fiume, castello, birra, caffè
+Praga|Prague|Prague|Praga: Repubblica Ceca, Kafka, ponte Carlo, orologio astronomico, Moldava, primavera, addio al celibato, Golem, Dvořák, Kundera, cristallo, Mozart, Nedvěd, alchimista, primavera 1968, assenzio, Mitteleuropa, guerra mondiale ~ fiume, castello, birra
+Budapest: Ungheria, terme, gulasch, Danubio, Grand Hotel, ruin bar, due città, Houdini, Orbán, Puskás, bagni, Wes Anderson, parlamento, 1956, paprika, ragazzi della via Pál, Mitteleuropa, guerra mondiale ~ fiume, castello, birra
+Bratislava: Slovacchia, Danubio, vicino a Vienna, UFO, Hamšík, Hostel, automobili, Vienna, Škriniar, hockey, Wizz Air, statua che esce dal tombino, Sagan, Mitteleuropa, guerra mondiale ~ fiume, birra, castello, piccola
+Berlino|Berlin|Berlin|Berlín: Germania, muro, techno, currywurst, orso, Guerra Fredda, cielo sopra, Zidane, Merkel, Hitler, Bowie, Checkpoint Charlie, Christiane F., kebab, Wenders, Kennedy, Berghain, Marlene Dietrich, Mitteleuropa, guerra mondiale ~ fiume, castello, birra
+Varsavia|Warsaw|Varsovie|Varsovia: Polonia, Chopin, ghetto, Il pianista, Vistola, ricostruita, patto, Lewandowski, Papa Wojtyła, Spielberg, sirena, Marie Curie, Euro 2012, pierogi, insurrezione, CD Projekt, Mitteleuropa, guerra mondiale ~ fiume, castello, birra
+Lubiana|Ljubljana|Ljubljana|Liubliana: Slovenia, drago, tre ponti, Dončić, Plečnik, Oblak, Žižek, Alpi, bicicletta, miele, Bled, Handanovič, Trieste, capitale verde, Mitteleuropa, guerra mondiale ~ fiume, castello, birra, mercato, piccola, verde
+Belgrado|Belgrade|Belgrade|Belgrado: Serbia, Djokovic, Stella Rossa, vita notturna, Sava, Tito, bianca, Bregović, NATO, Pantera Rosa, Jokić, Tesla, splav, Vlahović, Marina Abramović, Danubio, Balcani, Jugoslavia, grigliata, rakija
+Zagabria|Zagreb|Zagreb|Zagreb: Croazia, Modrić, cravatta, mercatini di Natale, funicolare, tetto colorato, relazioni finite, Boban, Dinamo, Tesla, Olić, Plitvice, pan di zenzero, Prosinečki, tram blu, Balcani, Danubio, Jugoslavia, grigliata, rakija
+Sarajevo: Bosnia, Francesco Ferdinando, assedio, ponte, Olimpiadi 1984, burek, moschea, U2, cevapi, Džeko, Kusturica, Prima guerra mondiale, cecchino, funivia, Pavarotti, Balcani, Danubio, Jugoslavia, grigliata, rakija
+Skopje: Macedonia, Teresa di Calcutta, statua, Alessandro Magno, bazar, kitsch, Pandev, Kosovo, Fellaini, Elmas, ponte di pietra, fontane, Kenzō Tange, Bulgaria, ajvar, Balcani, Danubio, Jugoslavia, grigliata, rakija ~ terremoto
+Tirana: Albania, aquila, bunker, piazza Skanderbeg, palazzi colorati, Hoxha, piramide, Edi Rama, Conference League, traghetto, dentista, Lamerica, De Biasi, Mourinho, Dua Lipa, Balcani, Danubio, Jugoslavia, grigliata, rakija ~ spiaggia
+Sofia|Sofia|Sofia|Sofía: Bulgaria, Nevskij, rosa, yogurt, cupola, Stoichkov, Dimitrov, CSKA, Santa Sofia, monte Vitosha, Berbatov, cirillico, Loren, Balcani, Danubio, Jugoslavia, grigliata, rakija
+Bucarest|Bucharest|Bucarest|Bucarest: Romania, Ceaușescu, Palazzo del Parlamento, Dracula, Hagi, Steaua, piccola Parigi, rivoluzione, Nadia Comăneci, Mutu, badante, Halep, Chivu, Cioran, cani randagi, Transilvania, Lucescu, Balcani, Danubio, Jugoslavia, grigliata, rakija
+Podgorica: Titograd, Vučinić, montagne nere, Savićević, sconosciuta, Kotor, Jovetić, Adriatico, Casino Royale, euro, Balcani, Serbia, ponte Millennium, Danubio, Jugoslavia, grigliata, rakija ~ piccola
+Roma|Rome|Rome|Roma: papa, lupa, carbonara, gladiatore, sette colli, Vacanze romane, Totti, Audrey Hepburn, Alberto Sordi, Sabrina Ferilli, motorino, Vaticano, Nerone, Fellini, San Pietro, La grande bellezza, Trastevere, amatriciana, ulivo ~ estate, sud, Mediterraneo
+Madrid: Spagna, Prado, Real, Almodóvar, orso, tapas, movida, Gran Vía, Zidane, Guernica, Banderas, Velázquez, churros, La casa di carta, corrida, Raúl, chilometro zero, ulivo ~ estate, sud, Mediterraneo
+Lisbona|Lisbon|Lisbonne|Lisboa: Portogallo, fado, tram 28, Belém, azulejos, baccalà, Pessoa, oceano, Benfica, Tabucchi, Wim Wenders, Saramago, Vasco da Gama, nomadi digitali, La casa di carta, garofani, pastel de nata, ulivo ~ estate, sud, Mediterraneo, terremoto
+Atene|Athens|Athènes|Atenas: Grecia, Socrate, Olimpiadi 2004, filosofia, civetta, gyros, Pericle, maratona, sirtaki, Pireo, Zeus, Onassis, democrazia, Platone, crisi economica, Maria Callas, Antetokounmpo, ulivo ~ estate, sud, Mediterraneo
+Nicosia: Cipro, muro, divisa in due, Turchia, linea verde, Afrodite, halloumi, aeroporto abbandonato, Pafos, Riccardo Cuor di Leone, APOEL, russi, Otello, Onu, Marcos Baghdatis, ulivo ~ estate, sud, Mediterraneo, isola
+La Valletta|Valletta|La Valette|La Valeta: Malta, cavalieri, Caravaggio, bastioni, croce, Popeye, Troy, corso d'inglese, gatto, Il conte di Montecristo, Trono di spade, assedio, Ridley Scott, casinò, falco, ulivo ~ estate, sud, Mediterraneo, inglese, isola
+Parigi|Paris|Paris|París: Francia, baguette, amore, Louvre, moda, Notre-Dame, Ratatouille, Mbappé, Amélie, Picasso, rivoluzione, Hemingway, Napoleone, croissant, Moulin Rouge, Chanel, Édith Piaf, Roland Garros, Emily, Europa occidentale, Unione Europea, monarchia, treno
+Londra|London|Londres|Londres: tè, regina, Sherlock Holmes, autobus rosso, Harry Potter, Brexit, Beatles, Jack lo Squartatore, Conte, Notting Hill, metropolitana, Wembley, Mary Poppins, Shakespeare, David Bowie, curry, Europa occidentale, Unione Europea, monarchia, treno
+Bruxelles|Brussels|Bruxelles|Bruselas: Belgio, cavolini, Atomium, Manneken Pis, cioccolato, waffle, Tintin, Magritte, Hazard, Audrey Hepburn, NATO, Puffi, birra trappista, Stromae, fritte, Van Damme, Europa occidentale, Unione Europea, monarchia, treno
+Amsterdam: Olanda, canali, bicicletta, coffee shop, tulipano, quartiere a luci rosse, Van Gogh, Anna Frank, Cruyff, Heineken, Rembrandt, bulbo, Ajax, diamanti, Ocean's Twelve, John Lennon, addio al celibato, zoccoli, Europa occidentale, Unione Europea, monarchia, treno
+Dublino|Dublin|Dublin|Dublín: Irlanda, Guinness, Joyce, San Patrizio, pub, U2, trifoglio, Temple Bar, Oscar Wilde, Sinéad O'Connor, folletto, Google, Beckett, Conor McGregor, Colin Farrell, whiskey, Robbie Keane, scogliera, Europa occidentale, Unione Europea, monarchia, treno
+Lussemburgo|Luxembourg|Luxembourg|Luxemburgo: banche, granducato, Corte di giustizia, Juncker, benzina, trasporti gratuiti, Schengen, Amazon, Audi, euro, Pjanić, Mudam, evasori, tre lingue, Europa occidentale, Unione Europea, monarchia, treno ~ castello, piccola, ricco
+Berna|Bern|Berne|Berna: Svizzera, orso, Einstein, Aare, portici, neutralità, orologio, non Zurigo, Toblerone, Paul Klee, relatività, fontane, Mondiali 1954, emmental, orologio a figure, Young Boys, svizzero tedesco, Europa occidentale, Unione Europea, monarchia, treno ~ fiume
+Mosca|Moscow|Moscou|Moscú: Russia, Cremlino, Putin, piazza Rossa, San Basilio, KGB, Bolshoi, colbacco, Anastasia, Gagarin, Bulgakov, Tolstoj, matrioska, Napoleone, Luzhniki, circo, Lenin, Cristiano Ronaldo, Abramovich, Unione Sovietica, vodka, neve, cirillico ~ Est
+Kiev|Kyiv|Kiev|Kiev: Ucraina, Zelensky, Shevchenko, Maidan, pollo, cupole d'oro, Dnipro, guerra, Chernobyl, borsch, Klitschko, Dinamo, Bulgakov, Euro 2012, Jamala, Lobanovskyi, Karius, Milla Jovovich, Unione Sovietica, vodka, neve, cirillico ~ Est
+Minsk: Bielorussia, Lukashenko, accordi, trattore, hockey, dittatura, patata, isolata, Azarenka, Lee Harvey Oswald, kolchoz, bisonte, Hleb, tennis, Brest, biblioteca a diamante, Unione Sovietica, vodka, neve, cirillico ~ Est
+Tokyo|Tokyo|Tokyo|Tokio: Giappone, sushi, Shibuya, manga, Godzilla, Pokémon, ciliegio, robot, Jacobs, Lost in Translation, karaoke, metropolitana, Miyazaki, Olimpiadi, samurai, Kill Bill, Senna, sumo, Harajuku, riso ~ umidità, grattacielo, tempio, Asia, terremoto
+Pechino|Beijing|Pékin|Pekín: Cina, Città Proibita, Grande Muraglia, anatra, Mao, Tienanmen, smog, panda, Bolt, Phelps, Bertolucci, bicicletta, Olimpiadi 2008, Marco Polo, nido d'uccello, L'ultimo imperatore, comunismo, risciò, riso ~ umidità, grattacielo, tempio, Asia
+Seul|Seoul|Séoul|Seúl: Corea del Sud, K-pop, Gangnam Style, Samsung, BTS, kimchi, Parasite, Olimpiadi 1988, Squid Game, Ahn, soju, Corea 2002, chirurgia estetica, Hyundai, confine, skincare, taekwondo, riso ~ umidità, grattacielo, tempio, Asia
+Nuova Delhi|New Delhi|New Delhi|Nueva Delhi: India, Gandhi, curry, tuk-tuk, inquinamento, mucca, Bollywood, spezie, Taj Mahal, elefante, Madre Teresa, Holi, sari, cricket, Forte Rosso, yoga, Marigold Hotel, riso ~ umidità, grattacielo, tempio, Asia
+Bangkok: Thailandia, tuk-tuk, Una notte da leoni 2, massaggio, Buddha, muay thai, mercato galleggiante, pad thai, Leonardo DiCaprio, Phuket, Muay thai, Khao San, ladyboy, The White Lotus, Red Bull, scorpione fritto, James Bond, riso ~ umidità, grattacielo, tempio, Asia
+Hanoi|Hanoi|Hanoï|Hanói: Vietnam, Ho Chi Minh, pho, motorino, guerra, lago, cappello a cono, caffè all'uovo, Apocalypse Now, Jane Fonda, Halong, biciclette, Obama, Full Metal Jacket, tartaruga, Anthony Bourdain, banh mi, riso ~ umidità, grattacielo, tempio, Asia
+Jakarta: Indonesia, Giava, affonda, Bali, vulcano, batik, sovraffollata, Obama, Lombok, Komodo, nasi goreng, Nusantara, traffico infernale, Thohir, badminton, riso ~ umidità, grattacielo, tempio, Asia, isola
+Manila: Filippine, Pacquiao, Ali contro Frazier, busta, jeepney, tifone, karaoke, Imelda, Bourne, Marcos, Duterte, Papa Francesco, scarpe, call center, Boracay, basket, riso ~ umidità, grattacielo, tempio, Asia
+Riad|Riyadh|Riyad|Riad: Arabia Saudita, Cristiano Ronaldo, re, donne al volante, bin Salman, Expo 2030, datteri, Benzema, WWE, La Mecca, Neymar, velo, Supercoppa, Mondiali 2034, Tyson Fury, Ritz, Golfo Persico, petrolio, sceicco, moschea ~ deserto
+Abu Dhabi|Abu Dhabi|Abu Dhabi|Abu Dabi: Emirati, Formula 1, Louvre, Ferrari World, Sheikh Zayed, Verstappen, Garfield, Hamilton, petrolio, Manchester City, Alonso, falco, moschea bianca, Fast & Furious, Messi, Sex and the City 2, Golfo Persico, sceicco, moschea ~ deserto, ricco
+Doha: Qatar, Mondiali 2022, Al Jazeera, Messi, perla, aria condizionata, Mbappé, Infantino, Barshim, Paris Saint-Germain, gas, Xavi, tunica, souq, Zidane, Golfo Persico, petrolio, sceicco, moschea ~ deserto, Islam, aeroporto
+Kuwait City: Guerra del Golfo, Saddam Hussein, torri, 1990, emiro, invasione, dinaro, Desert Storm, pozzi in fiamme, Tornado, Jarhead, beduino, Saddam, Golfo Persico, petrolio, sceicco, moschea ~ deserto
+Manama: Bahrein, Formula 1, perle, ponte, Grosjean, Verstappen, saudita, Michael Jackson, Sakhir, perla, Hamilton, Dilmun, curry, base navale americana, Golfo Persico, petrolio, sceicco, moschea ~ deserto, piccola, isola
+Mascate|Muscat|Mascate|Mascate: Oman, incenso, sultano, Sindbad, montagne, bianca, Le mille e una notte, tartarughe, wadi, daga, Portogallo, Grande moschea, Hormuz, profumo, Golfo Persico, petrolio, sceicco, moschea ~ deserto, tranquilla
+Washington: Lincoln, Obama, Pentagono, obelisco, Capitol Hill, D.C., Watergate, House of Cards, Kevin Spacey, Kennedy, Martin Luther King, West Wing, ciliegi, Forrest Gump, Michael Jordan, NASA, FBI, Dan Brown, Trump, bandiera, presidente ~ metropoli
+Ottawa: Canada, foglia d'acero, Trudeau, pattinare sul canale, non Toronto, castoro, francese, hockey, Alanis Morissette, Justin Bieber, sciroppo d'acero, Montréal, poliziotti a cavallo, parlamento, Matthew Perry, Ryan Reynolds, Québec, tulipani, neve, bandiera, presidente ~ metropoli
+Città del Messico|Mexico City|Mexico|Ciudad de México: tacos, Frida Kahlo, sombrero, Azteca, smog, Día de Muertos, Maradona, Aztechi, tequila, Speedy Gonzales, Trotsky, Italia-Germania 4-3, Pelé, lucha libre, mariachi, Coco, Hugo Sánchez, bandiera, presidente ~ metropoli, terremoto
+Brasilia|Brasília|Brasilia|Brasilia: Niemeyer, costruita da zero, non Rio, Lula, modernista, Ronaldo, Bolsonaro, Kaká, 1960, Oscar, cattedrale a corona, savana, Confederations Cup, Piquet, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica
+Buenos Aires: Argentina, tango, Maradona, Boca Juniors, Evita, asado, papa Francesco, Borges, Messi, Mafalda, desaparecidos, Batistuta, bistecca, Piazza di Maggio, Che Guevara, Zanetti, Evita Perón, Madonna, La Boca, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica
+Lima: Perù, ceviche, fagiolo, oceano Pacifico, Paddington, Machu Picchu, pisco, unghia, Vargas Llosa, Inca, Farfán, lama, Pizarro, Lapadula, patata, Paddington 2, Sendero Luminoso, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica, nebbia
+Santiago del Cile|Santiago|Santiago du Chili|Santiago de Chile: Pinochet, Allende, Neruda, Vidal, Coppa Davis 1976, Isola di Pasqua, Isabel Allende, Salas, Zamorano, Ande, golpe, metropolitana, Pedro Pascal, Alexis Sánchez, Panatta, calcio (sport), spagnolo, Libertadores ~ Sudamerica, deserto, vino, terremoto
+Bogotà|Bogotá|Bogota|Bogotá: Colombia, Shakira, altitudine, Escobar, Betty la fea, museo dell'oro, Botero, Narcos, Cuadrado, García Márquez, smeraldo, ciclismo, Falcao, Higuita, cocaina, Sofía Vergara, cumbia, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica, caffè
+Montevideo: Uruguay, 1930, mate, Mujica, Suárez, Centenario, Galeano, rambla, Cavani, Recoba, carne, José Mujica, Forlán, tango, Godín, marijuana, Ghiggia, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica
+Quito: Ecuador, equatore, altitudine, vulcano, metà del mondo, Galápagos, banana, chiese, Darwin, cappello Panama, colibrì, Antonio Valencia, Rafael Correa, Assange, Ande, cacao, Caicedo, calcio (sport), spagnolo, Libertadores ~ Sudamerica
+Caracas: Venezuela, Chávez, Maduro, petrolio, Miss Universo, arepas, Bolívar, teleferica, Garibaldi, Carolina Herrera, baseball, italiani, Edgar Ramirez, inflazione, Homeland, Muguruza, telenovela, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica
+Il Cairo|Cairo|Le Caire|El Cairo: Egitto, Nilo, Tutankhamon, faraone, Salah, traffico, Cleopatra, Dalida, Mubarak, Agatha Christie, cammello, Khan el-Khalili, papiro, Napoleone, Indiana Jones, Giulio Regeni, minareto ~ polvere, mercato, Africa
+Rabat: Marocco, re, non Casablanca, couscous, oceano, Hassan, kasbah, Hakimi, tè alla menta, Regragui, Atlante, Salé, Ziyech, corsari, tappeto, Marrakech, minareto ~ polvere, mercato, Africa
+Tunisi|Tunis|Tunis|Túnez: Tunisia, Cartagine, Craxi, gelsomini, Annibale, Sidi Bou Said, Bardo, harissa, Pupi Avati, Star Wars, primavera araba, Didone, Hammamet, Claudia Cardinale, sirocco, Zaccheroni, minareto ~ polvere, mercato, Africa, deserto
+Algeri|Algiers|Alger|Argel: Algeria, battaglia, Camus, casbah, Francia, Pontecorvo, Mahrez, bianca, Zidane, Lo straniero, Djemila, pieds-noirs, gas, Saint-Laurent, Mattei, Albertini, De Gaulle, Fanon, minareto ~ polvere, mercato, Africa
+Nairobi: La casa di carta, La mia Africa, safari, Obama, maratona, giraffa, Masai, Meryl Streep, Karen Blixen, Hemingway, Il re leone, Kipchoge, Malindi, Lewis Hamilton, tè, leone, minareto ~ polvere, mercato, Africa
+Pretoria: Sudafrica, Mandela, Pistorius, jacaranda, tre capitali, apartheid, Elon Musk, boeri, Charlize Theron, rugby, 2010, Union Buildings, diamanti, Invictus, Johannesburg, Schumacher, Kruger, minareto ~ polvere, mercato, Africa
+Abuja: Nigeria, non Lagos, petrolio, Osimhen, costruita da zero, Nollywood, roccia, moschea dorata, Boko Haram, Okocha, Super Aquile, Fela Kuti, Wole Soyinka, Lookman, Afrobeats, Chimamanda, Kanu, minareto ~ polvere, mercato, Africa
+Addis Abeba|Addis Ababa|Addis-Abeba|Adís Abeba: Etiopia, Lucy, Mussolini, Unione Africana, nuovo fiore, altitudine, Selassié, Bekila, rasta, Bob Marley, maratona, Italia, injera, Gebrselassie, Montanelli, Badoglio, Axum, minareto ~ polvere, mercato, Africa, caffè
+Accra: Ghana, cacao, oro, bare strane, golfo di Guinea, Boateng, Essien, Black Stars, Asamoah, Balotelli, Kofi Annan, Muntari, Nkrumah, schiavi, cioccolato, Idris Elba, Abedi Pelé, minareto ~ polvere, mercato, Africa
+Canberra: Australia, non Sydney, compromesso, pianificata, politica, lago artificiale, noiosa, Sydney, koala, Kevin Rudd, Kyrgios, canguri, Mick Doohan, surf, lontano, canguro ~ inglese, Oceania, università
+Wellington: Nuova Zelanda, vento, Peter Jackson, manzo, Waterloo, Hobbit, stivali, Napoleone, Avatar, All Blacks, Russell Crowe, filetto, Taika Waititi, Beehive, funivia, surf, lontano, canguro ~ inglese, Oceania, terremoto
+Sydney|Sydney|Sydney|Sídney: Australia, Olimpiadi 2000, baia, Nemo, Capodanno, ponte, squalo, Cathy Freeman, Kylie Minogue, Hugh Jackman, Bondi Beach, Thorpe, Mission impossible, Viduka, koala, rugby, Rosolino, James Cook, surf, lontano, canguro ~ inglese, Oceania
+Melbourne: Australia, tennis, Formula 1, tram, cricket, Medibank, street art, Sinner, Djokovic, Cate Blanchett, Federer, Kylie Minogue, Ned Kelly, Albert Park, Geelong, pinguini, surf, lontano, canguro ~ inglese, Oceania, caffè
+Auckland: Nuova Zelanda, vela, Sky Tower, Maori, All Blacks, America's Cup, Luna Rossa, kiwi, Lomu, Soldini, isole, vulcano, Lorde, haka, Xena, surf, Waiheke, Azzurra, lontano, canguro ~ inglese, Oceania
+New York: Friends, mela, Central Park, Times Square, King Kong, Brooklyn, 11 settembre, Woody Allen, Spider-Man, Sinatra, Trump, Maradona, hot dog, metropolitana, Frank Sinatra, Broadway, Andy Warhol, Wall Street, Sex and the City, hamburger ~ metropoli, grattacielo, Stati Uniti
+Los Angeles: La La Land, angelo, autostrada, Malibù, Beverly Hills, Red Hot Chili Peppers, Bukowski, Olimpiadi 1984, Tarantino, Beckham, Baywatch, Terminator, coyote, chirurgo plastico, Pretty Woman, hamburger ~ metropoli, grattacielo, Stati Uniti, spiaggia
+Chicago: Al Capone, Michael Jordan, vento, musical, blues, pizza alta, gangster, fagiolo, Obama, Blues Brothers, Renée Zellweger, ER, Kanye West, Gli intoccabili, Derrick Rose, incendio, Mamma ho perso l'aereo, hamburger ~ metropoli, grattacielo, Stati Uniti
+San Francisco: Alcatraz, tram, Silicon Valley, hippie, arcobaleno, Steve Jobs, Clint Eastwood, Mrs. Doubtfire, Streghe, Curry, Harvey Milk, Janis Joplin, Hitchcock, Twitter, terremoto 1906, hamburger ~ metropoli, grattacielo, Stati Uniti, terremoto, nebbia
+Miami: Florida, Scarface, CSI, bikini, Messi, art déco, Dexter, Al Pacino, Versace, cubani, LeBron James, Pitbull, Don Johnson, Art Basel, pensionati, uragano, Everglades, crociera, hamburger ~ metropoli, grattacielo, Stati Uniti, spiaggia
+Boston: tè, Celtics, Harvard, maratona, irlandesi, aragosta, Red Sox, rivoluzione, Kennedy, Ben Affleck, Bird, Good Will Hunting, MIT, Mark Wahlberg, massacro, Tom Brady, Aerosmith, Sacco e Vanzetti, tè in mare, hamburger ~ metropoli, grattacielo, Stati Uniti
+Las Vegas: Elvis, matrimonio, Una notte da leoni, slot machine, neon, Ocean's Eleven, Céline Dion, Tyson, Mayweather, Bellagio, CSI, Nicolas Cage, Agassi, David Copperfield, mafia, buffet, Formula 1, hamburger ~ metropoli, grattacielo, Stati Uniti, deserto
+Seattle: Grey's Anatomy, Starbucks, Nirvana, pioggia, Space Needle, Bill Gates, Amazon, grunge, Kurt Cobain, Jimi Hendrix, Boeing, Frasier, Insonnia d'amore, Pearl Jam, Bruce Lee, Microsoft, Macklemore, Twilight, hamburger ~ metropoli, grattacielo, Stati Uniti, caffè
+Shanghai|Shanghai|Shanghai|Shanghái: Cina, Expo 2010, Bund, torre delle perle, treno veloce, Tesla, James Bond, Drogba, Marlene Dietrich, Schumacher, Mission impossible, tango, Mao, Madonna, Disneyland, tennis, ravioli, riso ~ umidità, grattacielo, tempio, Asia, metropoli, porto
+Hong Kong: Bruce Lee, Cina, Inghilterra, ombrelli, Jackie Chan, borsa valori, baia, dim sum, In the Mood for Love, Batman, Soros, James Bond, Godzilla vs Kong, Wong Kar-wai, rifugiati, Snowden, tram, Rolex falso, King Kong, riso ~ umidità, grattacielo, tempio, Asia
+Mumbai|Mumbai|Bombay|Bombay: India, Bollywood, The Millionaire, slum, Bombay, cricket, monsone, Shantaram, Freddie Mercury, Gandhi, Taj Mahal Palace, Danny Boyle, sari, Ambani, Salman Rushdie, lavandai, Sandokan, Kipling, elefante, riso ~ umidità, grattacielo, tempio, Asia
+Osaka: Giappone, Expo 2025, polpo, takoyaki, Naomi, Kansai, baseball, Nintendo, Pokémon, Mondiali di atletica, okonomiyaki, comici, Universal Studios, samurai, Nara, Panasonic, riso ~ umidità, grattacielo, tempio, Asia, castello
+Singapore|Singapore|Singapour|Singapur: gomma da masticare vietata, Formula 1, piscina sul tetto, pulita, leone, multa, finanza, Tiger Woods, Raffles, tigre, Crazy Rich Asians, Vettel, merlion, Crashgate, orchidea, colonia inglese, Trump, riso ~ umidità, grattacielo, tempio, Asia, aeroporto, isola
+Kuala Lumpur: Malesia, torri gemelle, Petronas, Entrapment, giungla, scalo aereo, Sandokan, grotte, Sean Connery, Alonso, Vettel, durian, Batu, Hamilton, Catherine Zeta-Jones, Salgari, AirAsia, torri, riso ~ umidità, grattacielo, tempio, Asia
+Barcellona|Barcelona|Barcelone|Barcelona: Gaudí, Sagrada Família, Messi, rambla, Catalogna, Olimpiadi 1992, paella, Erasmus, Picasso, Woody Allen, Miró, Dalí, Zafón, Freddie Mercury, tapas, ladri, Shakira, Colombo, Vicky Cristina, ulivo ~ estate, sud, Mediterraneo, spiaggia
+Venezia|Venice|Venise|Venecia: carnevale, acqua alta, piccione, ponte di Rialto, Casanova, Mostra del cinema, laguna, Marco Polo, Canaletto, Thomas Mann, Shakespeare, Vivaldi, leone, grandi navi, Spider-Man, Corto Maltese, spritz, Biennale, Harry's Bar, ulivo ~ estate, sud, Mediterraneo
+Istanbul|Istanbul|Istanbul|Estambul: Turchia, kebab, due continenti, Santa Sofia, Costantinopoli, gatto, bazar, trapianto di capelli, minareto, Milan, Osimhen, Agatha Christie, Orhan Pamuk, Liverpool, James Bond, Galatasaray, bisanzio, hammam, tè, Ozpetek, Orient Express, ulivo ~ estate, sud, Mediterraneo
+Dubai|Dubai|Dubaï|Dubái: influencer, lusso, palma artificiale, centro commerciale, hotel a vela, Emirates, tasse, cioccolato al pistacchio, Tom Cruise, isole, Federer, calciatore in vacanza, Lamborghini, Expo 2020, sci al coperto, Maradona, autovelox, Fabrizio Corona, safari, Golfo Persico, petrolio, sceicco, moschea ~ deserto
+San Paolo|São Paulo|São Paulo|São Paulo: Brasile, Senna, Interlagos, elicotteri, santo, Corinthians, italiani, Pelé, Kaká, Cafu, Hamilton, Neymar, traffico, Giappone, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica, caffè, grattacielo, metropoli
+Rio de Janeiro: carnevale, Copacabana, samba, favela, bikini, Maracanã, pappagallo blu, Olimpiadi 2016, Vasco, Blu, Bolt, Zico, James Bond, City of God, Götze, Ronaldo, Astrud Gilberto, caipirinha, Pan di Zucchero, Ipanema, Phelps, calcio (sport), spagnolo, Ande, Libertadores ~ Sudamerica
 #it
-Torino|Turin|Turin|Turín @c @pie: Mole Antonelliana, Fiat, Juventus, gianduiotto, Sindone, museo egizio, prima capitale, Olimpiadi 2006
-Novara @c @pie: gorgonzola, risaia, cupola, De Agostini, biscottini, San Gaudenzio, vicino a Milano
-Alessandria @c @pie: cappello Borsalino, Umberto Eco, Gianni Rivera, nebbia, cittadella, omonima in Egitto, Tanaro
-Asti @c @pie: spumante, palio, Paolo Conte, Alfieri, moscato, barbera, torri
-Cuneo @c @pie: Totò militare, forma a cuneo, cuneesi al rum, piazza grande, montagna, Ferrero, Resistenza
-Genova|Genoa|Gênes|Génova @c @lig: Colombo, pesto, acquario, ponte Morandi, De André, Lanterna, caruggi, Renzo Piano
-Savona @c @lig: crociere, Pertini, Papa Sisto, Fabio Fazio, chinotto, Vado, porto
-La Spezia @c @lig: marina militare, Cinque Terre, arsenale, mitili, golfo dei poeti, Spalletti, aquilotti
-Imperia @c @lig: olio, Oneglia, Porto Maurizio, targa, Scajola, vele d'epoca, spaghetti
-Milano|Milan|Milan|Milán @c @lom: Duomo, moda, panettone, aperitivo, San Siro, cotoletta, Ultima Cena, imbruttito
-Bergamo @c @lom: Atalanta, Città Alta, Arlecchino, polenta, muratori, Covid, Donizetti, Orio al Serio
-Brescia @c @lom: leonessa, Mille Miglia, armi, tondino, Pirlo, spiedo, Baggio
-Como @c @lom: lago, George Clooney, seta, Volta, funicolare, villa, Promessi sposi, Svizzera
-Varese @c @lom: Lega, Svizzera, giardini, basket, lago, Sacro Monte, frontalieri
-Pavia @c @lom: università, Certosa, Ticino, ponte coperto, zuppa, Max Pezzali, collegi
-Monza @c @lom: autodromo, Formula 1, monaca, Villa Reale, corona ferrea, Berlusconi, Brianza, Marco Mengoni
-Cremona @c @lom: violino, torrone, Stradivari, Torrazzo, mostarda, Mina, tre T
-Mantova @c @lom: tortelli di zucca, Gonzaga, Virgilio, Rigoletto, laghi, Festivaletteratura, camera degli sposi
-Verona|Verona|Vérone|Verona @c @ven: Romeo e Giulietta, Arena, pandoro, balcone, Amarone, opera, Vinitaly, 1985
-Padova|Padua|Padoue|Padua @c @ven: sant'Antonio, Giotto, spritz, università, gran dottori, Prato della Valle, Galileo, santo
-Vicenza @c @ven: Palladio, magnagatti, baccalà, oro, Paolo Rossi, base americana, ville
-Treviso @c @ven: tiramisù, radicchio, prosecco, Benetton, rugby, canali, Pinarello
-Rovigo @c @ven: Polesine, alluvione, nebbia, rugby, delta del Po, Katia Ricciarelli, Accademia dei Concordi
-Belluno @c @ven: Dolomiti, Cortina, occhiali, Vajont, Buzzati, neve, casunziei
-Trieste @c @nes: bora, Svevo, caffè, Miramare, Joyce, Basaglia, piazza Unità, Barcolana
-Udine @c @nes: Zoff, prosciutto di San Daniele, Tiepolo, terremoto 1976, frico, zebra, alpini
-Pordenone @c @nes: Zanussi, Tre Allegri Ragazzi Morti, lavatrici, libri, cinema muto, portici, coltelli
-Gorizia @c @nes: confine, Slovenia, Capitale della Cultura 2025, Ungaretti, Isonzo, castello, Nova Gorica, vino, collina, fiume, frontiera
-Trento @c @nes: concilio, mercatini di Natale, De Gasperi, mele, festival dell'economia, autonomia, Buonconsiglio
-Bolzano @c @nes: Ötzi, tedesco, speck, mercatini di Natale, mele, loden, Sinner, canederli
-Bologna|Bologna|Bologne|Bolonia @c @emi: tortellini, università, portici, due torri, Lucio Dalla, mortadella, grassa, Zecchino d'Oro
-Modena @c @emi: Ferrari, Pavarotti, aceto balsamico, figurine, Vasco Rossi, Bottura, zampone, Ghirlandina
-Parma @c @emi: prosciutto, parmigiano, Verdi, Buffon, duchessa, Barilla, violetta, Correggio
-Reggio Emilia @c @emi: tricolore, parmigiano, Ligabue, asili, erbazzone, Calatrava, Kobe Bryant, maiale, ponte, bicicletta, scuola
-Ferrara @c @emi: Estensi, bicicletta, Buskers, Bassani, castello, coppia, nebbia
-Ravenna @c @emi: mosaico, tomba di Dante, Teodorico, bizantini, Mirabilandia, piadina, Giustiniano
-Rimini @c @emi: Fellini, spiaggia, discoteca, piadina, bagnino, ombrellone, tedeschi, Pantani
-Forlì @c @emi: Mussolini, piadina, San Domenico, aeroporto, Caterina Sforza, Romagna, Cesena
-Piacenza @c @emi: Giorgio Armani, Inzaghi, coppa, cavalli in piazza, Po, pisarei e fasò, primogenita
-Firenze|Florence|Florence|Florencia @c @tos: David, Uffizi, bistecca, Dante, Ponte Vecchio, Medici, Brunelleschi, giglio
-Pisa|Pisa|Pise|Pisa @c @tos: torre, pendenza, Galileo, Normale, conte Ugolino, fotografia, Repubblica marinara, meglio un morto in casa
-Livorno @c @tos: cacciucco, Modigliani, Vernacoliere, ponce, porto, Allegri, teste false, comunismo
-Siena|Siena|Sienne|Siena @c @tos: palio, piazza del Campo, contrade, panforte, Monte dei Paschi, cavallo, santa Caterina
-Lucca @c @tos: fumetti, cosplay, Puccini, mura, buccellato, anfiteatro, bicicletta
-Arezzo @c @tos: La vita è bella, oro, Piero della Francesca, antiquariato, Giostra del Saracino, Petrarca, Vasari
-Prato @c @tos: cinesi, tessuti, cantucci, Benigni, erba, stracci, Filippo Lippi
-Grosseto @c @tos: Maremma, butteri, cinghiale, Ambra, Luciano Bianciardi, mura, mare
-Pistoia @c @tos: blues, vivai, camicia sulla torre, trattato, Marini, Montecatini, pistola
-Viterbo @c @laz: terme, papi, conclave, Santa Rosa, macchina, Bonucci, peperino
-Latina @c @laz: Tiziano Ferro, bonifica, fascismo, lingua morta, Littoria, grattacielo Pennacchi, mare
-Frosinone @c @laz: Ciociaria, Stellone, Vittorio De Sica, Fiuggi, stadio, Manfredi, Alberto Sordi
-Rieti @c @laz: centro d'Italia, Lucio Battisti, meeting di atletica, San Francesco, Terminillo, umbilicus, Amatrice
-Perugia|Perugia|Pérouse|Perugia @c @umb: Baci, cioccolato, jazz, università per stranieri, Meredith, etruschi, minimetrò, Gaucci
-Terni @c @umb: San Valentino, acciaio, cascata delle Marmore, operai, Liberati, pampepato, fabbrica
-Ancona @c @mar: porto, traghetto, gomito, Croazia, Conero, Tamberi, stoccafisso, Mancini
-Pesaro @c @mar: Rossini, motociclette, Valentino Rossi, cucine, basket, Capitale della Cultura 2024, sfera
-Macerata @c @mar: Sferisterio, Matteo Ricci, vincisgrassi, opera, Lube, università, colline, teatro, montagna, vino, musica
-Ascoli Piceno @c @mar: olive, travertino, Quintana, anisetta, piazza del Popolo, Rozzi, fritto
-L'Aquila @c @abr: terremoto, aquila, 2009, 99 cannelle, zafferano, G8, Gran Sasso
-Pescara @c @abr: D'Annunzio, Zeman, arrosticini, spiaggia, Verratti, trabocchi, Flaiano
-Chieti @c @abr: guerriero di Capestrano, Achille, De Cecco, camomilla, processione, D'Annunzio, camomilla di città
-Teramo @c @abr: mosto cotto, virtù, scrippelle, Gran Sasso, Pannella, università, pallottine
-Campobasso @c @abr: Molise, non esiste, Fred Bongusto, castello, misteri, caciocavallo, Di Pietro
-Napoli|Naples|Naples|Nápoles @c @cam: pizza, Vesuvio, Maradona, San Gennaro, Pulcinella, sfogliatella, Totò, Gomorra
-Salerno @c @cam: luci d'artista, sbarco, scuola medica, De Luca, Costiera, Salernitana, lungomare
-Caserta @c @cam: reggia, Star Wars, Vanvitelli, mozzarella, Saviano, fontana, basket
-Avellino @c @cam: Irpinia, lupo, terremoto 1980, De Mita, Fiano, castagna, Sibilia
-Benevento @c @cam: Strega, streghe, arco di Traiano, torrone, Pippo Inzaghi, sannita, Forche Caudine
-Bari @c @pug: San Nicola, focaccia, Lino Banfi, orecchiette, Cassano, Fiera del Levante, Petruzzelli, Checco Zalone
-Lecce @c @pug: barocco, Salento, pasticciotto, pizzica, Santa Croce, Negramaro, Sud Sound System
-Taranto @c @pug: Ilva, due mari, cozze, spartani, ponte girevole, MArTA, acciaio
-Foggia @c @pug: Zeman, Tavoliere, grano, Renzo Arbore, Zemanlandia, Padre Pio, Gargano
-Brindisi @c @pug: porto, brindare, via Appia, Grecia, colonne, Al Bano, basket
-Barletta @c @pug: disfida, Pietro Mennea, Ettore Fieramosca, Eraclio, provincia a tre, De Nittis, spiaggia
-Reggio Calabria @c @cal: Bronzi di Riace, stretto, bergamotto, Versace, fata morgana, lungomare, Messina
-Cosenza @c @cal: Alarico, tesoro, Busento, Brunori Sas, Sila, liquirizia, Lupi
-Catanzaro @c @cal: Mimmo Rotella, morzello, vento, ponte, Palanca, seta, tre colli
-Crotone @c @cal: Pitagora, Milone, Capo Colonna, squali, Nicola, Magna Grecia, Rino Gaetano
-Vibo Valentia @c @cal: Tropea, cipolla, nduja, tonno, Callipo, Pizzo, tartufo gelato
-Potenza @c @bas: scale mobili, Lucania, freddo, Papaleo, forza, terremoto 1980, montagna, petrolio
-Matera @c @bas: Sassi, Mel Gibson, James Bond, Imma Tataranni, pane, Capitale della Cultura 2019, grotta, presepe
-Palermo|Palermo|Palerme|Palermo @c @sic: Falcone e Borsellino, arancina, Vucciria, Ballarò, Teatro Massimo, Il Gattopardo, Mondello, rosanero
-Catania|Catania|Catane|Catania @c @sic: Etna, elefante, arancino, Bellini, Sant'Agata, Carmen Consoli, pescheria
-Messina|Messina|Messine|Mesina @c @sic: stretto, ponte, terremoto 1908, Colapesce, Nibali, pesce spada, traghetto
-Siracusa|Syracuse|Syracuse|Siracusa @c @sic: Archimede, teatro greco, Ortigia, orecchio di Dionisio, papiro, Aretusa, santa Lucia
-Trapani @c @sic: saline, couscous, Egadi, tonno, vento, Erice, pesto
-Agrigento @c @sic: Valle dei Templi, Pirandello, Camilleri, mandorlo, Scala dei Turchi, Capitale della Cultura 2025, Concordia
-Ragusa @c @sic: Montalbano, barocco, Ibla, cioccolato di Modica, caciocavallo, scaccia, ponti
-Caltanissetta @c @sic: torrone, zolfo, miniera, vare, amaro, centro, nissena
-Enna @c @sic: più alta, nebbia, castello di Lombardia, Proserpina, Pergusa, ombelico, incappucciati
-Cagliari|Cagliari|Cagliari|Cagliari @c @sar: Gigi Riva, Poetto, bastione, fregola, fenicotteri, Sant'Efisio, Barella
-Sassari @c @sar: Cavalcata, Berlinguer, Cossiga, lumache, Dinamo, candelieri, Segni
-Nuoro @c @sar: Grazia Deledda, Barbagia, Redentore, Salvatore Satta, Gramsci, maschere, banditi
-Oristano @c @sar: Sartiglia, bottarga, Eleonora d'Arborea, vernaccia, stagni, Tharros, cavaliere
-Assisi @c @umb: San Francesco, Giotto, basilica, santa Chiara, frate, terremoto 1997, pellegrino, pace
-Urbino @c @mar: Raffaello, Federico da Montefeltro, Palazzo Ducale, Rinascimento, naso, università, città ideale
-Riccione @c @emi: Thegiornalisti, viale Ceccarini, discoteca, spiaggia, Aquafan, adolescente, Mussolini
-Sorrento @c @cam: limone, limoncello, Lucio Dalla, Torna a, sirena, noce, costiera, gnocchi
-Positano @c @cam: costiera, case colorate, moda, scale, limone, Instagram, spiaggia, vip
-Taormina @c @sic: teatro greco, Etna, G7, The White Lotus, Isola Bella, granita, festival del cinema
-Portofino @c @lig: vip, yacht, piazzetta, Dolce Vita, Dolce e Gabbana, Berlusconi, caro
-Alghero @c @sar: catalano, corallo, aragosta, Grotte di Nettuno, bastioni, aeroporto, spiaggia
-Gallipoli @c @pug: discoteca, spiaggia, Salento, gambero viola, Ferragosto, adolescente, città bella
-@pie: Piemonte, Barolo, Savoia, Alpi, bagna cauda, tartufo, nocciola, Nord
-@lig: Liguria, focaccia, mare, avaro, Riviera, scogli, terrazzamenti, Sanremo
-@lom: Lombardia, nebbia, risotto, Pianura Padana, lavoro, Promessi sposi, Nord
-@ven: Veneto, spritz, Nord-Est, Serenissima, polenta, prosecco, bestemmia
-@nes: Nord-Est, confine, montagna, Austria, grappa, regione autonoma, freddo
-@emi: Emilia-Romagna, lambrusco, Pianura Padana, piadina, nebbia, via Emilia, liscio
-@tos: Toscana, Chianti, colline, C aspirata, vino, campanilismo, Medioevo
-@laz: Lazio, provincia di Roma, pecorino, autostrada, pendolare, ciociari, campagna, guanciale
-@umb: Umbria, colline, cuore verde, tartufo, Medioevo, frati, olio, norcineria
-@mar: Marche, Adriatico, colline, olive ascolane, verdicchio, Leopardi, scarpe
-@abr: Abruzzo, Appennini, arrosticini, pecora, montepulciano, parco, transumanza, lupo
-@cam: Campania, Sud, mozzarella, mare, limone, ragù, caffè
-@pug: Puglia, Salento, trulli, tacco, orecchiette, burrata, Adriatico, Sud
-@cal: Calabria, Sud, peperoncino, nduja, Sila, punta dello stivale, Salerno-Reggio, Aspromonte
-@bas: Basilicata, Sud, Lucania, Rocco Papaleo, peperone crusco, calanchi, aglianico
-@sic: Sicilia, isola, cannolo, mafia, Sud, granita, agrumi, barocco
-@sar: Sardegna, isola, nuraghe, pecorino, mirto, pecora, quattro mori, mare
+Torino|Turin|Turin|Turín: Fiat, Juventus, gianduiotto, Sindone, museo egizio, prima capitale, Olimpiadi 2006, Agnelli, cioccolato, Alfieri, Levi, Piero Angela, Cavour, Subsonica, Conte, bagna cauda, Nietzsche, magia nera, Pavese, Marchisio, Piemonte, Barolo, Savoia, Alpi
+Novara: gorgonzola, risaia, cupola, De Agostini, biscottini, San Gaudenzio, vicino a Milano, Vassalli, Silvio Piola, volley, Egonu, riso, Antonelli, battaglia, Piemonte, Barolo, Savoia, Alpi, bagna cauda
+Alessandria: cappello Borsalino, Umberto Eco, Gianni Rivera, cittadella, Tanaro, Marengo, Coppi, Baudolino, grigi, cioccolatino, Piemonte, Barolo, Savoia, Alpi, bagna cauda ~ nebbia, tartufo, nocciola, Nord
+Asti: spumante, palio, Paolo Conte, Alfieri, moscato, barbera, torri, bagna cauda, Giorgio Faletti, Monferrato, trifola, Piemonte, Barolo, Savoia, Alpi ~ teatro, tartufo, nocciola, Nord
+Cuneo: Totò militare, forma a cuneo, piazza grande, Ferrero, Resistenza, partigiani, Nuto Revelli, Einaudi, sette assedi, Coppi, castagne, bagna cauda, Briatore, Langhe, Piemonte, Barolo, Savoia, Alpi ~ montagna
+Genova|Genoa|Gênes|Génova: Colombo, pesto, acquario, ponte Morandi, De André, caruggi, Renzo Piano, Beppe Grillo, Paganini, farinata, G8, Paolo Villaggio, Vialli, Montale, Mameli, Gassman, Euroflora, transatlantico, Gino Paoli, Liguria, focaccia, avaro, Riviera, scogli
+Savona: crociere, Pertini, Papa Sisto, Fabio Fazio, chinotto, Vado, Priamar, baci di Alassio, farinata, ceramica, carbone, Mameli, Liguria, focaccia, avaro, Riviera, scogli ~ porto
+La Spezia: marina militare, Cinque Terre, arsenale, mitili, golfo dei poeti, Spalletti, aquilotti, Portovenere, mesciua, Byron, Shelley, sommergibile, Italiano, Musetti, cantiere, Lerici, Montale, Liguria, focaccia, avaro, Riviera, scogli
+Imperia: olio, Oneglia, Porto Maurizio, targa, Scajola, vele d'epoca, spaghetti, Barilla, Agnesi, Riviera, De Amicis, provincia dei fiori, pasta, Liguria, focaccia, avaro, scogli
+Milano|Milan|Milan|Milán: moda, panettone, aperitivo, San Siro, cotoletta, Ultima Cena, imbruttito, Inter, Manzoni, Armani, Verdi, Berlusconi, Leonardo, Totò e Peppino, tram, risotto, settimana della moda, Scala, Fedez, Bocconi, Lombardia, Pianura Padana ~ lavoro, nebbia
+Bergamo: Atalanta, Città Alta, Arlecchino, polenta, muratori, Covid, Donizetti, Orio al Serio, casoncelli, Papu Gómez, Gasperini, Caravaggio, Roby Facchinetti, Papa Giovanni, Ryanair, Percassi, Manzù, Vittorio Feltri, Colleoni, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia, aeroporto
+Brescia: leonessa, Mille Miglia, armi, tondino, Pirlo, spiedo, Baggio, Franciacorta, piazza della Loggia, Vittoria alata, Beretta, Guardiola, casoncelli, Garda, Omar Pedrini, Fausto Leali, Francesco Renga, Capirossi, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia
+Como: seta, Volta, funicolare, villa, Promessi sposi, Svizzera, Fàbregas, Mussolini, Terragni, motoscafo, Bellagio, Star Wars, pila, Renzo e Lucia, Ratti, Versace, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia
+Varese: Lega, Svizzera, giardini, basket, lago, Sacro Monte, frontalieri, Bossi, Ganna, lago Maggiore, Maroni, Pozzetto, ciclismo, Whirlpool, Marotta, Conte, Guttuso, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia
+Pavia: Certosa, Ticino, ponte coperto, zuppa, Max Pezzali, collegi, Einstein, Longobardi, Carlo Magno, riso, Boezio, Visconti, 883, Sant'Agostino, Francesco I, hanno ucciso l'uomo ragno, rane, Golgi, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia, università
+Monza: autodromo, Formula 1, monaca, Villa Reale, corona ferrea, Berlusconi, Brianza, Marco Mengoni, Galliani, Hamilton, Manzoni, re Umberto, Teodolinda, Senna, regicidio, Ferrari, luganega, parco, ciclismo, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia
+Cremona: violino, torrone, Stradivari, Torrazzo, mostarda, Mina, tre T, Chiara Ferragni, Monteverdi, Tognazzi, Vialli, Amati, musica, Cabrini, orchestra, latte, Guarneri, fiume Po, bertolina, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia
+Mantova: tortelli di zucca, Gonzaga, Virgilio, Rigoletto, laghi, Festivaletteratura, camera degli sposi, Mantegna, Isabella d'Este, sbrisolona, Tazio Nuvolari, zucca, Shakespeare, buffone, Palazzo Te, Romeo, cigni, Boninsegna, Lombardia, risotto, Pianura Padana ~ lavoro, nebbia
+Verona|Verona|Vérone|Verona: Arena, pandoro, Amarone, opera, Vinitaly, 1985, Shakespeare, Dante, Callas, Elkjær, Zanzotto, Toni, Salieri, cavalli, Aida, Bagnoli, Veneto, spritz, Nord-Est, Serenissima, polenta
+Padova|Padua|Padoue|Padua: Giotto, spritz, gran dottori, Prato della Valle, Galileo, santo, Del Piero, Donatello, Zabarella, Galilei, Scrovegni, Massimo Carlotto, caffè senza porte, laurea, Veneto, Nord-Est, Serenissima, polenta ~ università
+Vicenza: Palladio, magnagatti, baccalà, oro, Paolo Rossi, base americana, ville, Romario, Baggio, Lanerossi, Mariano Rumor, Ederle, Diesel, Marostica, Bassano, Guidolin, gioiello, alpini, Fogazzaro, rotonda, Veneto, spritz, Nord-Est, Serenissima, polenta
+Treviso: tiramisù, radicchio, prosecco, Benetton, rugby, canali, Pinarello, Luca Zaia, Papi, volley, basket, De'Longhi, Comisso, Zanzotto, casatella, fontana delle tette, Veneto, spritz, Nord-Est, Serenissima, polenta
+Rovigo: Polesine, alluvione, rugby, delta del Po, Katia Ricciarelli, Accademia dei Concordi, Matteotti, Po, zucchero, Bersaglieri, zanzare, Adige, Visconti, barbabietola, anguilla, Veneto, spritz, Nord-Est, Serenissima, polenta ~ nebbia
+Belluno: Dolomiti, Cortina, occhiali, Vajont, Buzzati, neve, casunziei, Papa Luciani, cavalli, Luxottica, Piave, coltelli, diga, Marco Paolini, gelatieri, Veneto, spritz, Nord-Est, Serenissima, polenta
+Trieste: bora, Svevo, Miramare, Joyce, Basaglia, piazza Unità, Barcolana, Umberto Saba, manicomio, Risiera, Illy, asburgico, Lino Banfi, Rilke, foiba, Tito, Generali, Jugoslavia, Nereo Rocco, Sissi, vento, Nord-Est, confine, Austria, grappa ~ montagna, caffè
+Udine: Zoff, prosciutto di San Daniele, Tiepolo, terremoto 1976, frico, zebra, alpini, Zico, Bearzot, loggia, Caporetto, Di Natale, Capello, Pasolini, Pozzo, Far East Film, friulano, grappa, Nord-Est, confine, Austria ~ montagna
+Pordenone: Zanussi, Tre Allegri Ragazzi Morti, lavatrici, libri, cinema muto, portici, Electrolux, Pasolini, Aviano, Davide Toffolo, fumetto, Zoff, Nord-Est, confine, Austria, grappa ~ montagna
+Gorizia: confine, Slovenia, Capitale della Cultura 2025, Ungaretti, Isonzo, Nova Gorica, frontiera, Pahor, muro, Tito, Grande Guerra, Basaglia, D'Annunzio, Collio, rosa, transalpina, Jugoslavia, manicomio, Nord-Est, Austria, grappa ~ montagna, vino, castello
+Trento: concilio, mercatini di Natale, De Gasperi, mele, festival dell'economia, autonomia, Buonconsiglio, Francesco Moser, Lavia, spumante, Battisti, Adige, asburgico, volley, Michieletto, Degasperi, canederli, orso, controriforma, Ferrari, Nord-Est, confine, Austria, grappa ~ montagna
+Bolzano: Ötzi, tedesco, speck, mercatini di Natale, mele, loden, Sinner, canederli, mummia, Reinhold Messner, Alto Adige, strudel, Tania Cagnotto, bilingue, Mike Bongiorno, Giorgio Moroder, Dolomiti, Forst, vittoria, Lilli Gruber, Nord-Est, confine, Austria, grappa ~ montagna, birra
+Bologna|Bologna|Bologne|Bolonia: Lucio Dalla, mortadella, grassa, Zecchino d'Oro, Gianni Morandi, Tomba, Prodi, ragù, Eco, Cremonini, Guglielmo Marconi, 2 agosto, Pasolini, Ducati, Carracci, Guccini, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia, università
+Modena: Ferrari, Pavarotti, aceto balsamico, figurine, Vasco Rossi, Bottura, zampone, Ghirlandina, Velasco, Panini, tigelle, Zocca, Guccini, Lamborghini, tortellini, Luca Toni, Maserati, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia
+Parma: prosciutto, Verdi, Buffon, duchessa, Barilla, violetta, Correggio, Toscanini, Bertolucci, Stendhal, Crespo, Napoleone, Maria Luigia, Parmalat, culatello, Thuram, teatro Regio, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia
+Reggio Emilia: tricolore, parmigiano, Ligabue, asili, erbazzone, Calatrava, Kobe Bryant, Ariosto, Max Mara, Zucchero, Sassuolo, Prodi, Orietta Berti, Nilde Iotti, Malaguzzi, bandiera, CCCP, Ancelotti, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia
+Ferrara: Estensi, bicicletta, Buskers, Bassani, coppia, Finzi-Contini, Vittorio Sgarbi, De Chirico, Ariosto, Lucrezia Borgia, Savonarola, Antonioni, cappellacci, Spal, diamanti, mongolfiere, salama, Tasso, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia, castello
+Ravenna: mosaico, tomba di Dante, Teodorico, bizantini, Mirabilandia, piadina, Giustiniano, Raul Gardini, Cole Porter, Galla Placidia, Muti, Notte d'oro, ENI, Dante, Milano Marittima, Teodora, Byron, De André, volley, Emilia-Romagna, lambrusco, Pianura Padana ~ nebbia
+Rimini: Fellini, discoteca, piadina, bagnino, ombrellone, tedeschi, Pantani, Tonino Guerra, Amarcord, Vacanze di Natale, Sigismondo, Paolo e Francesca, Meeting, Tiberio, Pier Vittorio Tondelli, MotoGP, Samuele Bersani, liscio, Emilia-Romagna, lambrusco, Pianura Padana ~ nebbia, spiaggia
+Forlì: Mussolini, piadina, San Domenico, Caterina Sforza, Romagna, Cesena, Dovizioso, Predappio, Aurelio Saffi, zanzara, volley, Pellegrino Artusi, Melozzo, Emilia-Romagna, lambrusco, Pianura Padana ~ nebbia, aeroporto
+Piacenza: Giorgio Armani, Inzaghi, coppa, cavalli in piazza, Po, pisarei e fasò, primogenita, Ligabue, Bersani, volley, Farnese, Bellocchio, salame, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia
+Firenze|Florence|Florence|Florencia: David, Uffizi, bistecca, Dante, Medici, Brunelleschi, Batistuta, Botticelli, Pieraccioni, lampredotto, Hannibal, Renzi, Pinocchio, Savonarola, Gucci, 1966, Amici miei, Michelangelo, Leonardo, Toscana, Chianti, C aspirata ~ vino, colline
+Pisa|Pisa|Pise|Pisa: torre, pendenza, Galileo, Normale, conte Ugolino, fotografia, Repubblica marinara, meglio un morto in casa, Galilei, Fermi, cecina, Chiellini, piazza dei Miracoli, Dante, Bocelli, Sergio Mattarella, Keith Haring, Livorno, Toscana, Chianti, C aspirata ~ vino, colline, università
+Livorno: cacciucco, Modigliani, Vernacoliere, ponce, Allegri, teste false, comunismo, Protti, Virzì, Lucarelli, Ciampi, Mascagni, triglia, Chiellini, Fattori, Accademia Navale, ebrei, Toscana, Chianti, C aspirata ~ vino, colline, porto
+Siena|Siena|Sienne|Siena: palio, piazza del Campo, contrade, panforte, Monte dei Paschi, cavallo, santa Caterina, James Bond, Mens Sana, Gianna Nannini, buongoverno, oca, Conte, ricciarelli, banca, fantino, Toscana, Chianti, C aspirata ~ vino, colline
+Lucca: fumetti, cosplay, Puccini, mura, buccellato, anfiteatro, bicicletta, Rolling Stones, Boccherini, Lippi, torre con gli alberi, Elisa Bonaparte, Turandot, summer festival, cartiere, Games, Volto Santo, Toscana, Chianti, C aspirata ~ vino, colline
+Arezzo: La vita è bella, oro, Piero della Francesca, antiquariato, Giostra del Saracino, Petrarca, Vasari, Benigni, Pupo, Licio Gelli, Sarri, oreficeria, Cimabue, Conte, Chimera, Toscana, Chianti, C aspirata ~ vino, colline
+Prato: cinesi, tessuti, cantucci, Benigni, erba, stracci, Filippo Lippi, Paolo Rossi, Vieri, Curzio Malaparte, Datini, Jury Chechi, Pecci, cintola, mortadella, Francesco Nuti, lana, Toscana, Chianti, C aspirata ~ vino, colline
+Grosseto: Maremma, butteri, cinghiale, Ambra, Luciano Bianciardi, mura, mare, Argentario, Morellino, Capalbio, cavalli, etruschi, malaria, minatori, Toscana, Chianti, C aspirata ~ vino, colline
+Pistoia: blues, vivai, camicia sulla torre, trattato, Marini, Montecatini, pistola, Ansaldo, treni, Leonardo, Licio, pistole, orso, Mabellini, confetti, zoo, Luca Lotti, Boemondo, basket, Toscana, Chianti, C aspirata ~ vino, colline
+Viterbo: terme, papi, conclave, Santa Rosa, macchina, Bonucci, peperino, Rino Gaetano, Tuscia, elezione infinita, etruschi, Bomarzo, facchini, Bolsena, nocciole, Federico Fellini, Lazio, provincia di Roma, pecorino, autostrada, pendolare
+Latina: Tiziano Ferro, bonifica, fascismo, lingua morta, Littoria, grattacielo Pennacchi, mare, Pennacchi, mozzarella, kiwi, Tiziano, Canale Mussolini, Sermoneta, veneti, palude, pallanuoto, Manuela Arcuri, Calcutta, Sabaudia, Lazio, provincia di Roma, pecorino, autostrada, pendolare
+Frosinone: Ciociaria, Stellone, Vittorio De Sica, Fiuggi, stadio, Manfredi, Alberto Sordi, Marcello Mastroianni, Benito Stirpe, Anagni, Cicerone, Grosso, De Sica, La ciociara, Cassino, Alatri, Lazio, provincia di Roma, pecorino, autostrada, pendolare
+Rieti: centro d'Italia, Lucio Battisti, meeting di atletica, San Francesco, Terminillo, umbilicus, Amatrice, Asafa Powell, Mogol, Sabina, Vespasiano, presepe, Leonessa, amatriciana, Poggio Bustone, atletica, Velino, olio, Lazio, provincia di Roma, pecorino, autostrada, pendolare
+Perugia|Perugia|Pérouse|Perugia: jazz, università per stranieri, Meredith, etruschi, minimetrò, Gaucci, Luca Ronconi, Materazzi, Umbria, Perugino, Brunello Cucinelli, Nakata, rocca Paolina, Cosmi, Buitoni, torta al testo, cuore verde, tartufo, Medioevo ~ colline
+Terni: San Valentino, acciaio, cascata delle Marmore, operai, Liberati, pampepato, fabbrica, Burri, Bruce Willis, Thyssen, Fabio Fazio, armi, Tyrus, San Gemini, Umbria, Bandecchi, Danilo Petrucci, fidanzati, acciaierie, dinamite, cuore verde, tartufo, Medioevo ~ colline
+Ancona: traghetto, gomito, Croazia, Conero, Tamberi, stoccafisso, Mancini, Trillini, Franco Corelli, moscioli, arco di Traiano, Virzì, faro, Papi, San Ciriaco, Marche, Adriatico, olive ascolane, verdicchio ~ colline, porto
+Pesaro: Rossini, motociclette, Valentino Rossi, cucine, basket, Capitale della Cultura 2024, sfera, Magnini, Renata Tebaldi, Arnaldo Pomodoro, Benelli, Scavolini, Il barbiere di Siviglia, piadina, pizza Rossini, Urbino, Marche, Adriatico, olive ascolane, verdicchio ~ colline
+Macerata: Sferisterio, Matteo Ricci, vincisgrassi, opera, Lube, Cina, Recanati, Dante Ferretti, Beniamino Gigli, ravioli, Juantorena, orologio con i Magi, Marche, Adriatico, olive ascolane, verdicchio ~ teatro, colline, università
+Ascoli Piceno: olive, travertino, Quintana, anisetta, piazza del Popolo, Rozzi, fritto, Carletto Mazzone, cento torri, Mazzone, Orsolini, tombolo, calligrafia, Meletti, cavalieri, Bierhoff, Carlo Crivelli, Marche, Adriatico, olive ascolane, verdicchio ~ colline
+L'Aquila: aquila, 2009, 99 cannelle, zafferano, G8, Gran Sasso, Obama, Berlusconi, Bruno Vespa, new town, perdonanza, Celestino V, Mussolini, rugby, basilica, Capitale della Cultura 2026, Clooney, Abruzzo, Appennini, arrosticini, pecora, montepulciano ~ terremoto
+Pescara: D'Annunzio, Zeman, arrosticini, Verratti, trabocchi, Flaiano, Galeone, Immobile, bicicletta, ponte sul mare, Insigne, Allegri, parrozzo, Aurum, Abruzzo, Appennini, pecora, montepulciano ~ spiaggia
+Chieti: guerriero di Capestrano, Achille, De Cecco, camomilla, processione, D'Annunzio, camomilla di città, Marrucino, maratona, confetti, Sergio Marchionne, treni, Majella, Abruzzo, Appennini, arrosticini, pecora, montepulciano ~ università
+Teramo: mosto cotto, virtù, scrippelle, Gran Sasso, Pannella, pallottine, Campli, timballo, porchetta, handball, bocconotto, Prati di Tivo, Delfico, Abruzzo, Appennini, arrosticini, pecora, montepulciano ~ università
+Campobasso: non esiste, Fred Bongusto, misteri, caciocavallo, Di Pietro, Aldo Biscardi, Tony Dallara, cavatelli, tartufo, Sepino, campane, Checco Zalone, lupi, Abruzzo, Appennini, arrosticini, pecora, montepulciano ~ castello
+Napoli|Naples|Naples|Nápoles: pizza, Maradona, San Gennaro, sfogliatella, Totò, Gomorra, Troisi, Elena Ferrante, Pino Daniele, Sorrentino, De Magistris, Sophia Loren, presepe, Liberato, Mare fuori, Caravaggio, Geolier, babà, Campania, mozzarella, limone, ragù ~ caffè
+Salerno: luci d'artista, sbarco, scuola medica, De Luca, Costiera, Salernitana, lungomare, Castellabate, Ribéry, Masaniello, ippocratico, Delio Rossi, Alfonso Gatto, Lotito, San Matteo, Zaha Hadid, Vietri, Amalfi, Campania, mozzarella, limone, ragù ~ caffè
+Caserta: reggia, Star Wars, Vanvitelli, mozzarella, Saviano, fontana, basket, Borbone, Mission impossible, Totò, Oscar Schmidt, acquedotto, Enzo Avitabile, San Leucio, Nando Gentile, Toni Servillo, Francesco Piccolo, Campania, limone, ragù ~ caffè
+Avellino: Irpinia, lupo, terremoto 1980, De Mita, Fiano, castagna, Sibilia, Juary, torrone, basket, Taurasi, Sidney Sibilia, Etna, nocciole, Montevergine, Sandra Mondaini, Dirceu, Campania, mozzarella, limone, ragù ~ caffè
+Benevento: Strega, streghe, arco di Traiano, torrone, Pippo Inzaghi, sannita, Forche Caudine, Donnarumma, Brignoli, liquore, premio letterario, noce, Mastella, Milan, Gattuso, sabba, Egitto, Pirro, Padre Pio, zero punti, Campania, mozzarella, limone, ragù ~ caffè
+Bari: focaccia, Lino Banfi, orecchiette, Cassano, Fiera del Levante, Petruzzelli, Checco Zalone, panzerotto, Lolita Lobosco, Gianrico Carofiglio, Aldo Moro, Renzo Piano, Babbo Natale, riso patate e cozze, Emiliano, Caparezza, Al Bano, Puglia, Salento, trulli, tacco
+Lecce: barocco, pasticciotto, pizzica, Santa Croce, Negramaro, Sud Sound System, cartapesta, Carmelo Bene, Conte, Ozpetek, Emma Marrone, Alessandra Amoroso, rustico, anfiteatro, Boomdabash, caffè leccese, Mine vaganti, Puglia, Salento, trulli, tacco, orecchiette ~ università
+Taranto: Ilva, due mari, cozze, spartani, ponte girevole, MArTA, acciaio, delfini, Erasmo Iacovone, raffineria, tarantella, Pitagora, Archita, Aldo Moro, Magna Grecia, acciaierie, Puglia, Salento, trulli, tacco, orecchiette
+Foggia: Zeman, Tavoliere, grano, Renzo Arbore, Zemanlandia, Padre Pio, Gargano, Federico II, Signori, Baiano, Giordano, Pio e Amedeo, Rambaudi, grano duro, bombardamenti, Ralph De Palma, De Zerbi, Puglia, Salento, trulli, tacco, orecchiette
+Brindisi: brindare, via Appia, Grecia, colonne, Al Bano, basket, Virgilio, Romani, aereo, capitale d'Italia, Flavia Pennetta, traghetto, carbone, carciofo, Cellino, marinaio, Puglia, Salento, trulli, tacco, orecchiette ~ porto
+Barletta: disfida, Pietro Mennea, Ettore Fieramosca, Eraclio, provincia a tre, De Nittis, Annibale, francesi, Canne, Lino Banfi, colosso, tredici, Andria, scarpe, Mennea, Puglia, Salento, trulli, tacco, orecchiette ~ castello, spiaggia
+Reggio Calabria: Bronzi di Riace, stretto, bergamotto, Versace, fata morgana, lungomare, Messina, Loredana Bertè, Mia Martini, Mazzarri, Amoruso, gelato, Pirlo, basket, Calabria, peperoncino, nduja, Sila, punta dello stivale
+Cosenza: Alarico, tesoro, Busento, Brunori Sas, Sila, liquirizia, Lupi, Rodotà, Visigoti, Telesio, Marulla, fusilli, Rendano, confluenza, cuddruriaddru, Calabria, peperoncino, nduja, punta dello stivale
+Catanzaro: Mimmo Rotella, morzello, vento, ponte, Palanca, seta, tre colli, funicolare, Jovanotti, Magna Graecia, Vivarini, Occhiuto, Calabria, peperoncino, nduja, Sila, punta dello stivale
+Crotone: Pitagora, Milone, Capo Colonna, squali, Nicola, Magna Grecia, Rino Gaetano, Teorema, Simy, liceo, Vrenna, tavola pitagorica, Cutro, Dino Bidone, Calabria, peperoncino, nduja, Sila, punta dello stivale
+Vibo Valentia: Tropea, cipolla, nduja, tonno, Callipo, Pizzo, tartufo gelato, Murat, volley, Lamezia, Nardodipace, Capo Vaticano, amaro del capo, sardella, Raf Vallone, Natuzza, Calabria, peperoncino, Sila, punta dello stivale
+Potenza: scale mobili, Lucania, freddo, Papaleo, terremoto 1980, petrolio, Orazio, Arisa, Pino Mango, Vulcano, San Gerardo, gradinate, peperoni cruschi, Basilicata, Rocco Papaleo, peperone crusco, calanchi ~ montagna
+Matera: Mel Gibson, James Bond, Imma Tataranni, pane, Capitale della Cultura 2019, grotta, presepe, Passion, Carlo Levi, Pasolini, Daniel Craig, chiese rupestri, De Gasperi, Wonder Woman, Vanessa Scalera, vergogna nazionale, Cristo si è fermato a Eboli, Basilicata, Lucania, Rocco Papaleo, peperone crusco, calanchi
+Palermo|Palermo|Palerme|Palermo: Falcone e Borsellino, arancina, Vucciria, Ballarò, Teatro Massimo, Il Gattopardo, Mondello, rosanero, Cavani, Franco e Ciccio, Pif, pane e milza, Dybala, Garibaldi, Cagliostro, Totò Schillaci, Mattarella, Roberto Alajmo, cassata, Letizia Battaglia, Santa Rosalia, Pino Puglisi, Emma Dante, Sicilia, cannolo, mafia, granita, agrumi
+Catania|Catania|Catane|Catania: Etna, elefante, arancino, Bellini, Sant'Agata, Carmen Consoli, pescheria, Verga, Simeone, Zenga, Franco Battiato, Vaccarella, Fiorello, seltz, Baudo, Papu Gómez, Mascara, pietra lavica, La Plaia, Federico De Roberto, Sicilia, cannolo, mafia, granita, agrumi
+Messina|Messina|Messine|Mesina: stretto, ponte, terremoto 1908, Colapesce, Nibali, pesce spada, traghetto, Garibaldi, Antonello, Shakespeare, Protti, Beatrice, Maria Grazia Cucinotta, pitoni, Fata Morgana, focaccia, traghettatori, Sicilia, cannolo, mafia, granita, agrumi
+Siracusa|Syracuse|Syracuse|Siracusa: Archimede, teatro greco, Ortigia, orecchio di Dionisio, papiro, Aretusa, santa Lucia, Platone, Caravaggio, Fiorello, Malena, specchi, assedio, ninfa, Elio Vittorini, Magna Grecia, Euripide, Indiana Jones, Sicilia, cannolo, mafia, granita, agrumi
+Trapani: saline, couscous, Egadi, tonno, vento, Erice, pesto, mulini, Garibaldi, corallo, Renzo Arbore, San Vito lo Capo, pizza rianata, Marsala, Pantelleria, Sicilia, cannolo, mafia, granita, agrumi
+Agrigento: Valle dei Templi, Pirandello, Camilleri, mandorlo, Scala dei Turchi, Capitale della Cultura 2025, Concordia, Vigata, Empedocle, Kolymbethra, Akragas, Lampedusa, Porto Empedocle, Sciascia, zolfo, vento, Sicilia, cannolo, mafia, granita, agrumi
+Ragusa: Montalbano, barocco, Ibla, cioccolato di Modica, caciocavallo, scaccia, ponti, Luca Zingaretti, Vincenzo Rabito, Gesualdo Bufalino, carrubo, Punta Secca, San Giorgio, Sicilia, cannolo, mafia, granita, agrumi
+Caltanissetta: torrone, zolfo, miniera, vare, amaro, centro, nissena, Averna, Leonardo, Settimana Santa, antenna, Falcone, Sciascia, cuddrireddra, Sicilia, cannolo, mafia, granita, agrumi
+Enna: più alta, castello di Lombardia, Proserpina, Pergusa, ombelico, incappucciati, autodromo, Piazza Armerina, Kore, Cerere, fascismo, Federico II, freddo, mosaici, Sicilia, cannolo, mafia, granita, agrumi ~ nebbia
+Cagliari|Cagliari|Cagliari|Cagliari: Gigi Riva, bastione, fregola, fenicotteri, Sant'Efisio, Barella, Zola, tre medaglie, Marco Carta, Nora, malloreddus, Tuvixeddu, sella del diavolo, Emilio Lussu, Conti, Benito Urgu, Sardegna, nuraghe, pecorino, mirto, pecora
+Sassari: Cavalcata, Berlinguer, Cossiga, lumache, Dinamo, candelieri, Segni, Elisabetta Canalis, fave, Mario Segni, Stintino, basket, zimino, Pozzecco, Maria Carta, Sardegna, nuraghe, pecorino, mirto, pecora
+Nuoro: Grazia Deledda, Barbagia, Redentore, Salvatore Satta, Gramsci, maschere, banditi, Costantino Nivola, Premio Nobel, Orgosolo, seadas, Canne al vento, Mamuthones, pane carasau, Marcello Fois, Sardegna, nuraghe, pecorino, mirto, pecora
+Oristano: Sartiglia, bottarga, Eleonora d'Arborea, vernaccia, stagni, Tharros, Carta de Logu, muggine, giganti di Mont'e Prama, Cabras, Orro, Sinis, giostra, Arborea, fenicotteri, Gigi Riva, Sardegna, nuraghe, pecorino, mirto, pecora
+Assisi: San Francesco, Giotto, basilica, santa Chiara, frate, terremoto 1997, pellegrino, pace, Zeffirelli, cantico delle creature, Bartali, stigmate, presepe, marcia, Cimabue, lupo, Carlo Acutis, povertà, Umbria, cuore verde, tartufo, Medioevo ~ colline
+Urbino: Raffaello, Federico da Montefeltro, Palazzo Ducale, Rinascimento, naso, città ideale, Piero della Francesca, Carlo Bo, Bramante, Paolo Volponi, Laurana, cresce sfogliate, Marche, aquiloni, dama con unicorno, duca, Baldassarre Castiglione, Rossini, Giovanni Pascoli, Adriatico, olive ascolane, verdicchio ~ colline, università
+Riccione: Thegiornalisti, viale Ceccarini, discoteca, Aquafan, adolescente, Mussolini, Samuele Bersani, Cocoricò, Tommaso Paradiso, Cartoon Club, delfino, Villa des Vergers, Emilia-Romagna, lambrusco, Pianura Padana, piadina ~ nebbia, spiaggia
+Sorrento: limone, limoncello, Lucio Dalla, Torna a, sirena, noce, costiera, gnocchi, Caruso, Torquato Tasso, Pavarotti, intarsio, Ibsen, Capri, inglesi, Vesuvio, De Curtis, Julia Roberts, Immobile, Campania, mozzarella, ragù ~ caffè
+Positano: costiera, case colorate, moda, scale, limone, Instagram, vip, John Steinbeck, Zeffirelli, sandali, Only You, Nureyev, Amalfi, Under the Tuscan Sun, sentiero degli dei, Massine, influencer, Campania, mozzarella, ragù ~ caffè, spiaggia
+Taormina: teatro greco, Etna, G7, The White Lotus, Isola Bella, granita, festival del cinema, Nastri d'argento, Goethe, D. H. Lawrence, Woody Allen, Il padrino, Greta Garbo, Trump, funivia, Jennifer Coolidge, Naxos, Sicilia, cannolo, mafia, agrumi
+Portofino: vip, yacht, piazzetta, Dolce Vita, Dolce e Gabbana, Berlusconi, caro, Rex Harrison, Ferrari, promontorio, Frederick Forsyth, Elizabeth Taylor, Camogli, faro, delfini, Fred Buscaglione, Richard Burton, Liguria, focaccia, avaro, Riviera, scogli
+Alghero: catalano, corallo, aragosta, Grotte di Nettuno, bastioni, Ryanair, Barcellona, Capo Caccia, Catalogna, cannonau, Riviera del Corallo, Sella & Mosca, paella, fertilia, Sardegna, nuraghe, pecorino, mirto, pecora ~ spiaggia, aeroporto
+Gallipoli: discoteca, Salento, gambero viola, Ferragosto, adolescente, città bella, Mel Gibson, Dardanelli, Samsara, Sangiorgi, Churchill, Boomdabash, olio lampante, Punta della Suina, Emma Marrone, scapece, Puglia, trulli, tacco, orecchiette ~ castello, spiaggia
 #en
-London @c @eng: Big Ben, Thames, tea, King, Sherlock Holmes, red bus, Harry Potter, Tube
-Birmingham @c @eng: Peaky Blinders, Black Sabbath, canals, Bullring, Cadbury, Brummie, Aston Villa
-Manchester @c @eng: Oasis, United, City, rain, Coronation Street, bee, Haçienda, cotton
-Liverpool @c @eng: Beatles, Anfield, Scouse, Mersey, Cilla Black, docks, Cavern Club
-Leeds @c @eng: Yorkshire, Kaiser Chiefs, Harvey Nichols, Elland Road, festival, Marks & Spencer, university
-Sheffield @c @eng: steel, The Full Monty, Arctic Monkeys, snooker, Pulp, cutlery, hills
-Bristol @c @eng: Banksy, suspension bridge, Massive Attack, hot air balloons, Wallace and Gromit, Brunel, cider
-Newcastle @c @eng: Geordie, brown ale, Tyne Bridge, Ant and Dec, Shearer, Angel of the North, Greggs
-Oxford @c @eng: university, Inspector Morse, dreaming spires, Tolkien, dictionary, Bullingdon Club, Radcliffe Camera
-Cambridge @c @eng: university, punting, Newton, Stephen Hawking, Footlights, boat race, King's College
-York @c @eng: Vikings, Minster, Shambles, duke, Terry's Chocolate Orange, city walls, ghosts
-Bath @c @eng: Romans, Jane Austen, spa, Bridgerton, Royal Crescent, tub, honey-coloured stone
-Canterbury @c @eng: archbishop, Chaucer, cathedral, Thomas Becket, pilgrims, Kent, tales
-Durham @c @eng: cathedral, miners, Harry Potter, castle, university, gala, Billy Elliot
-Winchester @c @eng: cathedral, King Alfred, Round Table, rifle, public school, Hampshire, watermeadows
-Salisbury @c @eng: spire, Stonehenge, Novichok, steak, Magna Carta, Plain, clock
-Glasgow @c @sco: Celtic, Rangers, Billy Connolly, Clyde, traffic cone, Taggart, shipbuilding
-Edinburgh @c @sco: Fringe, castle, Trainspotting, Hogmanay, Arthur's Seat, J.K. Rowling, Greyfriars Bobby
-Aberdeen @c @sco: oil, granite, North Sea, Annie Lennox, Ferguson, Angus, grey
-Dundee @c @sco: cake, Beano, jute, jam, journalism, V&A, penguins
-Inverness @c @sco: Loch Ness, Highlands, Macbeth, Culloden, monster, Outlander, northern
-Cardiff @c @wal: Doctor Who, Millennium Stadium, Shirley Bassey, Gavin and Stacey, bay, capital, Gareth Bale
-Swansea @c @wal: Dylan Thomas, Mumbles, Catherine Zeta-Jones, Gower, swan, cockles, Twin Town
-Newport @c @wal: Transporter Bridge, Goldie Lookin Chain, Ryder Cup, steel, Severn, Chartists, isle
-Bangor @c @wal: day trip, university, pier, Menai, Snowdonia, Fiddler's Dram, small
-Belfast @c @ire: Titanic, Troubles, George Best, murals, Kenneth Branagh, peace walls, Van Morrison
-Londonderry @c @ire: Derry Girls, Bloody Sunday, name dispute, walls, Undertones, Halloween, Foyle
-Dublin @c @ire: Guinness, U2, James Joyce, Temple Bar, Liffey, Molly Malone, Trinity College
-Galway @c @ire: Ed Sheeran, oysters, buskers, ring, Atlantic, races, hooker boat
-Brighton @c @eng: pier, Pride, rocks, The Lanes, Royal Pavilion, Fatboy Slim, seagulls
-Blackpool @c @eng: tower, illuminations, Strictly, stick of rock, donkeys, Pleasure Beach, stag do
-Bournemouth @c @eng: beach, pensioners, language schools, Beryl bikes, pier, cherries, Tolkien's grave
-Margate @c @eng: Tracey Emin, Turner, Dreamland, Only Fools and Horses, Chas & Dave, seaside, Kent
-Scarborough @c @eng: fair, Simon & Garfunkel, Anne Brontë, castle, Yorkshire, seaside, Alan Ayckbourn
-Nottingham @c @eng: Robin Hood, sheriff, lace, Torvill and Dean, Boots, Brian Clough, caves
-Leicester @c @eng: Richard III, car park, foxes, crisps, Diwali, Vardy, Red Leicester
-Coventry @c @eng: Lady Godiva, Blitz, cathedral, The Specials, City of Culture, ring road, cars
-Derby @c @eng: Rolls-Royce, horse race, ram, hat, trains, Lara Croft, porcelain
-Stoke-on-Trent @c @eng: pottery, Robbie Williams, oatcakes, Slash, Wedgwood, six towns, darts
-Wolverhampton @c @eng: wolf, Slade, Black Country, Billy Wright, orange, Goldie, locks
-Southampton @c @eng: Titanic, cruise ships, Craig David, Le Tissier, saints, docks, Spitfire
-Portsmouth @c @eng: HMS Victory, navy, Dickens, Spinnaker Tower, Mary Rose, Pompey, ferry
-Plymouth @c @eng: Mayflower, gin, Francis Drake, navy, Hoe, Devon, Tom Daley
-Exeter @c @eng: cathedral, rugby, Devon, university, Harry Potter author, cream tea, Chiefs
-Norwich @c @eng: Alan Partridge, Delia Smith, mustard, canary, Norfolk, cathedral, Stephen Fry
-Ipswich @c @eng: Ed Sheeran, tractor boys, Suffolk, Bobby Robson, port, Alf Ramsey, East Anglia
-@eng: England, pub, rain, fish and chips, train, football club, high street, chippy
-@sco: Scotland, kilt, whisky, bagpipes, haggis, cold, Irn-Bru, William Wallace
-@wal: Wales, dragon, rugby, sheep, rain, leek, choir, Tom Jones
-@ire: Ireland, pub, shamrock, rain, St Patrick, green, potato, fiddle
+London: Big Ben, Thames, tea, King, Sherlock Holmes, red bus, Harry Potter, Tube ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Birmingham: Peaky Blinders, Black Sabbath, canals, Bullring, Cadbury, Brummie, Aston Villa ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Manchester: Oasis, United, City, rain, Coronation Street, bee, Haçienda, cotton ~ England, pub, fish and chips, train, football club, high street, chippy
+Liverpool: Beatles, Anfield, Scouse, Mersey, Cilla Black, docks, Cavern Club ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Leeds: Yorkshire, Kaiser Chiefs, Harvey Nichols, Elland Road, festival, Marks & Spencer, university ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Sheffield: steel, The Full Monty, Arctic Monkeys, snooker, Pulp, cutlery, hills ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Bristol: Banksy, suspension bridge, Massive Attack, hot air balloons, Wallace and Gromit, Brunel, cider ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Newcastle: Geordie, brown ale, Tyne Bridge, Ant and Dec, Shearer, Angel of the North, Greggs ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Oxford: university, Inspector Morse, dreaming spires, Tolkien, dictionary, Bullingdon Club, Radcliffe Camera ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Cambridge: university, punting, Newton, Stephen Hawking, Footlights, boat race, King's College ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+York: Vikings, Minster, Shambles, duke, Terry's Chocolate Orange, city walls, ghosts ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Bath: Romans, Jane Austen, spa, Bridgerton, Royal Crescent, tub, honey-coloured stone ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Canterbury: archbishop, Chaucer, cathedral, Thomas Becket, pilgrims, Kent, tales ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Durham: cathedral, miners, Harry Potter, castle, university, gala, Billy Elliot ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Winchester: cathedral, King Alfred, Round Table, rifle, public school, Hampshire, watermeadows ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Salisbury: spire, Stonehenge, Novichok, steak, Magna Carta, Plain, clock ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Glasgow: Celtic, Rangers, Billy Connolly, Clyde, traffic cone, Taggart, shipbuilding, Scotland, kilt, whisky, bagpipes, haggis ~ Irn-Bru, William Wallace, cold
+Edinburgh: Fringe, castle, Trainspotting, Hogmanay, Arthur's Seat, J.K. Rowling, Greyfriars Bobby, Scotland, kilt, whisky, bagpipes, haggis ~ Irn-Bru, William Wallace, cold
+Aberdeen: oil, granite, North Sea, Annie Lennox, Ferguson, Angus, grey, Scotland, kilt, whisky, bagpipes, haggis ~ Irn-Bru, William Wallace, cold
+Dundee: cake, Beano, jute, jam, journalism, V&A, penguins, Scotland, kilt, whisky, bagpipes, haggis ~ Irn-Bru, William Wallace, cold
+Inverness: Loch Ness, Highlands, Macbeth, Culloden, monster, Outlander, northern, Scotland, kilt, whisky, bagpipes, haggis ~ Irn-Bru, William Wallace, cold
+Cardiff: Doctor Who, Millennium Stadium, Shirley Bassey, Gavin and Stacey, bay, capital, Gareth Bale, Wales, dragon, rugby, sheep, leek ~ choir, Tom Jones, rain
+Swansea: Dylan Thomas, Mumbles, Catherine Zeta-Jones, Gower, swan, cockles, Twin Town, Wales, dragon, rugby, sheep, leek ~ choir, Tom Jones, rain
+Newport: Transporter Bridge, Goldie Lookin Chain, Ryder Cup, steel, Severn, Chartists, isle, Wales, dragon, rugby, sheep, leek ~ choir, Tom Jones, rain
+Bangor: day trip, university, pier, Menai, Snowdonia, Fiddler's Dram, small, Wales, dragon, rugby, sheep, leek ~ choir, Tom Jones, rain
+Belfast: Titanic, Troubles, George Best, murals, Kenneth Branagh, peace walls, Van Morrison, Ireland, shamrock, St Patrick, green, potato ~ fiddle, pub, rain
+Londonderry: Derry Girls, Bloody Sunday, name dispute, walls, Undertones, Halloween, Foyle, Ireland, shamrock, St Patrick, green, potato ~ fiddle, pub, rain
+Dublin: Guinness, U2, James Joyce, Temple Bar, Liffey, Molly Malone, Trinity College, Ireland, shamrock, St Patrick, green, potato ~ fiddle, pub, rain
+Galway: Ed Sheeran, oysters, buskers, ring, Atlantic, races, hooker boat, Ireland, shamrock, St Patrick, green, potato ~ fiddle, pub, rain
+Brighton: pier, Pride, rocks, The Lanes, Royal Pavilion, Fatboy Slim, seagulls ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Blackpool: tower, illuminations, Strictly, stick of rock, donkeys, Pleasure Beach, stag do ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Bournemouth: beach, pensioners, language schools, Beryl bikes, pier, cherries, Tolkien's grave ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Margate: Tracey Emin, Turner, Dreamland, Only Fools and Horses, Chas & Dave, seaside, Kent ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Scarborough: fair, Simon & Garfunkel, Anne Brontë, castle, Yorkshire, seaside, Alan Ayckbourn ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Nottingham: Robin Hood, sheriff, lace, Torvill and Dean, Boots, Brian Clough, caves ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Leicester: Richard III, car park, foxes, crisps, Diwali, Vardy, Red Leicester ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Coventry: Lady Godiva, Blitz, cathedral, The Specials, City of Culture, ring road, cars ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Derby: Rolls-Royce, horse race, ram, hat, trains, Lara Croft, porcelain ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Stoke-on-Trent: pottery, Robbie Williams, oatcakes, Slash, Wedgwood, six towns, darts ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Wolverhampton: wolf, Slade, Black Country, Billy Wright, orange, Goldie, locks ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Southampton: Titanic, cruise ships, Craig David, Le Tissier, saints, docks, Spitfire ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Portsmouth: HMS Victory, navy, Dickens, Spinnaker Tower, Mary Rose, Pompey, ferry ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Plymouth: Mayflower, gin, Francis Drake, navy, Hoe, Devon, Tom Daley ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Exeter: cathedral, rugby, Devon, university, Harry Potter author, cream tea, Chiefs ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Norwich: Alan Partridge, Delia Smith, mustard, canary, Norfolk, cathedral, Stephen Fry ~ England, pub, rain, fish and chips, train, football club, high street, chippy
+Ipswich: Ed Sheeran, tractor boys, Suffolk, Bobby Robson, port, Alf Ramsey, East Anglia ~ England, pub, rain, fish and chips, train, football club, high street, chippy
 #fr
-Paris @c @idf: tour Eiffel, Louvre, amour, Notre-Dame, métro, Montmartre, Seine, Mbappé
-Versailles @c @idf: château, Louis XIV, jardins, traité, Marie-Antoinette, galerie des Glaces, Phoenix, bourgeois
-Créteil @c @idf: lac, préfecture, choux, université, Val-de-Marne, handball, hôpital
-Nanterre @c @idf: université, mai 68, La Défense, basket, Paris La Défense Arena, Hauts-de-Seine, préfecture
-Saint-Denis @c @idf: Stade de France, basilique, rois, NTM, tombeaux, Grand Corps Malade, 1998
-Marseille @c @pro: OM, bouillabaisse, Vieux-Port, savon, Jul, Bonne Mère, calanques, Plus belle la vie
-Toulon @c @pro: marine, rugby, rade, Raimu, porte-avions, Mayol, Var
-Nice @c @pro: promenade des Anglais, salade, socca, carnaval, Côte d'Azur, galets, aéroport
-Aix-en-Provence @c @pro: Cézanne, cours Mirabeau, calisson, fontaines, étudiants, Sainte-Victoire, festival
-Avignon @c @pro: pont, papes, théâtre, festival, on y danse, Rhône, remparts
-Cannes @c @pro: festival, tapis rouge, palme d'or, Croisette, yacht, stars, La Cité de la peur
-Lyon @c @rha: bouchon, Fête des Lumières, Bocuse, traboules, OL, Guignol, frères Lumière, quenelle
-Grenoble @c @rha: JO 1968, Stendhal, noix, bulles, téléphérique, Vercors, Chartreuse
-Saint-Étienne @c @rha: verts, Manufrance, design, mine, Lavilliers, Chaudron, Forez
-Annecy @c @rha: lac, Venise des Alpes, animation, pont des Amours, reblochon, vélo, vieille ville
-Chambéry @c @rha: éléphants, ducs de Savoie, Rousseau, handball, Opinel, truffes, Bauges
-Valence @c @rha: suisse (biscuit), Drôme, Anne-Sophie Pic, porte du Midi, autoroute du soleil, abricots, Rhône
-Bordeaux @c @sou: vin, canelé, Juppé, miroir d'eau, Garonne, Zidane, dune du Pilat
-Toulouse @c @sou: ville rose, Airbus, Nougaro, cassoulet, violette, rugby, Bigflo et Oli, Capitole
-Montpellier @c @sou: étudiants, Comédie, médecine, tramway, Nicollin, écusson, plage
-Perpignan @c @sou: Dalí, gare, catalan, rugby, tramontane, USAP, sang et or
-Nîmes @c @sou: arènes, denim, feria, crocodile, Romains, Maison carrée, corrida
-Biarritz @c @sou: surf, Basque, Napoléon III, casino, golf, thalasso, rugby
-Pau @c @sou: Henri IV, Béarn, Bayrou, Pyrénées, basket, funiculaire, jurançon
-Nantes @c @bre: éléphant, petit Lu, Jules Verne, ducs, Zadig, Barbara, canari, machines de l'île
-Rennes @c @bre: Transmusicales, galette-saucisse, rue de la Soif, Étienne Daho, parlement, étudiants, métro
-Brest @c @bre: tonnerre, Miossec, Prévert, rade, marine, téléphérique, bombardements
-Saint-Malo @c @bre: corsaires, Surcouf, remparts, Étonnants Voyageurs, marée, Chateaubriand, Route du Rhum
-Quimper @c @bre: faïence, bols à prénom, cathédrale penchée, Cornouaille, Max Jacob, Finistère, crêpe dentelle
-Lorient @c @bre: festival interceltique, sous-marins, merlus, Compagnie des Indes, pêche, Tabarly, Gourcuff
-Lille @c @nor: braderie, moules-frites, Martine Aubry, Eurostar, LOSC, ch'ti, De Gaulle, vieux
-Amiens @c @nor: cathédrale, Macron, hortillonnages, Jules Verne, Somme, Ruffin, Whirlpool
-Calais @c @nor: bourgeois, Rodin, tunnel, migrants, dentelle, ferry, dragon
-Dunkerque @c @nor: Christopher Nolan, carnaval, harengs, port, 1940, Jean Bart, plage
-Roubaix @c @nor: pavés, vélo, piscine, textile, vélodrome, Desplechin, La Redoute
-Arras @c @nor: Robespierre, beffroi, places flamandes, Main Square, Vauban, tunnels, andouillette
-Strasbourg @c @gre: marché de Noël, cigogne, cathédrale, Parlement européen, choucroute, Petite France, Marseillaise
-Metz @c @gre: Pompidou, quiche, Moselle, Graoully, mirabelle, gare allemande, Platini
-Nancy @c @gre: Stanislas, bergamote, Art nouveau, macarons, Platini, Lorraine, Gallé
-Colmar @c @gre: petite Venise, colombages, Bartholdi, retable, vin, cigogne, Hansi
-Mulhouse @c @gre: automobiles, trains, textile, zoo, Bugatti, Suisse, industrie
-Besançon @c @gre: citadelle, Victor Hugo, montre, Vauban, frères Lumière, Doubs, Lip
-Dijon @c @gre: moutarde, Bourgogne, chouette, pain d'épices, kir, ducs, tuiles
-Rouen @c @nrm: Jeanne d'Arc, Monet, cathédrale, bûcher, Gros-Horloge, Flaubert, Armada
-Le Havre @c @nrm: Édouard Philippe, béton, Perret, port, Aki Kaurismäki, Monet, conteneurs
-Caen @c @nrm: Mémorial, Guillaume le Conquérant, tripes, Orelsan, abbayes, débarquement, Malherbe
-Deauville @c @nrm: planches, festival américain, casino, chevaux, Parisiens, parasols, Un homme et une femme
-Cherbourg @c @nrm: parapluies, Catherine Deneuve, sous-marins, Cité de la Mer, ferry, nucléaire, Jacques Demy
-Tours @c @cen: saint Martin, plumeau, Loire, rillettes, Balzac, accent parfait, TGV
-Orléans @c @cen: Jeanne d'Arc, pucelle, Loire, vinaigre, La Nouvelle, duc, 1429
-Limoges @c @cen: porcelaine, limoger, basket, gare, vache, Renoir, émaux
-Poitiers @c @cen: Charles Martel, Futuroscope, 732, Aliénor, étudiants, Notre-Dame la Grande, Ségolène Royal
-La Rochelle @c @cen: Francofolies, tours, île de Ré, rugby, Richelieu, Fort Boyard, voile
-Angers @c @cen: Apocalypse, Cointreau, roi René, château, douceur, tapisserie, fouées
-Le Mans @c @cen: 24 heures, rillettes, circuit, Steve McQueen, Plantagenêt, sarthois, Ferrari
-Ajaccio @c @cor: Napoléon, Tino Rossi, Sanguinaires, Bonaparte, aéroport, préfet, golfe
-Bastia @c @cor: Furiani, port, Terra Nova, ferry, Cap Corse, rivalité, place Saint-Nicolas
-Porto-Vecchio @c @cor: Palombaggia, plage, sel, vedettes, Santa Giulia, paillotes, yacht
-Calvi @c @cor: Légion étrangère, citadelle, Christophe Colomb, On the Rocks, Balagne, plage, Jacques Higelin
-@idf: Île-de-France, RER, banlieue, embouteillages, Paris, métro, stress
-@pro: Provence, soleil, pastis, cigale, accent, pétanque, mistral, lavande
-@rha: Rhône-Alpes, montagne, ski, fromage, fondue, Alpes, rivière, raclette
-@sou: Sud-Ouest, soleil, canard, accent, rugby, pain au chocolat, vacances, pin
-@bre: Bretagne, crêpe, pluie, cidre, océan, beurre salé, phare, marinière
-@nor: Nord, bière, frites, pluie, brique, maroilles, beffroi, Bienvenue chez les Ch'tis
-@gre: Est, froid, bière, Allemagne, frontière, neige, mirabelle, colombages
-@nrm: Normandie, camembert, pluie, pommier, calvados, vaches, débarquement, falaise
-@cen: Loire, châteaux, plaine, train, campagne, rivière, vin, pierre blanche
-@cor: Corse, île, Astérix, mer, charcuterie, sieste, maquis, polyphonie
+Paris: tour Eiffel, Louvre, amour, Notre-Dame, métro, Montmartre, Seine, Mbappé, Île-de-France, RER, banlieue, embouteillages, Paris ~ stress
+Versailles: château, Louis XIV, jardins, traité, Marie-Antoinette, galerie des Glaces, Phoenix, bourgeois, Île-de-France, RER, banlieue, embouteillages, Paris ~ métro, stress
+Créteil: lac, préfecture, choux, université, Val-de-Marne, handball, hôpital, Île-de-France, RER, banlieue, embouteillages, Paris ~ métro, stress
+Nanterre: université, mai 68, La Défense, basket, Paris La Défense Arena, Hauts-de-Seine, préfecture, Île-de-France, RER, banlieue, embouteillages, Paris ~ métro, stress
+Saint-Denis: Stade de France, basilique, rois, NTM, tombeaux, Grand Corps Malade, 1998, Île-de-France, RER, banlieue, embouteillages, Paris ~ métro, stress
+Marseille: OM, bouillabaisse, Vieux-Port, savon, Jul, Bonne Mère, calanques, Plus belle la vie, Provence, pastis, cigale, accent, pétanque ~ mistral, lavande, soleil
+Toulon: marine, rugby, rade, Raimu, porte-avions, Mayol, Var, Provence, pastis, cigale, accent, pétanque ~ mistral, lavande, soleil
+Nice: promenade des Anglais, salade, socca, carnaval, Côte d'Azur, galets, aéroport, Provence, pastis, cigale, accent, pétanque ~ mistral, lavande, soleil
+Aix-en-Provence: Cézanne, cours Mirabeau, calisson, fontaines, étudiants, Sainte-Victoire, festival, Provence, pastis, cigale, accent, pétanque ~ mistral, lavande, soleil
+Avignon: pont, papes, théâtre, festival, on y danse, Rhône, remparts, Provence, pastis, cigale, accent, pétanque ~ mistral, lavande, soleil
+Cannes: festival, tapis rouge, palme d'or, Croisette, yacht, stars, La Cité de la peur, Provence, pastis, cigale, accent, pétanque ~ mistral, lavande, soleil
+Lyon: bouchon, Fête des Lumières, Bocuse, traboules, OL, Guignol, frères Lumière, quenelle, Rhône-Alpes, montagne, ski, fromage, fondue ~ Alpes, raclette, rivière
+Grenoble: JO 1968, Stendhal, noix, bulles, téléphérique, Vercors, Chartreuse, Rhône-Alpes, montagne, ski, fromage, fondue ~ Alpes, raclette, rivière
+Saint-Étienne: verts, Manufrance, design, mine, Lavilliers, Chaudron, Forez, Rhône-Alpes, montagne, ski, fromage, fondue ~ Alpes, raclette, rivière
+Annecy: lac, Venise des Alpes, animation, pont des Amours, reblochon, vélo, vieille ville, Rhône-Alpes, montagne, ski, fromage, fondue ~ Alpes, raclette, rivière
+Chambéry: éléphants, ducs de Savoie, Rousseau, handball, Opinel, truffes, Bauges, Rhône-Alpes, montagne, ski, fromage, fondue ~ Alpes, raclette, rivière
+Valence: suisse (biscuit), Drôme, Anne-Sophie Pic, porte du Midi, autoroute du soleil, abricots, Rhône, Rhône-Alpes, montagne, ski, fromage, fondue ~ Alpes, raclette, rivière
+Bordeaux: vin, canelé, Juppé, miroir d'eau, Garonne, Zidane, dune du Pilat, Sud-Ouest, canard, accent, rugby, pain au chocolat ~ vacances, pin, soleil
+Toulouse: ville rose, Airbus, Nougaro, cassoulet, violette, rugby, Bigflo et Oli, Capitole, Sud-Ouest, canard, accent, pain au chocolat ~ vacances, pin, soleil
+Montpellier: étudiants, Comédie, médecine, tramway, Nicollin, écusson, plage, Sud-Ouest, canard, accent, rugby, pain au chocolat ~ vacances, pin, soleil
+Perpignan: Dalí, gare, catalan, rugby, tramontane, USAP, sang et or, Sud-Ouest, canard, accent, pain au chocolat ~ vacances, pin, soleil
+Nîmes: arènes, denim, feria, crocodile, Romains, Maison carrée, corrida, Sud-Ouest, canard, accent, rugby, pain au chocolat ~ vacances, pin, soleil
+Biarritz: surf, Basque, Napoléon III, casino, golf, thalasso, rugby, Sud-Ouest, canard, accent, pain au chocolat ~ vacances, pin, soleil
+Pau: Henri IV, Béarn, Bayrou, Pyrénées, basket, funiculaire, jurançon, Sud-Ouest, canard, accent, rugby, pain au chocolat ~ vacances, pin, soleil
+Nantes: éléphant, petit Lu, Jules Verne, ducs, Zadig, Barbara, canari, machines de l'île, Bretagne, crêpe, cidre, océan, beurre salé ~ phare, marinière, pluie
+Rennes: Transmusicales, galette-saucisse, rue de la Soif, Étienne Daho, parlement, étudiants, métro, Bretagne, crêpe, cidre, océan, beurre salé ~ phare, marinière, pluie
+Brest: tonnerre, Miossec, Prévert, rade, marine, téléphérique, bombardements, Bretagne, crêpe, cidre, océan, beurre salé ~ phare, marinière, pluie
+Saint-Malo: corsaires, Surcouf, remparts, Étonnants Voyageurs, marée, Chateaubriand, Route du Rhum, Bretagne, crêpe, cidre, océan, beurre salé ~ phare, marinière, pluie
+Quimper: faïence, bols à prénom, cathédrale penchée, Cornouaille, Max Jacob, Finistère, crêpe dentelle, Bretagne, crêpe, cidre, océan, beurre salé ~ phare, marinière, pluie
+Lorient: festival interceltique, sous-marins, merlus, Compagnie des Indes, pêche, Tabarly, Gourcuff, Bretagne, crêpe, cidre, océan, beurre salé ~ phare, marinière, pluie
+Lille: braderie, moules-frites, Martine Aubry, Eurostar, LOSC, ch'ti, De Gaulle, vieux, frites, brique, maroilles, beffroi, Bienvenue chez les Ch'tis ~ Nord, bière, pluie
+Amiens: cathédrale, Macron, hortillonnages, Jules Verne, Somme, Ruffin, Whirlpool, frites, brique, maroilles, beffroi, Bienvenue chez les Ch'tis ~ Nord, bière, pluie
+Calais: bourgeois, Rodin, tunnel, migrants, dentelle, ferry, dragon, frites, brique, maroilles, beffroi, Bienvenue chez les Ch'tis ~ Nord, bière, pluie
+Dunkerque: Christopher Nolan, carnaval, harengs, port, 1940, Jean Bart, plage, frites, brique, maroilles, beffroi, Bienvenue chez les Ch'tis ~ Nord, bière, pluie
+Roubaix: pavés, vélo, piscine, textile, vélodrome, Desplechin, La Redoute, frites, brique, maroilles, beffroi, Bienvenue chez les Ch'tis ~ Nord, bière, pluie
+Arras: Robespierre, beffroi, places flamandes, Main Square, Vauban, tunnels, andouillette, frites, brique, maroilles, Bienvenue chez les Ch'tis ~ Nord, bière, pluie
+Strasbourg: marché de Noël, cigogne, cathédrale, Parlement européen, choucroute, Petite France, Marseillaise, Allemagne, frontière, neige, mirabelle ~ Est, colombages, froid, bière
+Metz: Pompidou, quiche, Moselle, Graoully, mirabelle, gare allemande, Platini, Est, Allemagne, frontière, neige ~ colombages, froid, bière
+Nancy: Stanislas, bergamote, Art nouveau, macarons, Platini, Lorraine, Gallé, Allemagne, frontière, neige, mirabelle ~ Est, colombages, froid, bière
+Colmar: petite Venise, colombages, Bartholdi, retable, vin, cigogne, Hansi, Allemagne, frontière, neige, mirabelle ~ Est, froid, bière
+Mulhouse: automobiles, trains, textile, zoo, Bugatti, Suisse, industrie, Allemagne, frontière, neige, mirabelle ~ Est, colombages, froid, bière
+Besançon: citadelle, Victor Hugo, montre, Vauban, frères Lumière, Doubs, Lip, Allemagne, frontière, neige, mirabelle ~ Est, colombages, froid, bière
+Dijon: moutarde, Bourgogne, chouette, pain d'épices, kir, ducs, tuiles, Allemagne, frontière, neige, mirabelle ~ Est, colombages, froid, bière
+Rouen: Jeanne d'Arc, Monet, cathédrale, bûcher, Gros-Horloge, Flaubert, Armada, Normandie, camembert, pommier, calvados, vaches ~ débarquement, falaise, pluie
+Le Havre: Édouard Philippe, béton, Perret, port, Aki Kaurismäki, Monet, conteneurs, Normandie, camembert, pommier, calvados, vaches ~ débarquement, falaise, pluie
+Caen: Mémorial, Guillaume le Conquérant, tripes, Orelsan, abbayes, débarquement, Malherbe, Normandie, camembert, pommier, calvados, vaches ~ falaise, pluie
+Deauville: planches, festival américain, casino, chevaux, Parisiens, parasols, Un homme et une femme, Normandie, camembert, pommier, calvados, vaches ~ débarquement, falaise, pluie
+Cherbourg: parapluies, Catherine Deneuve, sous-marins, Cité de la Mer, ferry, nucléaire, Jacques Demy, Normandie, camembert, pommier, calvados, vaches ~ débarquement, falaise, pluie
+Tours: saint Martin, plumeau, Loire, rillettes, Balzac, accent parfait, TGV, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+Orléans: Jeanne d'Arc, pucelle, Loire, vinaigre, La Nouvelle, duc, 1429, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+Limoges: porcelaine, limoger, basket, gare, vache, Renoir, émaux, Loire, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+Poitiers: Charles Martel, Futuroscope, 732, Aliénor, étudiants, Notre-Dame la Grande, Ségolène Royal, Loire, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+La Rochelle: Francofolies, tours, île de Ré, rugby, Richelieu, Fort Boyard, voile, Loire, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+Angers: Apocalypse, Cointreau, roi René, château, douceur, tapisserie, fouées, Loire, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+Le Mans: 24 heures, rillettes, circuit, Steve McQueen, Plantagenêt, sarthois, Ferrari, Loire, châteaux, vin, pierre blanche ~ plaine, train, campagne, rivière
+Ajaccio: Napoléon, Tino Rossi, Sanguinaires, Bonaparte, aéroport, préfet, golfe, Corse, île, Astérix, mer, charcuterie ~ sieste, maquis, polyphonie
+Bastia: Furiani, port, Terra Nova, ferry, Cap Corse, rivalité, place Saint-Nicolas, Corse, île, Astérix, mer, charcuterie ~ sieste, maquis, polyphonie
+Porto-Vecchio: Palombaggia, plage, sel, vedettes, Santa Giulia, paillotes, yacht, Corse, île, Astérix, mer, charcuterie ~ sieste, maquis, polyphonie
+Calvi: Légion étrangère, citadelle, Christophe Colomb, On the Rocks, Balagne, plage, Jacques Higelin, Corse, île, Astérix, mer, charcuterie ~ sieste, maquis, polyphonie
 #es
-Madrid @c @cas: Prado, Real, movida, oso y madroño, Gran Vía, Retiro, kilómetro cero, bocata de calamares
-Toledo @c @cas: El Greco, espada, tres culturas, mazapán, Tajo, Alcázar, inquisición
-Segovia @c @cas: acueducto, cochinillo, alcázar, Machado, romanos, castillo de Disney, sierra
-Ávila @c @cas: murallas, santa Teresa, yemas, Adolfo Suárez, chuletón, frío, convento
-Guadalajara @c @cas: maratón de cuentos, México, miel, Alcarria, Infantado, corredor, Cela
-Cuenca @c @cas: casas colgadas, mirando a, José Luis Perales, hoces, morteruelo, arte abstracto, puente
-Barcelona @c @cat: Gaudí, Sagrada Familia, Messi, Ramblas, 1992, playa, Park Güell, Estopa
-Tarragona @c @cat: romanos, anfiteatro, PortAventura, castellers, petroquímica, playa, muralla
-Girona @c @cat: Juego de tronos, Celler de Can Roca, flores, Onyar, Costa Brava, catedral, murallas
-Lleida @c @cat: caracoles, fruta, Seu Vella, niebla, Segre, AVE, templarios
-Sitges @c @cat: cine fantástico, carnaval, playa, orgullo, Bacardí, modernismo, zombis
-Valencia @c @val: Fallas, paella, horchata, Calatrava, naranja, petardos, Mestalla, Albufera
-Alicante @c @val: turrón, hogueras, Santa Bárbara, playa, tardeo, aeropuerto, Explanada
-Castellón @c @val: aeropuerto sin aviones, azulejos, Magdalena, Peñíscola, FIB, cítricos, Plana
-Benidorm @c @val: rascacielos, jubilados, ingleses, sucedáneo de Manhattan, festival, buffet, Fest
-Elche @c @val: dama, palmeral, zapatos, dátil, Misteri, Martínez Valero, Pikolinos
-Sevilla @c @and: Giralda, Semana Santa, feria, Triana, 92, Betis, flamenco, color especial
-Córdoba @c @and: mezquita, patios, salmorejo, califato, judería, Medina Azahara, flamenquín
-Granada @c @and: Alhambra, Lorca, tapas gratis, Sierra Nevada, Boabdil, Albaicín, Erasmus
-Málaga @c @and: Picasso, espetos, Antonio Banderas, feria, playa, boquerones, Chiquito de la Calzada
-Cádiz @c @and: carnaval, chirigotas, tacita de plata, La Caleta, 1812, pescaíto, viento
-Huelva @c @and: Rocío, jamón de Jabugo, Colón, fresas, Doñana, Recreativo, gambas
-Jaén @c @and: aceite, ocho apellidos, picual, Cástulo, lagarto, castillo, Joaquín Sabina
-Almería @c @and: desierto, spaghetti western, invernaderos, Cabo de Gata, Indalo, Bisbal, Clint Eastwood
-Marbella @c @and: jeques, Jesús Gil, Puerto Banús, yate, golf, corrupción, Gunilla
-Bilbao @c @vas: Guggenheim, Athletic, Puppy, chulería, ría, Kepa Junkera, bilbaínos nacen donde quieren
-San Sebastián @c @vas: Concha, festival de cine, pintxos, Arzak, tamborrada, paraguas, Belle Époque
-Vitoria @c @vas: Baskonia, patatas, verde, catedral, Gasteiz, baraja de cartas, Ignatius
-Pamplona @c @vas: San Fermín, toros, Hemingway, encierro, chupinazo, pañuelo rojo, Osasuna
-Logroño @c @vas: Rioja, calle Laurel, vino, champiñón, San Mateo, Camino de Santiago, Pepe Blanco
-Santander @c @vas: banco, Sardinero, Magdalena, anchoas, Revilla, sobaos, bahía
-A Coruña @c @gal: torre de Hércules, Zara, Riazor, María Pita, Deportivo, Estrella Galicia, cristal
-Vigo @c @gal: luces de Navidad, Abel Caballero, Cíes, celta, conservas, movida, Citroën
-Santiago de Compostela @c @gal: Camino, apóstol, botafumeiro, peregrino, catedral, tarta, Obradoiro
-Ourense @c @gal: termas, pulpo, Miño, puente romano, sin mar, Luis Tosar, chorizo
-Pontevedra @c @gal: peatonal, Peregrina, camelia, Valle-Inclán, Sanxenxo, plazas, Teucro
-Lugo @c @gal: muralla romana, comer, San Froilán, Ribeira Sacra, lacón, interior, Breogán
-Zaragoza @c @int: Pilar, Goya, cierzo, Expo 2008, Ebro, Bunbury, jota
-Huesca @c @int: Pirineos, Ordesa, castañas de mazapán, cine, trufa, San Lorenzo, esquí
-Teruel @c @int: existe, amantes, jamón, dinosaurios, mudéjar, torico, frío
-Valladolid @c @int: Seminci, Pucela, Delibes, Cervantes, buen castellano, Ronaldo, Ribera del Duero
-Burgos @c @int: Cid, morcilla, catedral, Atapuerca, frío, papamoscas, queso
-Salamanca @c @int: universidad, rana, Plaza Mayor, Unamuno, astronauta, hornazo, tuna
-León @c @int: rey de la selva, catedral, vidrieras, Zapatero, cecina, barrio Húmedo, San Marcos
-Zamora @c @int: románico, no se ganó en una hora, trofeo de portero, Duero, Semana Santa, Viriato, queso
-Palma de Mallorca @c @isl: ensaimada, Nadal, alemanes, catedral, realeza, crucero, Eto'o
-Ibiza @c @isl: discoteca, Pachá, hippie, David Guetta, guiris, ropa blanca, puesta de sol
-Mahón @c @isl: mayonesa, Menorca, caldereta, puerto natural, ginebra, avarcas, ingleses
-Las Palmas @c @isl: carnaval, Las Canteras, gofio, Galdós, papas arrugadas, una hora menos, Pedri
-Santa Cruz de Tenerife @c @isl: Teide, carnaval, auditorio, mojo, una hora menos, guaguas, plátano
-Oviedo @c @ovi: Woody Allen, Letizia, Princesa de Asturias, carbayón, Campoamor, La Regenta, sidra, Tartiere
-Gijón @c @ovi: Sporting, Molinón, sidra, Semana Negra, Jovellanos, Elogio del Horizonte, San Lorenzo, Quini
-Avilés @c @ovi: Niemeyer, acero, carnaval, ría, carbón, soportales, Arcelor, sidra
-Murcia @c @mur: huerta, acho, limón, pastel de carne, Bando, Alcaraz, playa, paparajotes
-Cartagena @c @mur: romanos, submarino, teatro, asiático, Aníbal, puerto, Colombia, Cantón
-Badajoz @c @ext: frontera, Portugal, carnaval, alcazaba, Porrina, Godoy, puente, calor
-Cáceres @c @ext: Juego de tronos, casco antiguo, WOMAD, cigüeñas, torta del Casar, Atrio, conquistadores, medieval
-Mérida @c @ext: teatro romano, festival, Augusto, acueducto, puente, museo, capital, calor
-@cas: Castilla, meseta, tren, frío, cocido, excursión, Quijote, interior
-@cat: Cataluña, Costa Brava, pan con tomate, sardana, cava, fuet, Sant Jordi, playa
-@val: Comunidad Valenciana, sol, playa, arroz, naranjas, chiringuito, verano, ladrillo
-@and: Andalucía, sol, gazpacho, flamenco, acento, calor, feria, siesta
-@vas: norte, lluvia, pintxos, sidra, verde, euskera, mar Cantábrico, frontón
-@gal: Galicia, lluvia, pulpo, gaita, meigas, marisco, Atlántico, orballo
-@int: interior, frío, románico, vino, castillo, asado, río, reino
-@isl: isla, playa, vacaciones, turistas, ferry, sol, avión
-@ovi: Asturias, sidra, fabada, lluvia, minas, cachopo, verde
-@mur: sureste, calor, sol, sequía, playa, tomates, mar Menor
-@ext: Extremadura, jamón, dehesa, conquistadores, calor, embalse, migas, encina
+Madrid: Prado, Real, movida, oso y madroño, Gran Vía, Retiro, kilómetro cero, bocata de calamares, Zidane, Guernica, Banderas, Velázquez, churros, La casa di carta, corrida, Raúl, chilometro zero, Castilla, meseta, cocido, excursión, Quijote
+Toledo: El Greco, espada, tres culturas, mazapán, Tajo, Alcázar, inquisición, Castilla, meseta, cocido, excursión, Quijote ~ tren, frío, interior
+Segovia: acueducto, cochinillo, alcázar, Machado, romanos, castillo de Disney, sierra, Castilla, meseta, cocido, excursión, Quijote ~ tren, frío, interior
+Ávila: murallas, santa Teresa, yemas, Adolfo Suárez, chuletón, frío, convento, Castilla, meseta, cocido, excursión, Quijote ~ tren, interior
+Guadalajara: maratón de cuentos, México, miel, Alcarria, Infantado, corredor, Cela, Castilla, meseta, cocido, excursión, Quijote ~ tren, frío, interior
+Cuenca: casas colgadas, mirando a, José Luis Perales, hoces, morteruelo, arte abstracto, puente, Castilla, meseta, cocido, excursión, Quijote ~ tren, frío, interior
+Barcelona: Gaudí, Sagrada Familia, Messi, Ramblas, 1992, playa, Park Güell, Estopa, Cataluña, Costa Brava, pan con tomate, sardana, cava ~ fuet, Sant Jordi
+Tarragona: romanos, anfiteatro, PortAventura, castellers, petroquímica, playa, muralla, Cataluña, Costa Brava, pan con tomate, sardana, cava ~ fuet, Sant Jordi
+Girona: Juego de tronos, Celler de Can Roca, flores, Onyar, Costa Brava, catedral, murallas, Cataluña, pan con tomate, sardana, cava ~ fuet, Sant Jordi, playa
+Lleida: caracoles, fruta, Seu Vella, niebla, Segre, AVE, templarios, Cataluña, Costa Brava, pan con tomate, sardana, cava ~ fuet, Sant Jordi, playa
+Sitges: cine fantástico, carnaval, playa, orgullo, Bacardí, modernismo, zombis, Cataluña, Costa Brava, pan con tomate, sardana, cava ~ fuet, Sant Jordi
+Valencia: Fallas, paella, horchata, Calatrava, naranja, petardos, Mestalla, Albufera, Comunidad Valenciana, arroz, naranjas, chiringuito, verano ~ ladrillo, sol, playa
+Alicante: turrón, hogueras, Santa Bárbara, playa, tardeo, aeropuerto, Explanada, Comunidad Valenciana, arroz, naranjas, chiringuito, verano ~ ladrillo, sol
+Castellón: aeropuerto sin aviones, azulejos, Magdalena, Peñíscola, FIB, cítricos, Plana, Comunidad Valenciana, arroz, naranjas, chiringuito, verano ~ ladrillo, sol, playa
+Benidorm: rascacielos, jubilados, ingleses, sucedáneo de Manhattan, festival, buffet, Fest, Comunidad Valenciana, arroz, naranjas, chiringuito, verano ~ ladrillo, sol, playa
+Elche: dama, palmeral, zapatos, dátil, Misteri, Martínez Valero, Pikolinos, Comunidad Valenciana, arroz, naranjas, chiringuito, verano ~ ladrillo, sol, playa
+Sevilla: Giralda, Semana Santa, feria, Triana, 92, Betis, flamenco, color especial, Andalucía, gazpacho, acento ~ siesta, sol, calor
+Córdoba: mezquita, patios, salmorejo, califato, judería, Medina Azahara, flamenquín, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Granada: Alhambra, Lorca, tapas gratis, Sierra Nevada, Boabdil, Albaicín, Erasmus, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Málaga: Picasso, espetos, Antonio Banderas, feria, playa, boquerones, Chiquito de la Calzada, Andalucía, gazpacho, flamenco, acento ~ siesta, sol, calor
+Cádiz: carnaval, chirigotas, tacita de plata, La Caleta, 1812, pescaíto, viento, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Huelva: Rocío, jamón de Jabugo, Colón, fresas, Doñana, Recreativo, gambas, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Jaén: aceite, ocho apellidos, picual, Cástulo, lagarto, castillo, Joaquín Sabina, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Almería: desierto, spaghetti western, invernaderos, Cabo de Gata, Indalo, Bisbal, Clint Eastwood, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Marbella: jeques, Jesús Gil, Puerto Banús, yate, golf, corrupción, Gunilla, Andalucía, gazpacho, flamenco, acento, feria ~ siesta, sol, calor
+Bilbao: Guggenheim, Athletic, Puppy, chulería, ría, Kepa Junkera, bilbaínos nacen donde quieren, norte, pintxos, sidra, euskera ~ verde, mar Cantábrico, frontón, lluvia
+San Sebastián: Concha, festival de cine, pintxos, Arzak, tamborrada, paraguas, Belle Époque, norte, sidra, verde, euskera ~ mar Cantábrico, frontón, lluvia
+Vitoria: Baskonia, patatas, verde, catedral, Gasteiz, baraja de cartas, Ignatius, norte, pintxos, sidra, euskera ~ mar Cantábrico, frontón, lluvia
+Pamplona: San Fermín, toros, Hemingway, encierro, chupinazo, pañuelo rojo, Osasuna, norte, pintxos, sidra, euskera ~ verde, mar Cantábrico, frontón, lluvia
+Logroño: Rioja, calle Laurel, champiñón, San Mateo, Camino de Santiago, Pepe Blanco, norte, pintxos, sidra, verde, euskera ~ vino, mar Cantábrico, frontón, lluvia
+Santander: banco, Sardinero, Magdalena, anchoas, Revilla, sobaos, bahía, norte, pintxos, sidra, euskera ~ verde, mar Cantábrico, frontón, lluvia
+A Coruña: torre de Hércules, Zara, Riazor, María Pita, Deportivo, Estrella Galicia, cristal, Galicia, pulpo, gaita, meigas, marisco ~ Atlántico, orballo, lluvia
+Vigo: luces de Navidad, Abel Caballero, Cíes, celta, conservas, movida, Citroën, Galicia, pulpo, gaita, meigas, marisco ~ Atlántico, orballo, lluvia
+Santiago de Compostela: Camino, apóstol, botafumeiro, peregrino, catedral, tarta, Obradoiro, Galicia, pulpo, gaita, meigas, marisco ~ Atlántico, orballo, lluvia
+Ourense: termas, pulpo, Miño, puente romano, sin mar, Luis Tosar, chorizo, Galicia, gaita, meigas, marisco ~ Atlántico, orballo, lluvia
+Pontevedra: peatonal, Peregrina, camelia, Valle-Inclán, Sanxenxo, plazas, Teucro, Galicia, pulpo, gaita, meigas, marisco ~ Atlántico, orballo, lluvia
+Lugo: muralla romana, comer, San Froilán, Ribeira Sacra, lacón, interior, Breogán, Galicia, pulpo, gaita, meigas, marisco ~ Atlántico, orballo, lluvia
+Zaragoza: Pilar, Goya, cierzo, Expo 2008, Ebro, Bunbury, jota, románico, castillo, asado, reino ~ vino, interior, frío, río
+Huesca: Pirineos, Ordesa, castañas de mazapán, cine, trufa, San Lorenzo, esquí, románico, castillo, asado, reino ~ vino, interior, frío, río
+Teruel: existe, amantes, jamón, dinosaurios, mudéjar, torico, frío, románico, castillo, asado, reino ~ vino, interior, río
+Valladolid: Seminci, Pucela, Delibes, Cervantes, buen castellano, Ronaldo, Ribera del Duero, románico, castillo, asado, reino ~ vino, interior, frío, río
+Burgos: Cid, morcilla, catedral, Atapuerca, frío, papamoscas, queso, románico, castillo, asado, reino ~ vino, interior, río
+Salamanca: universidad, rana, Plaza Mayor, Unamuno, astronauta, hornazo, tuna, románico, castillo, asado, reino ~ vino, interior, frío, río
+León: rey de la selva, catedral, vidrieras, Zapatero, cecina, barrio Húmedo, San Marcos, románico, castillo, asado, reino ~ vino, interior, frío, río
+Zamora: románico, no se ganó en una hora, trofeo de portero, Duero, Semana Santa, Viriato, queso, vino, castillo, asado, reino ~ interior, frío, río
+Palma de Mallorca: ensaimada, Nadal, alemanes, catedral, realeza, crucero, Eto'o, vacaciones, turistas ~ isla, playa, ferry, sol, avión
+Ibiza: discoteca, Pachá, hippie, David Guetta, guiris, ropa blanca, puesta de sol, vacaciones, turistas ~ isla, playa, ferry, sol, avión
+Mahón: mayonesa, Menorca, caldereta, puerto natural, ginebra, avarcas, ingleses, vacaciones, turistas ~ isla, playa, ferry, sol, avión
+Las Palmas: carnaval, Las Canteras, gofio, Galdós, papas arrugadas, una hora menos, Pedri, vacaciones, turistas ~ isla, playa, ferry, sol, avión
+Santa Cruz de Tenerife: Teide, carnaval, auditorio, mojo, una hora menos, guaguas, plátano, vacaciones, turistas ~ isla, playa, ferry, sol, avión
+Oviedo: Woody Allen, Letizia, Princesa de Asturias, carbayón, Campoamor, La Regenta, sidra, Tartiere, Asturias, fabada, minas, cachopo ~ verde, lluvia
+Gijón: Sporting, Molinón, sidra, Semana Negra, Jovellanos, Elogio del Horizonte, San Lorenzo, Quini, Asturias, fabada, minas, cachopo ~ verde, lluvia
+Avilés: Niemeyer, acero, carnaval, ría, carbón, soportales, Arcelor, sidra, Asturias, fabada, minas, cachopo ~ verde, lluvia
+Murcia: huerta, acho, limón, pastel de carne, Bando, Alcaraz, playa, paparajotes, sureste, sequía, tomates, mar Menor ~ calor, sol
+Cartagena: romanos, submarino, asiático, Aníbal, puerto, Colombia, Cantón, sureste, sequía, tomates, mar Menor ~ teatro, calor, sol, playa
+Badajoz: frontera, Portugal, carnaval, alcazaba, Porrina, Godoy, puente, calor, Extremadura, jamón, dehesa, conquistadores, embalse ~ migas, encina
+Cáceres: Juego de tronos, casco antiguo, WOMAD, cigüeñas, torta del Casar, Atrio, conquistadores, medieval, Extremadura, jamón, dehesa, embalse ~ migas, encina, calor
+Mérida: teatro romano, festival, Augusto, acueducto, puente, museo, capital, calor, Extremadura, jamón, dehesa, conquistadores, embalse ~ migas, encina
 `,
 
 football: `
-@club: squadra, stadio, tifosi, maglia
-@sa: Serie A, Italia, scudetto
-@sainf: Serie B, provincia, salvezza
-@liga: Liga, Spagna, LaLiga
-@pl: Premier League, Inghilterra, FA Cup
-@bl: Bundesliga, Germania, DFB-Pokal
-@l1: Ligue 1, Francia, Coupe de France
-@ere: Eredivisie, Olanda, Johan Cruyff Arena
-@pt: Primeira Liga, Portogallo, Europa League
-@p: calciatore, figurina, pallone
-@por: portiere, guantoni, numero 1, parata, rigore
-@dif: difensore, fascia da capitano, colpo di testa, marcatura, scivolata
-@ter: terzino, corsa, cross, fascia, sovrapposizione
-@cen: centrocampista, passaggio, regia, assist, visione di gioco
-@att: attaccante, gol, area di rigore, esultanza, dribbling
-@all: allenatore, panchina, tattica, spogliatoio, conferenza stampa, giacca, lavagna, trofeo
-@ITA: Italia, Azzurri
-@ESP: Spagna, Furie Rosse
-@ENG: Inghilterra, Three Lions
-@GER: Germania, Die Mannschaft
-@FRA: Francia, Les Bleus
-@NED: Olanda, arancione
-@BRA: Brasile, Seleção
-@ARG: Argentina, albiceleste
-@POR: Portogallo, Lisbona
-@BEL: Belgio, Diavoli Rossi
-@CRO: Croazia, scacchi
-@URU: Uruguay, Celeste
 #base
-Juventus @club @sa: bianco e nero, Torino, zebra, Agnelli, Vecchia Signora, Del Piero, Allianz Stadium, Calciopoli
-Inter @club @sa: nerazzurro, biscione, San Siro, triplete, Zanetti, Moratti, Milano, Mourinho
-Milan @club @sa: rossonero, diavolo, San Siro, Berlusconi, Maldini, Champions League, Sacchi, Van Basten
-Napoli @club @sa: Maradona, azzurro, Vesuvio, ciuccio, De Laurentiis, Hamsik, pizza, Osimhen
-Roma @club @sa: giallorosso, lupa, Totti, Olimpico, De Rossi, Colosseo, Falcão, capitale, sette colli, gladiatore, Dybala
-Lazio @club @sa: aquila, biancoceleste, Olimpico, Immobile, Lotito, Nesta, capitale, derby
-Atalanta @club @sa: Bergamo, Dea, Gasperini, nerazzurro, vivaio, Gomez, Ilicic, mitologia
-Fiorentina @club @sa: viola, giglio, Batistuta, Baggio, Artemio Franchi, Antognoni, bistecca, Conference League
-Torino @club @sa: granata, toro, Superga, Mazzola, Mole Antonelliana, Belotti, derby, Pulici
-Udinese @club @sa: Di Natale, Zico, Pozzo, Friuli, bianco e nero, zebra, Nord-Est, Dacia Arena
-Sassuolo @club @sa: neroverde, Squinzi, Mapei, piastrella, Berardi, De Zerbi, Emilia, Raspadori
-Bologna @club @sa: rossoblù, Dall'Ara, tortellini, Thiago Motta, portici, Coppa Italia, Baggio, Mihajlovic
-Sampdoria @club @sa: Vialli, Mancini, Genova, blucerchiato, Mantovani, Marassi, marinaio, Quagliarella
-Genoa @club @sa: grifone, rossoblù, Marassi, Lanterna, più antica, Milito, Preziosi, inglesi, porto, pesto, focaccia
-Real Madrid @club @liga: Bernabéu, bianco, Cristiano Ronaldo, Galácticos, Champions League, Florentino Pérez, Zidane, Clásico
-Barcellona|Barcelona|Barcelone|Barcelona @club @liga: Camp Nou, blaugrana, Messi, tiki-taka, Catalogna, Guardiola, La Masia, Clásico
-Atlético Madrid @club @liga: Simeone, colchoneros, materasso, Griezmann, biancorosso, Fernando Torres, grinta, derby
-Siviglia|Sevilla|Séville|Sevilla @club @liga: Andalusia, Monchi, Sánchez-Pizjuán, biancorosso, flamenco, sette volte, Kanouté, Betis
-Valencia @club @liga: pipistrello, Mestalla, paella, Benítez, Villa, arancia, Cúper, David Silva
-Villarreal @club @liga: sottomarino, giallo, Riquelme, ceramica, Emery, piccola città, Forlán, Cazorla
-Athletic Bilbao @club @liga: Baschi, San Mamés, solo baschi, Williams, biancorosso, leoni, Guggenheim, Aduriz
-Real Sociedad @club @liga: San Sebastián, Baschi, Griezmann, Oyarzabal, bianco e azzurro, spiaggia, Xabi Alonso, corona
-Manchester United @club @pl: Old Trafford, Ferguson, Red Devils, Beckham, Rooney, diavolo, rosso, Cantona
-Manchester City @club @pl: Guardiola, celeste, Haaland, Etihad, sceicchi, Oasis, De Bruyne, Agüero
-Liverpool @club @pl: Anfield, Klopp, You'll Never Walk Alone, rosso, Gerrard, Istanbul, Salah, Kop
-Chelsea @club @pl: Stamford Bridge, blu, Abramovich, Lampard, Londra, Drogba, Mourinho, leone
-Arsenal @club @pl: Gunners, cannone, Wenger, Henry, Londra, Emirates, invincibili, rosso
-Tottenham @club @pl: Spurs, gallo, Kane, Londra, Son, White Hart Lane, bianco, zero trofei
-Newcastle @club @pl: Shearer, magpies, St James' Park, bianco e nero, birra, Tonali, Arabia Saudita, Geordie
-Everton @club @pl: Goodison Park, Liverpool, toffees, blu, Rooney, caramella, derby, Ancelotti
-Bayern Monaco|Bayern Munich|Bayern Munich|Bayern Múnich @club @bl: Allianz Arena, Baviera, Müller, rosso, Oktoberfest, Lewandowski, Robben, Beckenbauer
-Borussia Dortmund @club @bl: Klopp, muro giallo, giallo e nero, ape, Reus, Haaland, Lewandowski, Signal Iduna Park
-RB Lipsia|RB Leipzig|RB Leipzig|RB Leipzig @club @bl: Red Bull, toro, Werner, energy drink, giovane, Nagelsmann, Sassonia, ali
-Bayer Leverkusen @club @bl: aspirina, Xabi Alonso, farmacia, imbattuta, Ballack, Wirtz, Neverkusen, BayArena
-Schalke 04 @club @bl: Gelsenkirchen, minatori, Raúl, Neuer, blu, Ruhr, Huntelaar, Gazprom
-Eintracht Francoforte|Eintracht Frankfurt|Eintracht Francfort|Eintracht Fráncfort @club @bl: aquila, banche, Europa League, aeroporto, Kostic, rosso e nero, BCE, Jović
-Werder Brema|Werder Bremen|Werder Brême|Werder Bremen @club @bl: musicanti, verde, Klose, Özil, Diego, Weser, asino, Pizarro
-Paris Saint-Germain @club @l1: Torre Eiffel, Mbappé, Ibrahimović, Qatar, Neymar, Parco dei Principi, Messi, Verratti
-Marsiglia|Marseille|Marseille|Marsella @club @l1: Vélodrome, sapone, porto, Champions League 1993, bianco e azzurro, Tapie, Drogba, bouillabaisse
-Lione|Lyon|Lyon|Lyon @club @l1: Juninho, sette scudetti, leone, Benzema, Aulas, Lacazette, Rodano, calcio femminile
-Monaco @club @l1: Principato, Mbappé, casinò, Falcao, biancorosso, Formula 1, Grace Kelly, Trezeguet
-Lilla|Lille|Lille|Lille @club @l1: Hazard, mastino, Belgio, Galtier, Osimhen, rosso, nord, Leão
-Nizza|Nice|Nice|Niza @club @l1: Costa Azzurra, Balotelli, aquila, rosso e nero, promenade, salade, Allianz Riviera, Favre
-Rennes @club @l1: Bretagna, Camavinga, Dembélé, rosso e nero, Pinault, ermellino, crêpe, Doku
-Saint-Étienne @club @l1: verde, Platini, minatori, Geoffroy-Guichard, pali quadrati, Aubameyang, derby, dieci titoli
-Ajax @club @ere: Amsterdam, Cruyff, detersivo, Troia, vivaio, De Ligt, ten Hag, calcio totale
-PSV Eindhoven @club @ere: Philips, lampadina, Romário, Van Nistelrooy, biancorosso, Ronaldo, Hiddink, Gakpo
-Feyenoord @club @ere: Rotterdam, De Kuip, porto, Van Persie, biancorosso, Slot, Conference League, operai
-AZ Alkmaar @club @ere: formaggio, Van Gaal, rosso, banca, lettere, Koopmeiners, mercato del formaggio, Altidore
-Twente @club @ere: Enschede, rosso, cavallo, McClaren, Arnautović, regione, Bryan Ruiz, De Grolsch Veste
-Utrecht @club @ere: Van Basten, Dom, canali, biancorosso, trattato, Kuyt, Galgenwaard, treni
-Benfica @club @pt: Eusébio, aquila, Lisbona, maledizione, Guttmann, rosso, da Luz, Rui Costa
-Porto @club @pt: Mourinho, drago, vino, bianco e blu, Deco, Dragão, Champions League 2004, Falcao, ponte, fiume, oceano
-Sporting Lisbona|Sporting CP|Sporting Portugal|Sporting de Lisboa @club @pt: Cristiano Ronaldo, verde, leone, Alvalade, Amorim, vivaio, Figo, Gyökeres, capitale, Lisbona, oceano
-Braga @club @pt: stadio nella roccia, rosso, Arsenal, nord, Minho, Amorim, arcivescovo, guerrieri
-Gianluigi Buffon @p @por @ITA: Superman, Juventus, Parma, Berlino 2006, Ilaria D'Amico, Carrara, Paris Saint-Germain
-Iker Casillas @p @por @ESP: Real Madrid, San Iker, bacio in diretta, Sudafrica 2010, Porto, Robben, Mourinho
-Manuel Neuer @p @por @GER: Bayern Monaco, Schalke 04, portiere volante, Brasile 2014, sci, alto, biondo
-Petr Čech @p @por: caschetto, Chelsea, Repubblica Ceca, Arsenal, batteria, hockey, Monaco 2012, Premier League
-Edwin van der Sar @p @por @NED: Juventus, Manchester United, Ajax, alto, Mosca 2008, dirigente, gambe lunghe
-Oliver Kahn @p @por @GER: Bayern Monaco, titano, urlo, Pallone d'oro, 2002, biondo, banana
-David De Gea @p @por @ESP: Manchester United, fax, Fiorentina, magro, riflessi, piedi, Atlético Madrid
-Thibaut Courtois @p @por @BEL: Real Madrid, Chelsea, alto, Champions League 2022, Atlético Madrid, Genk, braccia lunghe
-Marc-André ter Stegen @p @por @GER: Barcellona, piedi, riserva di Neuer, Borussia Mönchengladbach, ginocchio, Girona, biondo
-Alisson Becker @p @por @BRA: Roma, Liverpool, barba, gol di testa, Salah, Champions League 2019, bello
-Ederson @p @por @BRA: Manchester City, tatuaggio, rilanci, Guardiola, Benfica, piedi, Fenerbahçe
-Jan Oblak @p @por: Slovenia, Atlético Madrid, Simeone, Benfica, muro, Zamora, porta inviolata, capitano
-Keylor Navas @p @por: Costa Rica, Real Madrid, tre Champions, Paris Saint-Germain, fede, Levante, Nottingham Forest, Pumas
-Sergio Ramos @p @dif @ESP: Real Madrid, cartellino rosso, minuto 93, tatuaggio, Siviglia, Pilar Rubio, rigore a cucchiaio
-Gerard Piqué @p @dif @ESP: Shakira, Barcellona, Kings League, Casio, Manchester United, Waka Waka, alto
-Carles Puyol @p @dif @ESP: capelli ricci, Barcellona, semifinale 2010, cuore, catalano, bandiera, leone
-Giorgio Chiellini @p @dif @ITA: Juventus, morso di Suárez, Pisa, laurea, Wembley 2021, Saka, naso rotto
-Leonardo Bonucci @p @dif @ITA: Juventus, sciacquatevi la bocca, Milan, Wembley 2021, Viterbo, BBC, sgabello
-Alessandro Nesta @p @dif @ITA: Lazio, Milan, Berlino 2006, elegante, infortunio, Messi, bandana
-Virgil van Dijk @p @dif @NED: Liverpool, Southampton, codino, Celtic, Champions League 2019, torre, Pallone d'oro sfiorato
-Nemanja Vidić @p @dif: Serbia, Manchester United, Ferdinand, Inter, roccia, Spartak Mosca, Ferguson, duro
-Rio Ferdinand @p @dif @ENG: Manchester United, Vidić, televisione, Leeds, antidoping dimenticato, West Ham, carnevale
-Thiago Silva @p @dif @BRA: Milan, Paris Saint-Germain, Chelsea, quarantenne, Fluminense, o monstro, lacrime
-Mats Hummels @p @dif @GER: Borussia Dortmund, Bayern Monaco, Roma, elegante, gol alla Francia, barba, bello
-Vincent Kompany @p @dif @BEL: Manchester City, gol al Leicester, Burnley, Bayern Monaco, capitano, Anderlecht, allenatore
-Marcelo @p @ter @BRA: Real Madrid, capelli ricci, Fluminense, stop, sinistro, Cristiano Ronaldo, sorriso
-Dani Alves @p @ter @BRA: Barcellona, banana, Juventus, quarantatré trofei, Siviglia, vestiti strani, Messi
-Philipp Lahm @p @ter @GER: Bayern Monaco, piccolo, capitano, Brasile 2014, zero rossi, intelligente, Euro 2024
-Maicon @p @ter @BRA: Inter, triplete, gol alla Juventus, Manchester City, Roma, potenza, Bale
-Cafu @p @ter @BRA: Pendolino, Roma, Milan, tre finali, Giappone 2002, sorriso, capitano
-Roberto Carlos @p @ter @BRA: punizione impossibile, Real Madrid, cosce, sinistro, Inter, Francia 1997, tre dita
-Ashley Cole @p @ter @ENG: Chelsea, Arsenal, Cheryl, Roma, foto di Roma, sinistro, invincibili
-Trent Alexander-Arnold @p @ter @ENG: Liverpool, Real Madrid, corner rapido, assist, tre nomi, destro, Klopp
-Theo Hernández @p @ter @FRA: Milan, fratello, treno, Al-Hilal, coast to coast, sinistro, Real Madrid
-Achraf Hakimi @p @ter: Marocco, Inter, Paris Saint-Germain, velocità, cucchiaio alla Spagna, mamma, Real Madrid, Borussia Dortmund
-João Cancelo @p @ter @POR: Juventus, Manchester City, Inter, tre dita, Barcellona, prestito, Arabia Saudita
-Alphonso Davies @p @ter: Canada, Bayern Monaco, rifugiato, velocità, TikTok, Vancouver, Barcellona 8-2, sinistro
-Andrea Pirlo @p @cen @ITA: maestro, vino, barba, Juventus, Milan, cucchiaio, Berlino 2006, punizione
-Xavi @p @cen @ESP: Barcellona, tiki-taka, Iniesta, girarsi, Qatar, Sudafrica 2010, metronomo
-Andrés Iniesta @p @cen @ESP: gol in finale 2010, Barcellona, calvo, Giappone, vino, Stamford Bridge, Illusionista
-Luka Modrić @p @cen @CRO: Real Madrid, Pallone d'oro 2018, fascia tra i capelli, Milan, esterno, quarantenne, Cruijff
-Toni Kroos @p @cen @GER: Real Madrid, precisione, cecchino, Bayern Monaco, scarpe bianche, 7-1, Euro 2024
-Sergio Busquets @p @cen @ESP: Barcellona, polpo, Messi, Miami, cucù, magro, simulazione
-Xabi Alonso @p @cen @ESP: Bayer Leverkusen, Liverpool, Istanbul, barba, Real Madrid, elegante, allenatore
-Steven Gerrard @p @cen @ENG: Liverpool, scivolone, Istanbul, bandiera, tiro da fuori, capitano, Rangers
-Frank Lampard @p @cen @ENG: Chelsea, gol fantasma, inserimento, Mourinho, allenatore, latino, Germania 2010
-Paul Scholes @p @cen @ENG: Manchester United, rosso di capelli, asma, tiro da fuori, Ferguson, timido, ritorno dal ritiro
-Patrick Vieira @p @cen @FRA: Arsenal, Inter, Keane, invincibili, gambe lunghe, Senegal, Crystal Palace
-Paul Pogba @p @cen @FRA: Juventus, capelli colorati, dab, doping, Manchester United, polpo, fratello
-N'Golo Kanté @p @cen @FRA: sorriso, Leicester, Chelsea, Mini, polmoni, umile, Al-Ittihad
-Kevin De Bruyne @p @cen @BEL: Manchester City, rosso di capelli, Napoli, cross, Wolfsburg, guance rosse, Courtois
-Jude Bellingham @p @cen @ENG: Real Madrid, Hey Jude, braccia aperte, Borussia Dortmund, Birmingham, giovane, numero 5
-Lionel Messi @p @att @ARG: Barcellona, pulce, Pallone d'oro, Antonella, Qatar 2022, sinistro, Miami, Rosario
-Cristiano Ronaldo @p @att @POR: siuuu, Real Madrid, CR7, addominali, Georgina, Juventus, Madeira, Arabia Saudita
-Neymar @p @att @BRA: rotolarsi, Santos, Paris Saint-Germain, 222 milioni, Barcellona, compleanno della sorella, capelli
-Kylian Mbappé @p @att @FRA: Tartaruga Ninja, Real Madrid, velocità, Paris Saint-Germain, tripletta in finale, Bondy, Monaco
-Ronaldinho @p @att @BRA: sorriso, Barcellona, denti, Milan, feste, prigione in Paraguay, traversa, samba
-Ronaldo|Ronaldo Nazário|Ronaldo Nazário|Ronaldo Nazário @p @att @BRA: Fenomeno, Inter, ginocchio, taglio a mezzaluna, Real Madrid, Giappone 2002, 5 maggio, pancia
-Erling Haaland @p @att: Norvegia, Manchester City, vichingo, robot, codino, Borussia Dortmund, latte, meditazione
-Robert Lewandowski @p @att: Polonia, Bayern Monaco, Barcellona, cinque gol in nove minuti, Borussia Dortmund, Scarpa d'oro, moglie nutrizionista, numero 9
-Zlatan Ibrahimović @p @att: Svezia, taekwondo, dio, Milan, ego, naso, rovesciata, Malmö, codino
-Luis Suárez @p @att @URU: morso, Liverpool, Barcellona, Chiellini, mano col Ghana, esame di italiano, denti
-Edinson Cavani @p @att @URU: Napoli, Matador, Paris Saint-Germain, capelli lunghi, Palermo, pesca, Manchester United
-Ruud van Nistelrooy @p @att @NED: Manchester United, Real Madrid, cavallo, opportunista, PSV Eindhoven, Ferguson, Keown
-Filippo Inzaghi @p @att @ITA: fuorigioco, Milan, Atene 2007, fratello Simone, Juventus, opportunista, urlo
-Christian Vieri @p @att @ITA: Bobo, Inter, veline, Australia, BoboTV, sinistro, dieci squadre
-Luca Toni @p @att @ITA: orecchio, Fiorentina, Bayern Monaco, Verona, Berlino 2006, alto, Modena
-Thierry Henry @p @att @FRA: Arsenal, statua, mano con l'Irlanda, Barcellona, elegante, invincibili, televisione
-Arjen Robben @p @att @NED: calvo, sinistro a giro, Bayern Monaco, Wembley 2013, Casillas, Chelsea, vetro
-Franck Ribéry @p @att @FRA: cicatrice, Bayern Monaco, Fiorentina, Pallone d'oro sfiorato, Salernitana, bistecca d'oro, Robben
-Mohamed Salah @p @att: Egitto, Liverpool, Roma, faraone, Ramos, Fiorentina, sinistro, Ramadan
-Sadio Mané @p @att: Senegal, Liverpool, ospedale donato, Bayern Monaco, telefono rotto, umile, Coppa d'Africa, Arabia Saudita
-Raheem Sterling @p @att @ENG: Manchester City, Giamaica, Liverpool, corsa strana, Chelsea, Wembley, tatuaggio del fucile
-Lorenzo Insigne @p @att @ITA: Napoli, tiraggiro, Toronto, piccolo, Pescara, Wembley 2021, Frattamaggiore
-Federico Chiesa @p @att @ITA: figlio d'arte, Fiorentina, Juventus, Liverpool, Wembley 2021, ginocchio, Austria
-Karim Benzema @p @att @FRA: Real Madrid, Pallone d'oro 2022, Lione, mano fasciata, Valbuena, gatto, Arabia Saudita
-Sergio Agüero @p @att @ARG: Kun, 93:20, Manchester City, genero di Maradona, cuore, Barcellona, Twitch
-Didier Drogba @p @att: Costa d'Avorio, Chelsea, Monaco 2012, elefante, guerra civile, potenza, Marsiglia, rigore decisivo
-Wayne Rooney @p @att @ENG: Manchester United, rovesciata, trapianto di capelli, Everton, Shrek, bulldog, Coleen
-Samuel Eto'o @p @att: Camerun, Barcellona, Inter, triplete, leone, terzino, Maiorca, federazione
-Harry Kane @p @att @ENG: Tottenham, Bayern Monaco, zero trofei, capitano, Scarpa d'oro, rigore sbagliato, uragano
-Alan Shearer @p @att @ENG: Newcastle, Blackburn, braccio alzato, 260 gol, televisione, record, Wembley 1996
-Diego Armando Maradona|Diego Maradona|Diego Maradona|Diego Maradona @p @att @ARG: Napoli, mano de Dios, Messico 1986, Pibe de Oro, sigaro, murales, Buenos Aires, dieci
-Pelé @p @att @BRA: O Rei, Santos, mille gol, tre Mondiali, Fuga per la vittoria, Svezia 1958, dieci
-Johan Cruyff @p @att @NED: Ajax, Barcellona, calcio totale, quattordici, sigaretta, finta, 1974
-Franz Beckenbauer @p @dif @GER: Kaiser, Bayern Monaco, libero, braccio al collo, 1974, elegante, 1990
-Michel Platini @p @cen @FRA: Juventus, Le Roi, UEFA, Euro 1984, tre Palloni d'oro, Heysel, sdraiato sull'erba
-Alfredo Di Stéfano @p @att @ARG: Real Madrid, Saeta Rubia, cinque Coppe dei Campioni, Puskás, rapimento, anni Cinquanta, River Plate
-George Best @p @att: Irlanda del Nord, Manchester United, alcol, quinto Beatle, donne, aeroporto, Belfast, playboy
-Roberto Baggio @p @att @ITA: Divin Codino, rigore di Pasadena, Juventus, Brescia, buddismo, Fiorentina, USA 1994
-Francesco Totti @p @att @ITA: Roma, Ilary, cucchiaio, capitano, barzellette, pollice in bocca, selfie, Rolex
-Alessandro Del Piero @p @att @ITA: Juventus, Pinturicchio, uccellino, linguaccia, gol a giro, Germania 2006, Sydney
-Zinédine Zidane @p @cen @FRA: testata, Materazzi, Real Madrid, Juventus, veronica, calvo, Marsiglia, Glasgow
-Juan Román Riquelme @p @cen @ARG: Boca Juniors, Villarreal, Topo Gigio, tunnel, triste, Bombonera, presidente
-Rui Costa @p @cen @POR: Fiorentina, Milan, Benfica, calzettoni bassi, assist, presidente, dieci
-Gianfranco Zola @p @att @ITA: Chelsea, Sardegna, piccolo, Magic Box, Cagliari, tacco, punizione
-Marco van Basten @p @att @NED: Milan, caviglia, volée 1988, cigno di Utrecht, Ajax, ritiro a ventotto anni, tre Palloni d'oro
-Luís Figo @p @att @POR: Real Madrid, testa di maiale, Barcellona, Inter, tradimento, Pallone d'oro 2000, sette
-Kaká @p @att @BRA: Milan, Dio, bravo ragazzo, Pallone d'oro 2007, Real Madrid, Manchester 2007, indice al cielo
-Andriy Shevchenko @p @att: Ucraina, Milan, rigore di Manchester, Chelsea, Pallone d'oro 2004, Dinamo Kiev, golf, Sheva
-Pavel Nedvěd @p @cen: Repubblica Ceca, Juventus, Furia Ceca, biondo, Lazio, Pallone d'oro 2003, corsa, dirigente, ammonizione
-Rivaldo @p @att @BRA: Barcellona, Milan, gambe storte, Pallone d'oro 1999, rovesciata al Valencia, simulazione, Giappone 2002
-Romário @p @att @BRA: Barcellona, USA 1994, mille gol, senatore, piccolo, spiaggia, feste
-Pep Guardiola @all @ESP: Barcellona, Manchester City, tiki-taka, calvo, Bayern Monaco, ossessione, Brescia
-José Mourinho @all @POR: Special One, Inter, triplete, manette, zeru tituli, Porto, Roma, interprete
-Carlo Ancelotti @all @ITA: sopracciglio, Real Madrid, Milan, sigaro, tortellini, Brasile, cinque Champions, leader calmo
-Alex Ferguson @all: Manchester United, Scozia, chewing gum, scarpino a Beckham, naso rosso, ventisei anni, sir, orologio
-Jürgen Klopp @all @GER: Liverpool, Borussia Dortmund, denti, cappellino, abbracci, heavy metal, Red Bull
-Arsène Wenger @all @FRA: Arsenal, invincibili, professore, piumino, ventidue anni, occhiali, FIFA
-Diego Simeone @all @ARG: Atlético Madrid, Cholo, vestito nero, gesto, Beckham 1998, figli, grinta, Lazio
-Antonio Conte @all @ITA: Juventus, parrucchino, Chelsea, Lecce, agghiacciante, Inter, Napoli, urlo
-Arrigo Sacchi @all @ITA: Milan, pressing, Fusignano, scarpe, occhiali da sole, USA 1994, intensità
-Fabio Capello @all @ITA: Milan, Real Madrid, Inghilterra, mascella, opinionista, disciplina, Roma, arte
-Marcello Lippi @all @ITA: Berlino 2006, sigaro, Viareggio, Juventus, Cina, Paul Newman, capelli bianchi
-Massimiliano Allegri @all @ITA: Livorno, Juventus, cappotto lanciato, corto muso, cavalli, Milan, halma
+Juventus: bianco e nero, Agnelli, Del Piero, Calciopoli, Platini, Lippi, Heysel, Marotta, Serie B, Conte, Buffon, Cardiff, Trapattoni, Fiat, Nedvěd
+Inter: nerazzurro, triplete, Zanetti, Moratti, Mourinho, Zhang, Herrera, Ronaldo, Recoba, Materazzi, Facchetti, Lautaro Martínez, Marotta, Madrid 2010, Bergomi, Conte, Mancini
+Milan: rossonero, Berlusconi, Maldini, Champions League, Sacchi, Van Basten, Shevchenko, Kaká, Istanbul, Galliani, Gullit, Ancelotti, Atene 2007, Pioli, Ibrahimović, inglesi, Rivera, Leão
+Napoli: azzurro, ciuccio, De Laurentiis, Hamsik, pizza, Osimhen, Careca, Ferlaino, Spalletti, Cavani, Conte, Sarri, Mertens, Kvaratskhelia, Insigne, Lavezzi, McTominay
+Roma: giallorosso, Olimpico, De Rossi, Falcão, Dybala, Mourinho, Batistuta, Capello, Liedholm, Tirana, Pruzzo, Friedkin, Montella, Cafu, Di Bartolomei
+Lazio: biancoceleste, Olimpico, Immobile, Lotito, Nesta, derby, Cragnotti, Chinaglia, Eriksson, Nedvěd, Simeone, Maestrelli, Gascoigne, Mihajlovic, Signori, Klose, Inzaghi, Sarri
+Atalanta: Gasperini, nerazzurro, vivaio, Gomez, Ilicic, mitologia, Percassi, Lookman, Dublino 2024, Doni, Zapata, Retegui, De Roon, Mondonico, Scamacca, Europa League, Donadoni
+Fiorentina: Batistuta, Baggio, Antognoni, bistecca, Conference League, Della Valle, Commisso, Rui Costa, Chiesa, Toni, Astori, Italiano, Trapattoni, Prandelli, Vlahović, Cecchi Gori, Montella, Kean
+Torino: granata, Superga, Mazzola, Belotti, derby, Pulici, Cairo, Graziani, Bremer, Ventura, Immobile, 1976, Junior, Juric, Filadelfia, Lentini, Lisbona, Mihajlovic
+Udinese: Di Natale, Zico, Pozzo, bianco e nero, Nord-Est, Dacia Arena, Handanovič, Sánchez, Guidolin, Bierhoff, Zaccheroni, Muriel, De Paul, Samardžić, Watford, Spalletti, Iaquinta, Asamoah
+Sassuolo: Squinzi, Mapei, piastrella, Berardi, De Zerbi, Emilia, Raspadori, Locatelli, Di Francesco, Carnevali, Frattesi, Scamacca, Reggio Emilia, Politano, Zaza, Acerbi, Dionisi, Allegri, Defrel
+Bologna: rossoblù, Thiago Motta, Coppa Italia, Baggio, Mihajlovic, Italiano, Saputo, Orsolini, Bulgarelli, Zirkzee, Di Vaio, Signori, Calafiori, Freuler, Arnautović, Ulivieri, Mazzone
+Sampdoria: Vialli, Mancini, Mantovani, Marassi, marinaio, Quagliarella, Cassano, Boškov, Pagliuca, Ferrero, Wembley 1992, Pazzini, Lombardo, Gullit, Eriksson, Cerezo, Chiesa, Giampaolo, Montella
+Genoa: rossoblù, Marassi, Milito, Preziosi, inglesi, Gasperini, Gilardino, Skuhravý, Bagnoli, Vieira, Piatek, Thiago Motta, Borriello, Spensley, Anfield, Retegui
+Real Madrid: Champions League, Florentino Pérez, Zidane, Clásico, Ancelotti, Raúl, Di Stéfano, Casillas, Bellingham, Vinícius, Decima, Roberto Carlos, Lisbona, Modrić, Mourinho, Capello, Spagna ~ bianco
+Barcellona|Barcelona|Barcelone|Barcelona: Messi, tiki-taka, Guardiola, La Masia, Clásico, Cruyff, Xavi, Iniesta, Yamal, Ronaldinho, Laporta, Unicef, Roma, Rivaldo, Figo, Koeman, Flick, tovagliolo, Spagna
+Atlético Madrid: Simeone, Griezmann, biancorosso, Fernando Torres, derby, Oblak, Milano 2016, Lisbona 2014, Gil, Falcao, Forlán, Diego Costa, Koke, Vieri, João Félix, Neptuno, Metropolitano, Spagna ~ grinta
+Siviglia|Sevilla|Séville|Sevilla: Monchi, Sánchez-Pizjuán, biancorosso, Kanouté, Betis, Europa League, Emery, Dani Alves, Bono, Banega, Mendilibar, Puerta, Navas, Sergio Ramos, Rakitić, Torino 2014, Lopetegui, Spagna
+Valencia: Mestalla, Benítez, Villa, Cúper, David Silva, Mendieta, Aimar, Cañizares, Peter Lim, Ranieri, Baraja, Ayala, Milano 2001, Kempes, Albelda, Neville, Claudio López, Spagna
+Villarreal: giallo, Riquelme, ceramica, Emery, piccola città, Forlán, Cazorla, Senna, Pellegrini, Giuseppe Rossi, Danzica, Pau Torres, Chukwueze, Pires, Roig, Diego López, Europa League, Gerard Moreno, Manchester United, Parejo, Spagna
+Athletic Bilbao: Baschi, Williams, biancorosso, leoni, Aduriz, Llorente, Bielsa, Valverde, Laporte, Kepa, Unai Simón, Javi Martínez, Coppa del Re, chiatta, Clemente, Zarra, Muniain, Iraola, Spagna
+Real Sociedad: Baschi, Griezmann, Oyarzabal, spiaggia, Xabi Alonso, corona, Merino, Kubo, Odegaard, Isak, Illarramendi, Nihat, Kovačević, Zubimendi, Coppa del Re, Karpin, Alguacil, Bravo, Arconada, Spagna
+Manchester United: Ferguson, Beckham, Rooney, Cantona, Best, Scholes, Mourinho, Barcellona 1999, Cristiano Ronaldo, Glazer, Mosca 2008, Busby, Giggs, Pogba, Keane, Amorim, Inghilterra ~ rosso
+Manchester City: Guardiola, Haaland, sceicchi, Oasis, De Bruyne, Agüero, Balotelli, Mancini, Istanbul 2023, Kompany, Foden, Yaya Touré, Rodri, Gallagher, 93:20, Silva, Tévez, Robinho, Pellegrini, Inghilterra
+Liverpool: Klopp, Gerrard, Istanbul, Salah, Benítez, Suárez, Fernando Torres, Dalglish, Heysel, Shankly, Owen, Carragher, Van Dijk, Slot, Alisson, Ian Rush, Hillsborough, Coutinho, Inghilterra ~ rosso
+Chelsea: Abramovich, Lampard, Drogba, Mourinho, leone, Zola, Conte, Terry, Monaco 2012, Vialli, Hazard, Sarri, Tuchel, Boehly, Di Matteo, Čech, Palmer, Makélélé, Maresca, Inghilterra ~ blu
+Arsenal: Wenger, Henry, invincibili, Bergkamp, Arteta, Highbury, Vieira, Özil, Saka, Parigi 2006, Van Persie, Fàbregas, Hornby, Adams, Pirès, Cole, Ødegaard, Inghilterra ~ rosso
+Tottenham: Kane, Londra, Son, White Hart Lane, Pochettino, Modrić, Bale, Lloris, Conte, Levy, Madrid 2019, Klinsmann, Mourinho, Ardiles, Gascoigne, Vicario, Romero, Postecoglou, Inghilterra ~ bianco
+Newcastle: Shearer, bianco e nero, birra, Tonali, Arabia Saudita, Bruno Guimarães, Keegan, Howe, Isak, Ginola, Pardew, Asprilla, Ben Arfa, Trippier, Milner, Ashley, Benítez, Inghilterra
+Everton: Liverpool, Rooney, derby, Ancelotti, Pickford, Moyes, Lukaku, Cahill, Calvert-Lewin, Fellaini, Neville, Kean, Arteta, Dixie Dean, Tim Howard, Martínez, Lineker, Inghilterra ~ blu
+Bayern Monaco|Bayern Munich|Bayern Munich|Bayern Múnich: Müller, Lewandowski, Robben, Beckenbauer, Kahn, Neuer, Guardiola, Heynckes, Kane, Toni, Ribéry, Wembley 2013, Matthäus, Schweinsteiger, Hoeness, Hitzfeld, Musiala, Germania ~ rosso
+Borussia Dortmund: Klopp, giallo e nero, ape, Reus, Haaland, Lewandowski, Bellingham, Wembley 2013, Hummels, Götze, Dembélé, Ricken, Sancho, Immobile, Matthias Sammer, Hitzfeld, Monaco 1997, autobus, Kehl, Germania
+RB Lipsia|RB Leipzig|RB Leipzig|RB Leipzig: toro, Werner, Nagelsmann, Sassonia, Rangnick, Nkunku, Olmo, Upamecano, Gvardiol, Openda, Szoboszlai, Hasenhüttl, Simons, Rose, Mateschitz, Sabitzer, Forsberg, Konaté, Klopp, Germania ~ giovane
+Bayer Leverkusen: Xabi Alonso, farmacia, imbattuta, Ballack, Wirtz, Schick, Grimaldo, Glasgow 2002, Völler, Lúcio, Zé Roberto, Havertz, Kiessling, Palacios, Berbatov, Boniface, Dublino 2024, Frimpong, Germania
+Schalke 04: minatori, Raúl, Neuer, Ruhr, Huntelaar, Gazprom, Özil, Rakitić, Draxler, Sané, Goretzka, Tedesco, Di Matteo, Howedes, Coppa UEFA 1997, Farfán, McKennie, Kuranyi, Wilmots, Germania ~ blu
+Eintracht Francoforte|Eintracht Frankfurt|Eintracht Francfort|Eintracht Fráncfort: aquila, banche, Europa League, aeroporto, Kostic, rosso e nero, Jović, Haller, Trapp, Götze, Kovač, Glasner, Kamada, Siviglia 2022, Marmoush, Boateng, Rebić, Okocha, Hütter, Rangers, Silva, Germania
+Werder Brema|Werder Bremen|Werder Brême|Werder Bremen: Klose, Özil, Diego, Pizarro, Micoud, Schaaf, Rehhagel, De Bruyne, Völler, Naldo, Mertesacker, Füllkrug, Arnautović, Ailton, Frings, Gnabry, Germania ~ verde
+Paris Saint-Germain: Mbappé, Ibrahimović, Qatar, Neymar, Messi, Verratti, Cavani, Ancelotti, Donnarumma, Al-Khelaifi, Luis Enrique, Ronaldinho, Beckham, Thiago Silva, Weah, remuntada, Hakimi, Monaco 2025, Tuchel, Leonardo, Francia
+Marsiglia|Marseille|Marseille|Marsella: porto, Champions League 1993, bianco e azzurro, Tapie, Drogba, Deschamps, Papin, De Zerbi, Ribéry, Boli, Payet, Bielsa, Barthez, Gignac, Milan, Voeller, Desailly, Balotelli, Waddle, Rabiot, Francia
+Lione|Lyon|Lyon|Lyon: Juninho, leone, Benzema, Aulas, Lacazette, Rodano, calcio femminile, Lloris, Tolisso, Fekir, Garcia, Malouda, Houllier, Essien, Govou, Umtiti, Le Guen, Paquetá, Textor, Cris, Depay, Francia
+Monaco: Mbappé, Falcao, biancorosso, Trezeguet, Henry, Wenger, Deschamps, Gelsenkirchen 2004, Giuly, Weah, Fàbregas, Bernardo Silva, Morientes, Barthez, Jardim, Ranieri, Klinsmann, Evra, Francia
+Lilla|Lille|Lille|Lille: Hazard, Belgio, Galtier, Osimhen, Leão, Gervinho, Rudi Garcia, Cabaye, Maignan, Yılmaz, David, Campos, Pépé, Bielsa, Zhegrova, Botman, Fonseca, Giroud, Renato Sanches, Francia ~ nord, rosso
+Nizza|Nice|Nice|Niza: Balotelli, aquila, rosso e nero, Favre, Ratcliffe, Lloris, Vieira, Ben Arfa, Seri, Todibo, Farioli, Thuram, Dante, Digard, Puel, Ospina, Boga, Ranieri, Pépé, Francia
+Rennes: Bretagna, Camavinga, Dembélé, rosso e nero, Pinault, crêpe, Doku, Čech, Raphinha, Mendy, Gourcuff, Terrier, Genesio, Coppa di Francia 2019, Ben Arfa, Wiltord, Frei, Tel, Gyan, Kallström, Sampaoli, Francia
+Saint-Étienne: Platini, minatori, Aubameyang, derby, dieci titoli, Rocheteau, Curković, Larqué, Glasgow 1976, Herbin, Galtier, Manufrance, Matuidi, Saliba, Perrin, Puel, Batlles, Fofana, Francia ~ verde
+Ajax: Amsterdam, Cruyff, vivaio, De Ligt, ten Hag, calcio totale, Van Basten, Van der Sar, Ibrahimović, Michels, Bergkamp, Litmanen, Kluivert, Seedorf, Suárez, Ziyech, De Jong, Vienna 1995, Overmars, Davids, Olanda
+PSV Eindhoven: lampadina, Romário, Van Nistelrooy, biancorosso, Ronaldo, Hiddink, Gakpo, Koeman, Gullit, Van Bommel, Robben, Park Ji-sung, Cocu, Stam, Lozano, Bosz, Bergwijn, Farfán, Stoccarda 1988, Advocaat, Olanda
+Feyenoord: Rotterdam, porto, Van Persie, biancorosso, Slot, Conference League, operai, Kuyt, Kökçü, Mourinho, Van Hooijdonk, Koeman, Santiago Giménez, Gullit, Larsson, Coppa UEFA 2002, Van Bronckhorst, Happel, De Vrij, Tomasson, Hartman, Olanda
+AZ Alkmaar: Van Gaal, banca, lettere, Koopmeiners, Altidore, Weghorst, Boadu, Vlaar, Slot, Reijnders, Dembélé, Pellè, scudetto 2009, Sporting Lisbona, Advocaat, Co Adriaanse, Gudjohnsen, Scheringa, Olanda ~ rosso
+Twente: Enschede, cavallo, McClaren, Arnautović, regione, Bryan Ruiz, Nkufo, Ziyech, scudetto 2010, Tadić, Promes, Luuk de Jong, Theo Janssen, Preud'homme, Douglas, Wout Brama, Chadli, Kenneth Perez, Fred Rutten, Inter, Olanda ~ rosso
+Utrecht: Van Basten, canali, biancorosso, Kuyt, Galgenwaard, treni, Haller, Labyad, ten Hag, Klaiber, Dries Mertens, Vorm, Wouters, Strootman, Du Chatinier, Napoli, Barkas, Coppa d'Olanda, Kerk, Olanda
+Benfica: Eusébio, Lisbona, maledizione, Guttmann, Rui Costa, Di María, João Félix, David Luiz, Mourinho, Jorge Jesus, Darwin Núñez, Jonas, Trapattoni, Enzo Fernández, Simão, Amsterdam 1962, Ederson, Rúben Dias, Otamendi, Portogallo ~ rosso
+Porto: Mourinho, vino, Deco, Champions League 2004, Falcao, ponte, Villas-Boas, Hulk, Vitor Baía, Pepe, Casillas, Quaresma, James Rodríguez, Conceição, Madjer, Diogo Costa, Farioli, Luis Díaz, Gelsenkirchen 2004, Jardel, Portogallo
+Sporting Lisbona|Sporting CP|Sporting Portugal|Sporting de Lisboa: Cristiano Ronaldo, leone, Amorim, vivaio, Figo, Gyökeres, Nani, Bruno Fernandes, Quaresma, Rui Patrício, Liedson, Slimani, Moutinho, Palhinha, Mihajlovic, Jardel, Peseiro, Nuno Mendes, Raphinha, Portogallo ~ verde
+Braga: stadio nella roccia, Arsenal, Minho, Amorim, arcivescovo, guerrieri, Dublino 2011, Trincão, Paulinho, Horta, Vitinha, Jorge Jesus, Domingos, Eder, Rafa Silva, Souto de Moura, Carvalhal, Alan, Matheus, Galeno, Conceição, Portogallo ~ nord, rosso
+Gianluigi Buffon: Superman, Juventus, Parma, Berlino 2006, Ilaria D'Amico, Carrara, Paris Saint-Germain, Coppa UEFA, Cardiff, Serie B, Trezeguet, Lippi, Thuram, Genoa, capo delegazione, Mondiale 1998, scommesse, Ancelotti ~ portiere
+Iker Casillas: Real Madrid, Sudafrica 2010, Porto, Robben, Mourinho, Iniesta, Sara Carbonero, Móstoles, Glasgow 2002, Vienna 2008, Lisbona 2014, Raúl, Johannesburg, portiere, Spagna ~ capitano, rigore, numero 1
+Manuel Neuer: Bayern Monaco, Schalke 04, Brasile 2014, sci, Gelsenkirchen, Guardiola, Lahm, Rio de Janeiro, Müller, Raúl, Algeria, Ulreich, Lisbona 2020, ter Stegen, Germania ~ portiere, capitano, biondo, alto
+Petr Čech: Chelsea, Repubblica Ceca, Arsenal, batteria, hockey, Monaco 2012, Premier League, Rennes, Mourinho, Drogba, Reading, Plzeň, Euro 2004, Lampard, Rosický, casco, rigore di Robben, Nedvěd, Schweinsteiger ~ portiere, dirigente
+Edwin van der Sar: Juventus, Manchester United, Ajax, Mosca 2008, gambe lunghe, Fulham, Ferguson, Vienna 1995, Buffon, Anelka, Ancelotti, Van Gaal, Ryan Giggs, Noordwijk, Vidić, Litmanen, Olanda ~ portiere, dirigente, alto
+Oliver Kahn: Bayern Monaco, Pallone d'oro, 2002, banana, Karlsruhe, Lehmann, Matthäus, Yokohama, Milano 2001, Ronaldo, Barcellona 1999, Hitzfeld, golf, Ballack, Germania ~ portiere, dirigente, biondo, urlo
+David De Gea: Manchester United, fax, Fiorentina, riflessi, Atlético Madrid, Ferguson, Mourinho, Van Gaal, Edurne, Palladino, Europa League, rigore di Danzica, Simeone, Russia 2018, Cristiano Ronaldo, Onana, Spagna ~ portiere, piedi, magro
+Thibaut Courtois: Real Madrid, Chelsea, Champions League 2022, Atlético Madrid, Genk, braccia lunghe, Simeone, De Bruyne, Mourinho, Ancelotti, Liverpool, Russia 2018, padel, Lisbona 2014, Vinícius, Tedesco, Čech, Belgio ~ portiere, crociato, alto
+Marc-André ter Stegen: Barcellona, riserva di Neuer, Borussia Mönchengladbach, Girona, Luis Enrique, Berlino 2015, Neuer, Messi, Flick, Claudio Bravo, Szczęsny, Confederations Cup, Zubizarreta, schiena, Euro 2024, Germania ~ portiere, capitano, biondo, ginocchio, piedi
+Alisson Becker: Roma, Liverpool, Salah, Champions League 2019, Klopp, Szczęsny, Madrid 2019, Porto Alegre, Internacional, Ederson, Spalletti, West Bromwich, Karius, Barcellona 3-0, Monchi, Firmino, Brasile ~ portiere, bello, gol di testa, barba
+Ederson: Manchester City, rilanci, Guardiola, Benfica, Fenerbahçe, Alisson, Rio Ave, Istanbul 2023, San Paolo, Aston Villa, Kompany, Walker, rigorista, Donnarumma, De Bruyne, Stones, Brasile ~ portiere, assist, piedi, tatuaggio
+Jan Oblak: Slovenia, Atlético Madrid, Simeone, Benfica, muro, porta inviolata, Courtois, Griezmann, Liverpool, Milano 2016, Olimpia Lubiana, Godín, Lisbona, Euro 2024, Cristiano Ronaldo, fratello, Koke, Handanovič ~ portiere, capitano
+Keylor Navas: Costa Rica, Real Madrid, tre Champions, Paris Saint-Germain, fede, Levante, Nottingham Forest, Pumas, Zidane, De Gea, Cristiano Ronaldo, Ancelotti, Donnarumma, Brasile 2014, Cardiff, Kiev 2018, Mbappé, Albacete, Luis Enrique, Tuchel, Bale ~ portiere
+Sergio Ramos: Real Madrid, cartellino rosso, minuto 93, Siviglia, Pilar Rubio, rigore a cucchiaio, Salah, Lisbona 2014, Mourinho, Paris Saint-Germain, Sudafrica 2010, Piqué, Monterrey, toro, Marcelo, Camas, Coppa del Re, Pirlo, Spagna ~ capitano, tatuaggio
+Gerard Piqué: Barcellona, Kings League, Casio, Manchester United, Waka Waka, Ferguson, Puyol, presidente, Guardiola, Coppa Davis, Saragozza, Andorra, Messi, Sergio Ramos, arbitri, Arabia Saudita, poker, Spagna ~ alto
+Carles Puyol: capelli ricci, Barcellona, semifinale 2010, cuore, catalano, leone, Guardiola, Piqué, Germania 2010, Parigi 2006, Ronaldinho, Durban, Tarzan, Roma 2009, Xavi, Van Gaal, Rijkaard, Spagna ~ capitano, ginocchio, bandiera
+Giorgio Chiellini: Juventus, Pisa, laurea, Wembley 2021, Saka, naso rotto, Livorno, Bonucci, Conte, Los Angeles, Suárez, Barzagli, gorilla, Cardiff, Fiorentina, Allegri ~ dirigente, crociato, capitano
+Leonardo Bonucci: Juventus, Milan, Wembley 2021, Viterbo, BBC, sgabello, Conte, Bari, Chiellini, Union Berlino, Fenerbahçe, Cardiff, Allegri, Barzagli, Inter, Pirlo, Mancini ~ capitano, rigore
+Alessandro Nesta: Lazio, Milan, Berlino 2006, Messi, bandana, Cannavaro, Maldini, Miami, Cragnotti, Eriksson, Manchester 2003, Thiago Silva, Monza, Perugia, Frosinone, Pirlo, Istanbul, Reggiana, Atene 2007 ~ infortunio, elegante
+Virgil van Dijk: Liverpool, Southampton, codino, Celtic, Champions League 2019, torre, Pallone d'oro sfiorato, Klopp, Groningen, Pickford, Salah, Madrid 2019, Gomez, Slot, Breda, De Ligt, Alisson, Olanda ~ capitano, crociato
+Nemanja Vidić: Serbia, Manchester United, Ferdinand, Inter, roccia, Spartak Mosca, Ferguson, duro, Mosca 2008, Stella Rossa, Fernando Torres, Evra, Rooney, Van der Sar, Roma 2009, Mazzarri, Belgrado, Drogba ~ capitano
+Rio Ferdinand: Manchester United, Vidić, Leeds, antidoping dimenticato, West Ham, carnevale, Ferguson, Mosca 2008, Cristiano Ronaldo, John Terry, Peckham, fratello Anton, Lampard, Evra, pugilato, Queens Park Rangers, Rooney, Inghilterra ~ capitano, televisione
+Thiago Silva: Milan, Paris Saint-Germain, Chelsea, quarantenne, Fluminense, o monstro, lacrime, Nesta, Ibrahimović, Leonardo, Tuchel, Porto 2021, Ancelotti, David Luiz, Allegri, Neymar, Porto, scudetto 2011, Brasile ~ capitano
+Mats Hummels: Borussia Dortmund, Bayern Monaco, Roma, gol alla Francia, Klopp, Wembley 2013, Götze, Brasile 2014, Boateng, Real Madrid, Cathy, Ranieri, Reus, Guardiola, Maracanã, autogol, Germania ~ bello, barba, elegante
+Vincent Kompany: Manchester City, gol al Leicester, Burnley, Bayern Monaco, Anderlecht, Mancini, Agüero, Guardiola, Amburgo, Hazard, Congo, 93:20, De Bruyne, Kane, Pellegrini, MBA, polpaccio, Belgio ~ allenatore, capitano
+Marcelo: Real Madrid, capelli ricci, Fluminense, stop, Cristiano Ronaldo, Mourinho, Roberto Carlos, Lisbona 2014, Olympiacos, Zidane, figlio Enzo, Libertadores, Ancelotti, Rio de Janeiro, Sergio Ramos, autogol, Neymar, Brasile ~ terzino, sorriso, sinistro
+Dani Alves: Barcellona, banana, Juventus, quarantatré trofei, Siviglia, vestiti strani, Messi, Guardiola, Paris Saint-Germain, Cardiff, Allegri, San Paolo, Pumas, Neymar, Bahia, Tokyo 2020, Roma 2009, Berlino 2015, Brasile ~ terzino
+Philipp Lahm: Bayern Monaco, Brasile 2014, zero rossi, intelligente, Euro 2024, Guardiola, Schweinsteiger, Stoccarda, Wembley 2013, Heynckes, Germania 2006, Costa Rica, Müller, Löw, organizzatore, Rio de Janeiro, Robben, Kahn, Germania ~ terzino, capitano, piccolo
+Maicon: Inter, triplete, gol alla Juventus, Manchester City, Roma, Bale, Mourinho, Mancini, Eto'o, Monaco, Zanetti, Sudafrica 2010, Corea del Nord, Madrid 2010, Garcia, Cruzeiro, Zambrotta, Julio Cesar, Criciúma, Brasile ~ terzino, potenza
+Cafu: Roma, Milan, tre finali, Capello, Totti, Istanbul, San Paolo, Yokohama, Roberto Carlos, Saragozza, Ancelotti, scudetto 2001, Dida, Atene 2007, Kaká, Jardim Irene, Brasile ~ terzino, capitano, sorriso
+Roberto Carlos: Real Madrid, cosce, Inter, Francia 1997, tre dita, Corinthians, Anzhi, Fenerbahçe, Hodgson, Zidane, Cafu, Glasgow 2002, Raúl, Palmeiras, Figo, Yokohama, Seedorf, Galácticos, Brasile ~ terzino, sinistro
+Ashley Cole: Chelsea, Arsenal, Cheryl, Roma, foto di Roma, invincibili, Mourinho, Wenger, Monaco 2012, Drogba, Los Angeles, Cristiano Ronaldo, Gallas, Garcia, Lampard, tradimento, Derby County, Robben, Inghilterra ~ terzino, sinistro
+Trent Alexander-Arnold: Liverpool, Real Madrid, corner rapido, tre nomi, Klopp, Barcellona 4-0, Origi, Madrid 2019, Robertson, Southgate, Bellingham, Salah, Gerrard, scacchi, Xabi Alonso, fischi, Inghilterra ~ terzino, punizione, destro, assist
+Theo Hernández: Milan, fratello, treno, Al-Hilal, coast to coast, Real Madrid, Atalanta, Leão, Pioli, Maldini, Simeone, Inzaghi, Marsiglia, scudetto 2022, San Siro, Real Sociedad, Giroud, Qatar 2022, Francia ~ terzino, sinistro
+Achraf Hakimi: Marocco, Inter, Paris Saint-Germain, cucchiaio alla Spagna, mamma, Real Madrid, Borussia Dortmund, Conte, Qatar 2022, Mbappé, Madrid, Monaco 2025, Haaland, scudetto 2021, Luis Enrique, Getafe, Lukaku, Dembélé ~ terzino, rigore, velocità
+João Cancelo: Juventus, Manchester City, Inter, tre dita, Barcellona, prestito, Arabia Saudita, Guardiola, Allegri, Benfica, Al-Hilal, Valencia, Walker, Bayern Monaco, Flick, rapina, Spalletti, Barreiro, Cristiano Ronaldo, Portogallo ~ terzino
+Alphonso Davies: Canada, Bayern Monaco, rifugiato, TikTok, Vancouver, Barcellona 8-2, Ghana, Lisbona 2020, Edmonton, Flick, Alaba, Kompany, Qatar 2022, fuso orario, Coman, Kimmich, Müller ~ terzino, crociato, sinistro, velocità
+Andrea Pirlo: maestro, vino, Juventus, Milan, cucchiaio, Berlino 2006, Brescia, Ancelotti, Conte, Gattuso, New York, Atene 2007, Reggina, Flero, Buffon, Sampdoria, Hart, Mazzone, Germania 2006, Cristiano Ronaldo ~ punizione, barba
+Xavi: Barcellona, Iniesta, girarsi, Qatar, Sudafrica 2010, metronomo, Guardiola, Al-Sadd, Vienna 2008, Messi, Terrassa, Busquets, Laporta, Roma 2009, Luis Enrique, Berlino 2015, Parigi 2006, Aragonés, Gavi, Spagna
+Andrés Iniesta: Barcellona, calvo, Giappone, vino, Stamford Bridge, Illusionista, Xavi, Guardiola, Albacete, Chelsea, Johannesburg, Jarque, Kobe, Fuentealbilla, Casillas, Roma 2009, depressione, Emirati, Euro 2012, Spagna
+Luka Modrić: Real Madrid, Pallone d'oro 2018, fascia tra i capelli, Milan, esterno, quarantenne, Cruijff, Tottenham, Zara, Kroos, Dinamo Zagabria, Russia 2018, guerra, Ancelotti, Allegri, Mourinho, Casemiro, Rakitić, Zidane, pastore, Croazia
+Toni Kroos: Real Madrid, precisione, cecchino, Bayern Monaco, scarpe bianche, 7-1, Euro 2024, Modrić, Casemiro, Leverkusen, Greifswald, Rio de Janeiro, Zidane, Guardiola, podcast, Ancelotti, Heynckes, fratello Felix, Svezia, Germania ~ ritiro
+Sergio Busquets: Barcellona, polpo, Messi, Miami, cucù, Xavi, Guardiola, Iniesta, Thiago Motta, Sudafrica 2010, Badia, padre portiere, Vienna 2008, Beckham, Luis Enrique, Jordi Alba, Roma 2009, Spagna ~ simulazione, magro
+Xabi Alonso: Bayer Leverkusen, Liverpool, Istanbul, Real Madrid, Wirtz, Benítez, Real Sociedad, Mourinho, De Jong, Guardiola, padre, Gerrard, Bayern Monaco, Sudafrica 2010, Tolosa, Ancelotti, Milan, Istanbul 2005, Spagna ~ allenatore, elegante, barba
+Steven Gerrard: Liverpool, scivolone, Istanbul, Rangers, Benítez, Aston Villa, Xabi Alonso, Los Angeles, Suárez, Demba Ba, Lampard, Hillsborough, Cardiff, Fernando Torres, Arabia Saudita, Carragher, Milan, Inghilterra ~ capitano, tiro da fuori, bandiera
+Frank Lampard: Chelsea, gol fantasma, inserimento, Mourinho, latino, Germania 2010, West Ham, Terry, Monaco 2012, Drogba, New York, Derby County, Manchester City, Redknapp, Barcellona, Everton, Gerrard, Coventry, Makélélé, Inghilterra ~ allenatore
+Paul Scholes: Manchester United, rosso di capelli, asma, Ferguson, timido, ritorno dal ritiro, Beckham, Giggs, Barcellona, Neville, Keane, Salford, Mosca 2008, Oldham, Butt, Zidane, Xavi, Inghilterra ~ televisione, tiro da fuori
+Patrick Vieira: Arsenal, Inter, Keane, invincibili, gambe lunghe, Senegal, Crystal Palace, Milan, Wenger, Henry, Juventus, Mourinho, Manchester City, New York, Nizza, Genoa, Highbury, Cannes, Capello, Mondiale 1998, Strasburgo, Francia
+Paul Pogba: Juventus, capelli colorati, dab, doping, Manchester United, polpo, fratello, Conte, Mourinho, Allegri, Russia 2018, Ferguson, Monaco, Raiola, Kanté, Lagny, Pirlo, Mosca, Cardiff, Guinea, Francia
+N'Golo Kanté: Leicester, Chelsea, Mini, polmoni, Al-Ittihad, Conte, Ranieri, Tuchel, Messi, Porto 2021, Russia 2018, Caen, Vardy, Pogba, Euro 2024, Mali, monopattino, Benzema, Francia ~ umile, sorriso
+Kevin De Bruyne: Manchester City, rosso di capelli, Napoli, Wolfsburg, guance rosse, Courtois, Conte, Guardiola, Haaland, Istanbul 2023, Agüero, Mourinho, Genk, Lukaku, Werder Brema, Brasile, naso, Foden, Hazard, Belgio ~ cross
+Jude Bellingham: Real Madrid, Hey Jude, braccia aperte, Borussia Dortmund, Birmingham, numero 5, Haaland, Ancelotti, Kane, Clásico, Slovacchia, fratello Jobe, Wembley 2024, Kroos, spalla, Vinícius, Stourbridge, Golden Boy, Xabi Alonso, Inghilterra ~ giovane
+Lionel Messi: Barcellona, Pallone d'oro, Antonella, Qatar 2022, Guardiola, Ronaldinho, Maradona, Neymar, tovagliolo, Suárez, Roma 2009, Paris Saint-Germain, Maracanã, Di María, Beckham, ormone della crescita, Lautaro Martínez, Neuer, Cile, Argentina ~ sinistro
+Cristiano Ronaldo: Real Madrid, addominali, Juventus, Madeira, Arabia Saudita, Ferguson, Mourinho, Sporting Lisbona, rovesciata, Messi, Euro 2016, Allegri, Rooney, Mosca 2008, hotel, Cardiff, Coca-Cola, Bale, orologio, Quaresma, Portogallo
+Neymar: Santos, Paris Saint-Germain, Barcellona, compleanno della sorella, Messi, Mbappé, Colombia, Al-Hilal, Rio 2016, Suárez, Cavani, remuntada, Berlino 2015, poker, Lisbona 2020, padre, Brasile ~ crociato, capelli
+Kylian Mbappé: Real Madrid, Paris Saint-Germain, tripletta in finale, Bondy, Monaco, Messi, Russia 2018, Pelé, Deschamps, Camerun, Ancelotti, Neymar, mamma, Macron, maschera, Henry, Falcao, Lussemburgo, Francia ~ velocità
+Ronaldinho: Barcellona, denti, Milan, feste, traversa, samba, Porto Alegre, Paris Saint-Germain, Parigi 2006, Seaman, Rijkaard, Messi, Atlético Mineiro, tunnel, Bernabéu, Deco, Eto'o, Pallone d'oro 2005, Leonardo, fratello, Brasile ~ sorriso
+Ronaldo|Ronaldo Nazário|Ronaldo Nazário|Ronaldo Nazário: Inter, Real Madrid, Giappone 2002, pancia, PSV Eindhoven, Barcellona, Lippi, Milan, Simeone, Corinthians, Moratti, Yokohama, Zamorano, Valladolid, Roma, Vieri, Mondiale 1998, Kahn, Parigi, Brasile ~ ginocchio
+Erling Haaland: Norvegia, Manchester City, vichingo, codino, Borussia Dortmund, latte, meditazione, Salisburgo, Guardiola, Leeds, Raiola, Istanbul 2023, De Bruyne, padre, Honduras, Bryne, Bellingham, Ødegaard, Keane, tripletta
+Robert Lewandowski: Polonia, Bayern Monaco, Barcellona, cinque gol in nove minuti, Borussia Dortmund, Scarpa d'oro, moglie nutrizionista, numero 9, Klopp, Guardiola, Lech Poznań, Real Madrid, Müller, Wembley 2013, Lisbona 2020, Pallone d'oro mancato, Varsavia, Reus, Flick, Yamal, Genoa, Messi, Wolfsburg
+Zlatan Ibrahimović: Svezia, Milan, ego, naso, rovesciata, Malmö, codino, Juventus, Inter, Guardiola, Ajax, Raiola, Mourinho, Los Angeles, Paris Saint-Germain, Sanremo, Bosnia, Lukaku, Materazzi, scudetto 2022, bicicletta, Allegri
+Luis Suárez: Liverpool, Barcellona, mano col Ghana, esame di italiano, denti, Messi, Ajax, Perugia, Neymar, Evra, Gerrard, Miami, Atlético Madrid, Salto, Sudafrica 2010, Berlino 2015, Klopp, Scarpa d'oro, Brasile 2014, Cavani, Uruguay
+Edinson Cavani: Napoli, Paris Saint-Germain, Palermo, pesca, Manchester United, Suárez, Lavezzi, Mazzarri, Ibrahimović, Boca Juniors, Neymar, Valencia, Salto, Russia 2018, Zamparini, Solskjær, Coppa Italia, Miccoli, Mbappé, Uruguay ~ capelli lunghi
+Ruud van Nistelrooy: Manchester United, Real Madrid, cavallo, opportunista, PSV Eindhoven, Ferguson, Keown, Capello, Beckham, Leicester City, Vieira, Cristiano Ronaldo, Amburgo, Málaga, Oss, Fulham, Amorim, Euro 2004, Van Persie, Olanda ~ ginocchio
+Filippo Inzaghi: fuorigioco, Milan, Atene 2007, fratello Simone, Juventus, opportunista, Del Piero, Piacenza, Ancelotti, Liverpool, Atalanta, Benevento, Shevchenko, Zidane, Salernitana, Repubblica Ceca, Pisa, bresaola, Manchester 2003, Venezia, Kaká ~ urlo
+Christian Vieri: Inter, veline, Australia, dieci squadre, Ronaldo, Lazio, Atlético Madrid, Prato, Corea 2002, Juventus, Moratti, Cassano, Adani, discoteca, Milan, Francia 1998, Canalis, Costanza Caracciolo, 90 miliardi, padre ~ sinistro
+Luca Toni: orecchio, Fiorentina, Bayern Monaco, Verona, Berlino 2006, Modena, Ribéry, Palermo, Prandelli, Scarpa d'oro, Juventus, Roma, Ucraina, Zamparini, Getafe, Pavullo, Lippi, Brescia, Mandorlini, Dubai, capocannoniere ~ alto
+Thierry Henry: Arsenal, statua, mano con l'Irlanda, Barcellona, invincibili, Wenger, Juventus, Monaco, Bergkamp, Vieira, Guardiola, New York, Parigi 2006, Mondiale 1998, Como, Highbury, Ancelotti, Belgio, triplete, Les Ulis, Francia ~ televisione, elegante
+Arjen Robben: calvo, Bayern Monaco, Wembley 2013, Casillas, Chelsea, vetro, Ribéry, PSV Eindhoven, Real Madrid, Groningen, Van Gaal, Mourinho, Čech, Guardiola, Johannesburg, Messico, Madrid 2010, Dortmund, Sneijder, Olanda ~ simulazione
+Franck Ribéry: cicatrice, Bayern Monaco, Fiorentina, Pallone d'oro sfiorato, Salernitana, bistecca d'oro, Robben, Marsiglia, Wembley 2013, Galatasaray, Van Gaal, Boulogne, Zidane, Toni, Germania 2006, Commisso, Metz, Lahm, Islam, Guardiola, Francia
+Mohamed Salah: Egitto, Liverpool, Roma, Ramos, Fiorentina, Ramadan, Klopp, Spalletti, Mourinho, Chelsea, Kiev 2018, Basilea, Mané, Totti, Il Cairo, Madrid 2019, Slot, Firmino, Montella, trofeo dei gol ~ sinistro
+Sadio Mané: Senegal, Liverpool, ospedale donato, Bayern Monaco, telefono rotto, Coppa d'Africa, Arabia Saudita, Salah, Klopp, Southampton, Firmino, Metz, Cristiano Ronaldo, Salisburgo, Madrid 2019, Egitto, Sané, pugno, tripletta, Koulibaly ~ umile
+Raheem Sterling: Manchester City, Giamaica, Liverpool, corsa strana, Chelsea, Wembley, tatuaggio del fucile, Guardiola, Suárez, Gerrard, Arsenal, Queens Park Rangers, Kingston, Gabriel Jesus, Porto 2021, Boehly, Danimarca, Feyenoord, razzismo, Rodgers, Inghilterra
+Lorenzo Insigne: Napoli, tiraggiro, Toronto, Pescara, Wembley 2021, Frattamaggiore, Sarri, Mertens, Callejón, Mazzarri, Ventura, Zeman, De Laurentiis, Immobile, Verratti, scudetto sfiorato, dieci, Belgio, Benítez, Hamšík ~ capitano, piccolo
+Federico Chiesa: figlio d'arte, Fiorentina, Juventus, Liverpool, Wembley 2021, Austria, Allegri, Klopp, Slot, Spagna, Mancini, Pirlo, Commisso, padre Enrico, Pioli, scuola americana, Porto, Genova, Vlahović, Italiano ~ crociato, ginocchio
+Karim Benzema: Real Madrid, Pallone d'oro 2022, Lione, mano fasciata, Valbuena, gatto, Arabia Saudita, Mourinho, Cristiano Ronaldo, Zidane, Ancelotti, Bale, Deschamps, Kanté, Karius, Vinícius, Paris Saint-Germain, Cardiff, ricatto, Liverpool, Fekir, Francia
+Sergio Agüero: Manchester City, genero di Maradona, cuore, Barcellona, Twitch, Mancini, Guardiola, Independiente, Atlético Madrid, Forlán, Balotelli, Messi, Queens Park Rangers, Quilmes, Tévez, Maradona, Porto 2021, Qatar 2022, Simeone, Argentina
+Didier Drogba: Costa d'Avorio, Chelsea, Monaco 2012, elefante, guerra civile, Marsiglia, rigore decisivo, Mourinho, Lampard, Galatasaray, Montréal, Shanghai, Ancelotti, Mosca 2008, Bayern Monaco, Vidić, Eto'o, Gourcuff, Guingamp, Čech, federazione ~ potenza
+Wayne Rooney: Manchester United, rovesciata, Everton, bulldog, Coleen, Cristiano Ronaldo, Ferguson, Liverpool, Derby County, Washington, Plymouth, Mosca 2008, Euro 2004, Arsenal, moglie detective, Van Nistelrooy, Birmingham, Portogallo, pugilato, Inghilterra
+Samuel Eto'o: Camerun, Barcellona, Inter, triplete, leone, Maiorca, federazione, Mourinho, Guardiola, Ibrahimović, Ronaldinho, Sampdoria, Anzhi, Chelsea, Real Madrid, Milito, Roma 2009, Parigi 2006, Madrid 2010, Balotelli, Messi ~ terzino
+Harry Kane: Tottenham, Bayern Monaco, Scarpa d'oro, rigore sbagliato, uragano, Son, Pochettino, Russia 2018, Mourinho, Wembley 2021, Beckham, Kompany, Francia, golf, Leicester City, Rooney, Madrid 2019, Millwall, Musiala, Inghilterra ~ capitano
+Alan Shearer: Newcastle, Blackburn, braccio alzato, 260 gol, record, Wembley 1996, Southampton, Keegan, Dalglish, Euro 1996, Lineker, Ginola, Gascoigne, Sheringham, lamiere, Bobby Robson, Keane, BBC, Tyne, Inghilterra ~ televisione
+Diego Armando Maradona|Diego Maradona|Diego Maradona|Diego Maradona: Napoli, Messico 1986, sigaro, Buenos Aires, dieci, Careca, Bilardo, Ferlaino, Barcellona, Boca Juniors, Goikoetxea, USA 1994, Fidel Castro, Sudafrica 2010, Coppa UEFA, Siviglia, Pelé, Bagni, Messi, Shilton, Argentina
+Pelé: Santos, mille gol, tre Mondiali, Fuga per la vittoria, Svezia 1958, dieci, Garrincha, New York, Messico 1970, Maradona, Banks, Stallone, ministro, Burgnich, Cile 1962, Viagra, Mbappé, Zagallo, Carlos Alberto, Italia, Brasile
+Johan Cruyff: Ajax, Barcellona, calcio totale, quattordici, sigaretta, finta, 1974, Michels, Guardiola, Beckenbauer, Wembley 1992, Puma, Feyenoord, figlio Jordi, Koeman, lecca-lecca, Germania Ovest, Neeskens, Milan, rapimento, Amsterdam, Olanda
+Franz Beckenbauer: Bayern Monaco, libero, braccio al collo, 1974, 1990, Cruyff, New York, Müller, Germania 2006, Italia 1990, Messico 1970, Pelé, Amburgo, Matthäus, Sepp Maier, Germania ~ dirigente, allenatore, elegante
+Michel Platini: Juventus, UEFA, Euro 1984, tre Palloni d'oro, Heysel, sdraiato sull'erba, Boniek, Agnelli, Trapattoni, Saint-Étienne, Nancy, Blatter, Tokyo, Spagna 1982, Giresse, Tigana, Michael Laudrup, Joeuf, Qatar 2022, Francia ~ punizione
+Alfredo Di Stéfano: Real Madrid, cinque Coppe dei Campioni, Puskás, rapimento, anni Cinquanta, River Plate, Bogotá, Barcellona, Francisco Gento, Glasgow 1960, Buenos Aires, Eintracht Francoforte, Kopa, Spagna, Bernabéu, Pallone d'oro 1957, Valencia, Espanyol, presidente onorario, Caracas, Argentina
+George Best: Irlanda del Nord, Manchester United, alcol, donne, aeroporto, Belfast, playboy, Busby, Bobby Charlton, Benfica, Denis Law, Pallone d'oro 1968, Wembley 1968, minigonna, sette, Los Angeles, Fulham, boutique, Cruyff
+Roberto Baggio: Juventus, Brescia, buddismo, Fiorentina, USA 1994, Mazzone, Vicenza, Bologna, Inter, Milan, Sacchi, Nigeria, Pallone d'oro 1993, Netflix, Caldogno, caccia, Baresi, sciarpa, Lippi, Cecoslovacchia
+Francesco Totti: Roma, cucchiaio, barzellette, pollice in bocca, selfie, Rolex, Spalletti, Capello, Batistuta, Cassano, Berlino 2006, Euro 2000, De Rossi, Scarpa d'oro, Porta Metronia, Australia, Poulsen, padel, derby, Zeman, Sensi
+Alessandro Del Piero: Juventus, uccellino, linguaccia, gol a giro, Germania 2006, Sydney, Lippi, Padova, Serie B, Trezeguet, Sky, Zidane, Bernabéu, Conegliano, Inzaghi, Tokyo, Baggio, Monaco, India, Udine ~ ginocchio
+Zinédine Zidane: Materazzi, Real Madrid, Juventus, veronica, calvo, Marsiglia, Glasgow, Lippi, Bordeaux, Mondiale 1998, Ronaldo, Berlino 2006, Cristiano Ronaldo, Algeria, Cannes, Figo, Davids, quattro figli, Del Piero, Kiev 2018, Beckham, Leverkusen, Francia
+Juan Román Riquelme: Boca Juniors, Villarreal, Topo Gigio, tunnel, triste, Bombonera, presidente, Barcellona, Lehmann, Van Gaal, Bianchi, Argentinos Juniors, Real Madrid, Pellegrini, Maradona, Germania 2006, Palermo, Tokyo, Libertadores, Makélélé, Argentina
+Rui Costa: Fiorentina, Milan, Benfica, calzettoni bassi, presidente, dieci, Batistuta, Cecchi Gori, Kaká, Figo, Ancelotti, Terim, Manchester 2003, Ranieri, Mourinho, Euro 2004, Lisbona, Trapattoni, Toldo, Coppa Italia, Portogallo ~ assist
+Gianfranco Zola: Chelsea, Sardegna, tacco, Maradona, Napoli, Parma, Vialli, Stoccolma 1998, Nigeria, Oliena, Coppa UEFA, Wembley, Nevio Scala, Watford, West Ham, Asprilla, Ranieri ~ punizione, piccolo
+Marco van Basten: Milan, caviglia, volée 1988, Ajax, ritiro a ventotto anni, tre Palloni d'oro, Gullit, Rijkaard, Sacchi, Monaco 1988, Berlusconi, Capello, Goteborg, San Siro, Barcellona 1989, golf, Cruyff, Marsiglia 1993, Dasaev, Olanda
+Luís Figo: Real Madrid, Barcellona, Inter, tradimento, Pallone d'oro 2000, sette, Zidane, Mourinho, Mancini, Sporting Lisbona, Cristiano Ronaldo, Euro 2004, Rui Costa, Florentino Pérez, Roberto Carlos, Glasgow 2002, Guardiola, Beckham, Almada, Portogallo
+Kaká: Milan, Dio, bravo ragazzo, Pallone d'oro 2007, Real Madrid, Manchester 2007, indice al cielo, Ancelotti, Shevchenko, Atene 2007, San Paolo, Mourinho, Orlando, Berlusconi, piscina, Istanbul, Inzaghi, chiesa, Sudafrica 2010, Leonardo, Cristiano Ronaldo, Brasile
+Andriy Shevchenko: Ucraina, Milan, rigore di Manchester, Chelsea, Pallone d'oro 2004, Dinamo Kiev, golf, Ancelotti, Kaká, Istanbul, Mourinho, Lobanovskyi, Buffon, Genoa, Inzaghi, Chernobyl, Germania 2006, Berlusconi, Rebrov, Euro 2020, Abramovich
+Pavel Nedvěd: Repubblica Ceca, Juventus, Lazio, Pallone d'oro 2003, ammonizione, Lippi, Cragnotti, Manchester 2003, Ibrahimović, Zidane, Agnelli, Euro 1996, Eriksson, Raiola, Real Madrid, Sparta Praga, Serie B, Zeman, maratona ~ dirigente, corsa, biondo
+Rivaldo: Barcellona, Milan, gambe storte, Pallone d'oro 1999, rovesciata al Valencia, Giappone 2002, Van Gaal, Deportivo La Coruña, Ronaldinho, Figo, Bunyodkor, Ancelotti, Palmeiras, Recife, Ronaldo, Olympiacos, Yokohama, denti, figlio, Guardiola, Brasile ~ simulazione
+Romário: Barcellona, USA 1994, mille gol, senatore, spiaggia, feste, Cruyff, Stoičkov, Bebeto, PSV Eindhoven, Vasco da Gama, Flamengo, Atene 1994, Rio de Janeiro, Baresi, Valencia, calcio da spiaggia, Edmundo, Guus Hiddink, Brasile ~ piccolo
+Pep Guardiola: Barcellona, Manchester City, calvo, Bayern Monaco, ossessione, Brescia, Messi, Cruyff, Roma, Mourinho, Haaland, Mazzone, Barcellona 1992, falso nove, Baggio, Istanbul 2023, Bielsa, triplete, cachemire, Ibrahimović, Rodri, nandrolone, Spagna ~ panchina
+José Mourinho: Inter, triplete, manette, Porto, Roma, interprete, Benfica, Fenerbahçe, Setúbal, Chelsea, Guardiola, Tirana, Tottenham, Bobby Robson, Real Madrid, Materazzi, Madrid 2010, Van Gaal, cesto della biancheria, Conte, Eto'o, Portogallo ~ panchina
+Carlo Ancelotti: Real Madrid, Milan, sigaro, tortellini, Brasile, cinque Champions, leader calmo, Sacchi, Kaká, Everton, Reggiolo, Paris Saint-Germain, Chelsea, Juventus, Pirlo, figlio Davide, Napoli, Istanbul, Liedholm, Parma, Vinícius, Bayern Monaco ~ panchina
+Alex Ferguson: Manchester United, Scozia, chewing gum, scarpino a Beckham, naso rosso, ventisei anni, sir, orologio, Cristiano Ronaldo, Barcellona 1999, Aberdeen, Glasgow, Cantona, Giggs, Mosca 2008, Wenger, cavalli, Keane, laburista, Moyes, asciugacapelli, vino ~ panchina
+Jürgen Klopp: Liverpool, Borussia Dortmund, denti, cappellino, abbracci, heavy metal, Red Bull, Salah, Magonza, Van Dijk, Madrid 2019, Lewandowski, Wembley 2013, Barcellona 4-0, Firmino, Foresta Nera, Kiev 2018, Lipsia, occhiali, Reus, Germania ~ panchina
+Arsène Wenger: Arsenal, invincibili, professore, piumino, ventidue anni, occhiali, FIFA, Henry, Mourinho, Monaco, Giappone, Vieira, Weah, Highbury, Ferguson, Strasburgo, Parigi 2006, Fàbregas, broccoli, Bergkamp, zip, Francia ~ panchina
+Diego Simeone: Atlético Madrid, Cholo, vestito nero, gesto, Beckham 1998, figli, Lazio, Inter, Pisa, Griezmann, Milano 2016, Catania, Racing, Lisbona 2014, Godín, Ronaldo, Eriksson, Oblak, River Plate, Cristiano Ronaldo, Juanfran, Argentina ~ panchina, grinta
+Antonio Conte: Juventus, parrucchino, Chelsea, Lecce, agghiacciante, Inter, Napoli, Lippi, Tottenham, Lukaku, Pirlo, Siena, McTominay, Bari, ristorante, Kanté, De Bruyne, scudetto 2021, Euro 2016, Morata, scudetto 2025, Arezzo ~ panchina, urlo
+Arrigo Sacchi: Milan, pressing, Fusignano, scarpe, occhiali da sole, USA 1994, intensità, Van Basten, Baggio, Berlusconi, Parma, Rimini, Gullit, Barcellona 1989, Pasadena, Baresi, Capello, Rijkaard, Atlético Madrid, Mediaset, Ancelotti, Vienna 1990, stress ~ panchina
+Fabio Capello: Milan, Real Madrid, Inghilterra, mascella, opinionista, disciplina, Roma, arte, Totti, Batistuta, Beckham, Russia, Atene 1994, Juventus, Ibrahimović, Van Basten, Wembley 1973, Cassano, scudetto 2001, Sky, Friuli, Berlusconi, Van Nistelrooy ~ panchina
+Marcello Lippi: Berlino 2006, sigaro, Viareggio, Juventus, Cina, Paul Newman, capelli bianchi, Del Piero, Zidane, Totti, Grosso, Inter, Roma 1996, Vialli, Slovacchia, Cannavaro, Manchester 2003, barca, Napoli, Baggio, Materazzi, Sudafrica 2010 ~ panchina
+Massimiliano Allegri: Livorno, Juventus, cappotto lanciato, cavalli, Milan, halma, Ibrahimović, Cardiff, Ambra, Cagliari, Cristiano Ronaldo, Pirlo, Dybala, Conte, Berlino 2015, Pescara, Sassuolo, matrimonio saltato, Mandžukić, scudetto 2011, Seedorf ~ panchina
 #it
-Cagliari @club @sa: Gigi Riva, Sardegna, 1970, quattro mori, rossoblù, Ranieri, mare, Barella
-Verona @club @sa: 1985, Bagnoli, gialloblù, Arena, Toni, Giulietta, mastino, Elkjaer
-Empoli @club @sainf: azzurro, Toscana, Spalletti, Sarri, vivaio, Di Natale, vetro, Castellani
-Lecce @club @sainf: giallorosso, Salento, lupa, Via del Mare, Corvino, barocco, Puglia, Conte
-Parma @club @sa: Tanzi, Parmalat, Buffon, prosciutto, Tardini, Coppa UEFA, gialloblù, Crespo, formaggio, Emilia, Cannavaro, Thuram
-Monza @club @sainf: Berlusconi, Galliani, Formula 1, Brianza, Pessina, biancorosso, Palladino, autodromo
-Como @club @sainf: lago, Fàbregas, Hartono, George Clooney, azzurro, Nico Paz, seta, Henry
-Venezia @club @sainf: laguna, maglia bella, gondola, Penzo, arancioneroverde, Recoba, leone, isola
-Palermo @club @sainf: rosanero, Zamparini, Dybala, Cavani, arancina, Barbera, Miccoli, Toni
-Brescia @club @sainf: Baggio, leonessa, Mazzone, Cellino, Tonali, Rigamonti, V bianca, Guardiola
-Perugia @club @sainf: Gaucci, Materazzi, Nakata, grifone, cioccolato, Curi, Umbria, Gheddafi
-Bari @club @sainf: galletto, San Nicola, Cassano, Matarrese, biancorosso, focaccia, Renzo Piano, Puglia
-Ciro Immobile @p @att @ITA: Lazio, Scarpa d'oro, Torre Annunziata, Jessica, tram, Besiktas, Zeman
-Mauro Icardi @p @att @ARG: Wanda Nara, Inter, Maxi López, Galatasaray, fascia tolta, Instagram, Sampdoria
-Gonzalo Higuaín @p @att @ARG: Napoli, Juventus, novanta milioni, 36 gol, pancia, Pipita, Real Madrid
-Antonio Di Natale @p @att @ITA: Udinese, Totò, no alla Juventus, Empoli, due volte capocannoniere, piccolo, Euro 2012
-Fabio Quagliarella @p @att @ITA: Sampdoria, gol impossibili, stalker, Napoli, Castellammare, tacco, 2019
-Victor Osimhen @p @att: Nigeria, Napoli, mascherina, Galatasaray, scudetto 2023, colpo di testa, Lagos, Lilla
-Lautaro Martínez @p @att @ARG: Inter, Toro, capitano, Agustina, Bahía Blanca, Racing, 2024
-Franco Baresi @p @dif @ITA: Milan, libero, numero 6 ritirato, rigore di Pasadena, piscinin, menisco, USA 1994
-Paolo Maldini @p @dif @ITA: Milan, bandiera, Cesare, tre, occhi azzurri, cinque Champions, dirigente
-Fabio Cannavaro @p @dif @ITA: Pallone d'oro 2006, Berlino 2006, Napoli, Juventus, piccolo, Cina, Parma
-Giacinto Facchetti @p @dif @ITA: Inter, terzino, presidente, Treviglio, Mazzola, anni Sessanta, signorile
-Gaetano Scirea @p @dif @ITA: Juventus, libero, mai espulso, Polonia, incidente, Spagna 1982, signore
-Dino Zoff @p @por @ITA: Spagna 1982, Juventus, quarantenne, Pertini, carte sull'aereo, Friuli, silenzioso
-Walter Zenga @p @por @ITA: Inter, Uomo Ragno, Italia 1990, Caniggia, Simona Ventura, Dubai, allenatore
-Gianluigi Donnarumma @p @por @ITA: Milan, Raiola, Paris Saint-Germain, Wembley 2021, giovane, Dollarumma, alto
-Paolo Rossi @p @att @ITA: Spagna 1982, Pablito, Brasile 3-2, calcioscommesse, Juventus, Vicenza, Pallone d'oro 1982
-Gigi Riva @p @att @ITA: Cagliari, Rombo di Tuono, sinistro, 35 gol, Messico 1970, no alla Juventus, Leggiuno
-Marco Tardelli @p @cen @ITA: urlo, Spagna 1982, Juventus, Pertini, Schizzo, Irlanda, Toscana
-Gianluca Vialli @p @att @ITA: Sampdoria, Juventus, Chelsea, Mancini, abbraccio di Wembley, malattia, cremonese
-Nicolò Barella @p @cen @ITA: Inter, Cagliari, Sardegna, vino, quattro figli, 23, radio
-Jorginho @p @cen @ITA: saltello, Chelsea, Napoli, Brasile, rigore sbagliato con la Svizzera, Arsenal, Verona
-Marco Verratti @p @cen @ITA: Paris Saint-Germain, Pescara, gufetto, Qatar, piccolo, Abruzzo, sigaretta
-Sandro Tonali @p @cen @ITA: scommesse, Newcastle, Milan, Brescia, Gattuso, capelli, squalifica
-Manuel Locatelli @p @cen @ITA: Juventus, Sassuolo, doppietta alla Svizzera, Milan, Lecco, capitano, Wembley 2021
-Daniele De Rossi @p @cen @ITA: Roma, Ostia, barba, capitan Futuro, Boca Juniors, allenatore, Berlino 2006
-Gennaro Gattuso @p @cen @ITA: Ringhio, Milan, Calabria, Rangers, pesce, qualche volta maybe good, Schillaci del mediano
-Domenico Berardi @p @att @ITA: Sassuolo, Calabria, sinistro, fedeltà, tendine, quattro gol al Milan, punizione
-Gianluca Scamacca @p @att @ITA: Atalanta, West Ham, tatuaggio, Roma, legamento, Sassuolo, alto
-Giacomo Raspadori @p @att @ITA: Sassuolo, Napoli, Jack, piccolo, gol alla Juventus, Atlético Madrid, studente
-Federico Dimarco @p @ter @ITA: Inter, sinistro, gol da centrocampo, milanese, tifoso, Parma, assist
-Alessandro Bastoni @p @dif @ITA: Inter, Atalanta, sinistro, Cremona, alto, cross, giovane
+Cagliari: Gigi Riva, 1970, rossoblù, Ranieri, mare, Barella, Zola, Scopigno, Cellino, Nainggolan, Suazo, Giulini, Allegri, Pavoletti, Francescoli, Matri, Esposito, Oliveira, Conti
+Verona: 1985, Bagnoli, gialloblù, Toni, Elkjaer, Pazzini, Prandelli, Setti, Juric, Mandorlini, Garella, Briegel, Milan, Tudor, Iturbe, Bentegodi, Simeone, Malesani, Cerci
+Empoli: azzurro, Toscana, Spalletti, Sarri, vivaio, Di Natale, vetro, Castellani, Maccarone, Montella, Corsi, Vicario, Zurkowski, Rugani, Andreazzoli, Baldanzi, Caputo, Saponara, Tavano, Bennacer, Nicola, Zielinski, Dionisi, D'Aversa, provincia
+Lecce: giallorosso, lupa, Corvino, barocco, Conte, Zeman, Chevanton, Pellegrino, Vucinic, Miccoli, Barbas, Mazzone, Semeraro, Krstović, Liverani, Cosmi, Falco, Baroni, Hjulmand, Moriero, Bojinov, provincia
+Parma: Tanzi, Parmalat, Buffon, Coppa UEFA, gialloblù, Crespo, Cannavaro, Thuram, Scala, Zola, Asprilla, Sacchi, Verón, Ancelotti, Pecchia, Wembley 1993, Krause, D'Aversa, Cassano, Adriano, Manenti, Chiesa
+Monza: Berlusconi, Galliani, Pessina, biancorosso, Palladino, Balotelli, Boateng, Petagna, Nesta, Stroppa, Colpani, Di Gregorio, Brocchi, Dany Mota, Mancuso, Bianchi, Massaro, Casiraghi, provincia
+Como: Fàbregas, Hartono, George Clooney, azzurro, Nico Paz, seta, Henry, Suwarso, Cutrone, Reina, Baselli, Zambrotta, Borgonovo, Marchesi, Varane, Perrone, Diao, Sergi Roberto, Matteoli, Preziosi, Alberto Moreno, Belotti, provincia
+Venezia: maglia bella, Penzo, arancioneroverde, Recoba, leone, isola, Pippo Inzaghi, Zanetti, Vanoli, Zamparini, Maniero, Niederauer, Pohjanpalo, Di Francesco, Busio, Valentino Mazzola, Loik, Spalletti, Aramu, Nike, Prandelli, Taibi, provincia
+Palermo: rosanero, Zamparini, Dybala, Cavani, Miccoli, Toni, Pastore, Amauri, Ilicic, Vázquez, Guidolin, Grosso, Barzagli, City Group, Mirri, Iachini, Brunori, Corini, Balzaretti, Sirigu, Pippo Inzaghi, provincia
+Brescia: Baggio, Mazzone, Cellino, Tonali, Rigamonti, Guardiola, Pirlo, Hübner, Toni, Hagi, Lucescu, Corioni, Balotelli, Altobelli, Donnarumma, Hamšík, Caracciolo, Corini, Cagni, Baronio, fallimento, provincia
+Perugia: Gaucci, Materazzi, Nakata, grifone, Gheddafi, Cosmi, Castagner, Grosso, Paolo Rossi, Liverani, Miccoli, Ravanelli, Ahn, Serse, Santopadre, Bucchi, Mazzone, Gattuso, provincia
+Bari: galletto, Cassano, Matarrese, biancorosso, Renzo Piano, Conte, Protti, Bonucci, Ventura, Platt, Barreto, De Laurentiis, Fascetti, Ranocchia, Antenucci, Cheddira, Zambrotta, Tovalieri, Enyinnaya, Boban, Perrotta, provincia
+Ciro Immobile: Lazio, Scarpa d'oro, Torre Annunziata, Jessica, tram, Besiktas, Zeman, Insigne, Verratti, Simone Inzaghi, Borussia Dortmund, Torino, Pescara, Lotito, Siviglia, Mancini, Belotti, Klopp, Bologna, Ventura, Milinković-Savić, Sorrento, Euro 2020
+Mauro Icardi: Inter, Galatasaray, fascia tolta, Instagram, Sampdoria, Spalletti, Paris Saint-Germain, Rosario, Barcellona, Moratti, Handanovič, Marotta, Mazzarri, Istanbul, Mertens, Mbappé, capocannoniere, Mancini, Canarie, Osimhen, Argentina
+Gonzalo Higuaín: Napoli, Juventus, novanta milioni, 36 gol, pancia, Real Madrid, Sarri, De Laurentiis, Cristiano Ronaldo, Messi, Miami, Milan, Benítez, Allegri, Brasile 2014, River Plate, Chelsea, Cardiff, fratello Federico, Neuer, Brest, Dybala, Argentina
+Antonio Di Natale: Udinese, no alla Juventus, Empoli, due volte capocannoniere, Euro 2012, Guidolin, Pozzo, Sánchez, Handanovič, Spalletti, Casillas, Marino, Iaquinta, Quagliarella, Cassano, Friuli, Spagna, Prandelli, Pomigliano, Muriel ~ piccolo
+Fabio Quagliarella: Sampdoria, gol impossibili, stalker, Napoli, Castellammare, tacco, 2019, Juventus, Udinese, Conte, Ascoli, Giampaolo, Di Natale, Torino, Slovacchia, capocannoniere, Sudafrica 2010, De Laurentiis, Marassi, Del Neri, Ferrero, Ranieri, Chievo
+Victor Osimhen: Nigeria, Napoli, mascherina, Galatasaray, scudetto 2023, Lagos, Lilla, Spalletti, Kvaratskhelia, De Laurentiis, Mourinho, Wolfsburg, Icardi, Pallone d'oro africano, Istanbul, TikTok, Gattuso, Conte, Galtier, Charleroi, Mondiale Under 17, zigomo ~ colpo di testa
+Lautaro Martínez: Inter, Agustina, Bahía Blanca, Racing, 2024, Lukaku, Conte, Simone Inzaghi, Messi, Qatar 2022, Marotta, Simeone, Thuram, Istanbul 2023, Zanetti, Copa América, ristorante, Milito, seconda stella, Atlético Madrid, Argentina ~ capitano
+Franco Baresi: Milan, libero, numero 6 ritirato, rigore di Pasadena, piscinin, menisco, USA 1994, Sacchi, Maldini, Tassotti, Van Basten, Capello, fratello Beppe, Costacurta, Berlusconi, Baggio, Travagliato, Serie B, Barcellona 1989, Liedholm, Pasadena, Rivera, braccio alzato
+Paolo Maldini: Milan, Cesare, tre, occhi azzurri, cinque Champions, Baresi, figlio Daniel, Sacchi, Istanbul, Nesta, Capello, Leão, Corea 2002, Ancelotti, Atene 2007, tennis, Cardinale, Theo Hernández, Costacurta, Shevchenko, Manchester 2003 ~ dirigente, bandiera
+Fabio Cannavaro: Pallone d'oro 2006, Berlino 2006, Napoli, Juventus, Cina, Parma, Buffon, Lippi, Real Madrid, Nesta, Thuram, Inter, fratello Paolo, Capello, Dubai, Maradona, Guangzhou, Benevento, Udinese, Germania, Coppa UEFA, Uzbekistan, Materazzi ~ piccolo
+Giacinto Facchetti: Inter, presidente, Treviglio, Mazzola, anni Sessanta, signorile, Herrera, Moratti, Corso, Burgnich, Messico 1970, Suárez, Pelé, numero 3, Calciopoli, Euro 1968, Liverpool, Mancini, monetina, atletica, San Siro, Bergamo ~ terzino
+Gaetano Scirea: Juventus, libero, mai espulso, Polonia, incidente, Spagna 1982, signore, Zoff, Trapattoni, Platini, Bearzot, Atalanta, Cabrini, Heysel, Tardelli, Cernusco, Gentile, Boniperti, Babsk, curva, Paolo Rossi, Bergamo, Brady
+Dino Zoff: Spagna 1982, Juventus, quarantenne, Pertini, carte sull'aereo, Friuli, silenzioso, Bearzot, Napoli, Scirea, Euro 2000, Lazio, Berlusconi, Trapattoni, Euro 1968, Udinese, Mantova, Causio, Uruguay, Paolo Rossi, Cruyff, Platini, Coppa UEFA ~ portiere
+Walter Zenga: Inter, Italia 1990, Caniggia, Simona Ventura, Dubai, Trapattoni, Bergomi, Sampdoria, Catania, Bucarest, Vicini, Matthäus, Palermo, Napoli, figlio Jacopo, Stella Rossa, 517 minuti, Boston, scudetto dei record, Serena ~ portiere, allenatore
+Gianluigi Donnarumma: Milan, Raiola, Paris Saint-Germain, Wembley 2021, Mancini, Castellammare di Stabia, Mihajlovic, Guardiola, Buffon, fratello Antonio, Pioli, Saka, Luis Enrique, Monaco 2025, Mirabelli, maturità, Ibiza, Maldini, Navas, Real Madrid ~ portiere, alto, giovane
+Paolo Rossi: Spagna 1982, Brasile 3-2, calcioscommesse, Juventus, Vicenza, Pallone d'oro 1982, Bearzot, Perugia, Platini, Falcão, Zoff, Milan, Verona, Prato, Boniek, Trapattoni, Polonia, Argentina 1978, Zico, Barcellona, Agnelli
+Gigi Riva: 35 gol, Messico 1970, no alla Juventus, Leggiuno, Scopigno, gamba rotta, Facchetti, Brera, Germania, Boninsegna, sigaretta, Sardegna, Euro 1968, Rivera, De André, orfano, scudetto 1970, Mazzola, Legnano ~ dirigente, sinistro
+Marco Tardelli: Spagna 1982, Juventus, Pertini, Schizzo, Irlanda, Toscana, Bearzot, Bernabéu, Inter, Trapattoni, Scirea, Pisa, Como, Germania Ovest, Platini, Heysel, Under 21, Stella Pende, Paolo Rossi, San Gallo, Gentile, figlia Sara ~ urlo
+Gianluca Vialli: Sampdoria, Juventus, Chelsea, Mancini, abbraccio di Wembley, malattia, cremonese, Lippi, Roma 1996, Boškov, Zola, Wembley 1992, Ravanelli, Euro 2020, Del Piero, golf, Cerezo, testa rasata, Sky, Vicini, Mantovani, Watford, Euro 1988, Gullit
+Nicolò Barella: Inter, Cagliari, Sardegna, vino, quattro figli, 23, radio, Conte, Lautaro Martínez, Belgio, Çalhanoğlu, Zola, Mancini, Istanbul 2023, Simone Inzaghi, Spalletti, basket, Real Madrid, Gigi Riva, Wembley 2021, Marotta, Como, Lukaku
+Jorginho: saltello, Chelsea, Napoli, Brasile, rigore sbagliato con la Svizzera, Arsenal, Verona, Sarri, Wembley 2021, Lampard, Tuchel, Porto 2021, De Laurentiis, Benítez, Imbituba, Verratti, Arteta, mamma, Flamengo, Hamšík, monastero, Guardiola, Pallone d'oro sfiorato
+Marco Verratti: Paris Saint-Germain, Pescara, gufetto, Qatar, Abruzzo, sigaretta, Ibrahimović, Zeman, Insigne, Immobile, Mbappé, Ancelotti, Neymar, Manoppello, Jorginho, Thiago Motta, Euro 2020, Luis Enrique, Juventus, Al-Arabi, Cavani, cartellino giallo ~ piccolo
+Sandro Tonali: Newcastle, Milan, Brescia, Gattuso, squalifica, Pioli, Maldini, Cellino, Howe, Bruno Guimarães, scudetto 2022, Pirlo, Lodi, Spalletti, Leão, Israele, Theo Hernández, Lazio, San Siro, Juventus ~ capelli
+Manuel Locatelli: Juventus, Sassuolo, doppietta alla Svizzera, Milan, Lecco, Wembley 2021, De Zerbi, Berardi, Allegri, Buffon, Galliani, Mancini, Thiago Motta, Carnevali, Vlahović, Sarri, Montella, Rabiot, Tudor, San Siro, Donnarumma, Manchester City ~ capitano
+Daniele De Rossi: Roma, Ostia, Boca Juniors, Berlino 2006, Totti, Spalletti, Genoa, Tirana, Mourinho, Capello, Spal, Lippi, Euro 2012, McBride, Buenos Aires, travestimento, Ventura, Nainggolan, Svezia ~ allenatore, barba
+Gennaro Gattuso: Milan, Calabria, Rangers, pesce, Sion, allenatore, nazionale, Pirlo, Ancelotti, Napoli, Marsiglia, Creta, Palermo, Hajduk Spalato, Valencia, Lippi, Atene 2007, Perugia, Salernitana, Berlino 2006, Coppa Italia, Joe Jordan
+Domenico Berardi: Sassuolo, Calabria, fedeltà, tendine, quattro gol al Milan, Locatelli, De Zerbi, Raspadori, Squinzi, Mancini, Juventus, Di Francesco, Cariati, Macedonia, Defrel, squalifica, Politano, Wembley 2021, calcetto, Grosso ~ capitano, punizione, sinistro
+Gianluca Scamacca: Atalanta, West Ham, Roma, legamento, Sassuolo, Gasperini, Raspadori, De Zerbi, Spalletti, PSV Eindhoven, Lookman, Fidene, Moyes, Genoa, Mancini, Liverpool, Euro 2024, Lazio, Conference League, Dublino 2024, Ascoli ~ alto, tatuaggio
+Giacomo Raspadori: Sassuolo, Napoli, gol alla Juventus, Atlético Madrid, studente, De Zerbi, Spalletti, Conte, Scamacca, Simeone, Bologna, Euro 2020, scudetto 2023, Mancini, Dionisi, Inghilterra, Berardi, Budrio, Osimhen, fratello ~ piccolo
+Federico Dimarco: Inter, gol da centrocampo, milanese, Parma, Simone Inzaghi, Sion, Lautaro Martínez, Frosinone, Verona, Juric, Istanbul 2023, Dumfries, Porta Romana, curva Nord, Bastoni, Spalletti, Barcellona, coro sul Milan, seconda stella ~ terzino, assist, tifoso, sinistro
+Alessandro Bastoni: Inter, Atalanta, Cremona, Gasperini, Conte, Simone Inzaghi, Spalletti, Mancini, Euro 2020, Gosens, Parma, Marotta, Lukaku, Istanbul 2023, Casalmaggiore, De Vrij, Guardiola, D'Aversa, Barcellona ~ giovane, cross, alto, sinistro
 #en
-Leicester City @club @pl: Vardy, Ranieri, volpe, favola, 5000 a 1, blu, Mahrez, Thailandia
-Leeds United @club @pl: Bielsa, bianco, spia, Elland Road, Kewell, Yorkshire, Cantona, Viduka
-Southampton @club @pl: Le Tissier, santi, porto, Titanic, St Mary's, biancorosso, Bale, Van Dijk
-Crystal Palace @club @pl: aquila, Zaha, Londra, Selhurst Park, Hodgson, esposizione universale, Eze, Glasner
-Wolverhampton @club @pl: lupo, arancione, Molineux, Mendes, portoghesi, Neves, Jiménez, Black Country
-Brighton @club @pl: gabbiano, De Zerbi, spiaggia, Mac Allister, molo, blu, Potter, dati
-Fulham @club @pl: Craven Cottage, Tamigi, Londra, Michael Jackson, Al-Fayed, Dempsey, bianco, Zamora
-Nottingham Forest @club @pl: Robin Hood, Clough, due Coppe dei Campioni, albero, rosso, Marinakis, sceriffo, City Ground
-Brentford @club @pl: ape, Toney, Londra, dati, Eriksen, Mbeumo, Danimarca, Thomas Frank
-Bournemouth @club @pl: ciliegia, Howe, piccolo stadio, spiaggia, Solanke, rosso e nero, Iraola, pensionati
-West Ham @club @pl: martello, bolle di sapone, Londra, Di Canio, Rice, Hammers, Conference League, stadio olimpico
-Robin van Persie @p @att @NED: Arsenal, Manchester United, colpo di testa in volo, sinistro, Feyenoord, volée, venti
-Jamie Vardy @p @att @ENG: Leicester City, operaio, Rebekah, energy drink, Cremonese, favola, provocatore
-Son Heung-min @p @att: Corea del Sud, Tottenham, sorriso, servizio militare, Los Angeles, Premio Puskás, fotografia, Kane
-David Beckham @p @cen @ENG: Victoria, sette, Manchester United, punizione, Los Angeles, Miami, tatuaggio, mutande
-Michael Owen @p @att @ENG: Liverpool, gol all'Argentina, Pallone d'oro 2001, baby fenomeno, muscoli, cavalli, Real Madrid
-Bobby Charlton @p @att @ENG: Manchester United, Monaco 1958, 1966, riporto, fratello Jack, sir, cannone
-Gary Lineker @p @att @ENG: patatine, BBC, Messico 1986, undici contro undici, Barcellona, mai ammonito, mutande in tv
-John Terry @p @dif @ENG: Chelsea, scivolone di Mosca, divisa completa, Bridge, capitano, scandalo, Lampard
-Gary Neville @p @ter @ENG: Manchester United, Sky Sports, fratello Phil, Carragher, Valencia, hotel, classe '92
-Peter Shilton @p @por @ENG: mano de Dios, record di presenze, Nottingham Forest, Italia 1990, capelli ricci, mille partite, due Coppe dei Campioni
-Sol Campbell @p @dif @ENG: Arsenal, Tottenham, tradimento, Giuda, invincibili, Parigi 2006, colosso
-Bukayo Saka @p @att @ENG: Arsenal, Starboy, rigore di Wembley, unicorno gonfiabile, sinistro, sette, giovane
-Phil Foden @p @cen @ENG: Manchester City, Stockport, pesca, capelli biondi, Guardiola, sinistro, giovane
-Declan Rice @p @cen @ENG: Arsenal, riso, West Ham, Irlanda, punizioni al Real Madrid, 105 milioni, scarpe
-Cole Palmer @p @cen @ENG: Chelsea, brividi, freddo, Manchester City, rigore, quattro gol, Wythenshawe
-Marcus Rashford @p @att @ENG: Manchester United, mense scolastiche, Barcellona, Aston Villa, murales, dito alla tempia, Wembley
-Jack Grealish @p @att @ENG: polpacci, Aston Villa, Manchester City, cento milioni, calzettoni bassi, feste, Gucci
-Jordan Pickford @p @por @ENG: Everton, borraccia, braccia corte, Colombia, sinistro, Sunderland, smorfie
-Kyle Walker @p @ter @ENG: Manchester City, velocità, scandalo, Milan, Burnley, Tottenham, Sheffield
-John Stones @p @dif @ENG: Manchester City, piedi, centrocampo, Everton, Barnsley, infortunio, salvataggio sulla linea
-Luke Shaw @p @ter @ENG: Manchester United, gol a Wembley, infortunio, gamba rotta, Mourinho, sinistro, Southampton
-Harry Maguire @p @dif @ENG: Manchester United, testa grande, meme, Leicester City, Mykonos, ottanta milioni, frigorifero
+Leicester City: Vardy, Ranieri, 5000 a 1, Mahrez, Thailandia, Kanté, Schmeichel, Maddison, Lineker, Rodgers, Maresca, Maguire, elicottero, Drinkwater, Huth, Albrighton, King Power, Shilton, Srivaddhanaprabha, O'Neill, Inghilterra ~ blu
+Leeds United: Bielsa, spia, Elland Road, Kewell, Yorkshire, Cantona, Viduka, Revie, Rio Ferdinand, Bremner, Clough, Haaland, Ridsdale, Radrizzani, Phillips, Farke, O'Leary, Milner, Cellino, Raphinha, Harte, Gray, Vinnie Jones, Inghilterra ~ bianco
+Southampton: Le Tissier, porto, St Mary's, biancorosso, Bale, Van Dijk, Mané, Walcott, Pellè, Koeman, Pochettino, Shearer, Hasenhüttl, Ward-Prowse, Lallana, Keegan, 9-0, Saint, Channon, Strachan, Wanyama, Lambert, Inghilterra
+Crystal Palace: Zaha, Londra, Selhurst Park, Hodgson, esposizione universale, Eze, Glasner, Wright, Vieira, Pardew, Olise, Guéhi, Mateta, Wembley 2025, Benteke, Cantona, Parish, FA Cup, Coppell, Lombardo, Salako, Southgate, Venables, Inghilterra
+Wolverhampton: Molineux, Mendes, portoghesi, Neves, Jiménez, Black Country, Jota, Nuno, Traoré, Cunha, Moutinho, Lopetegui, Steve Bull, Rui Patrício, Billy Wright, Vítor Pereira, Podence, Coady, Keane, Doherty, Inghilterra
+Brighton: De Zerbi, Mac Allister, Potter, dati, Caicedo, Mitoma, Welbeck, Trossard, Hürzeler, Cucurella, Bloom, Dunk, Hughton, FA Cup 1983, João Pedro, Ferguson, Lallana, Maupay, White, Inghilterra ~ blu
+Fulham: Londra, Michael Jackson, Al-Fayed, Dempsey, Zamora, Van der Sar, Hodgson, Mitrović, Best, Marco Silva, Amburgo 2010, Khan, Keegan, Saha, Haynes, Palhinha, Juventus, Tigana, Schwarzer, Willian, Robinson, Inghilterra ~ bianco
+Nottingham Forest: Clough, due Coppe dei Campioni, albero, Marinakis, City Ground, Shilton, Trevor Francis, Keane, Nuno, Wood, Malmö, Peter Taylor, Pearce, Hudson-Odoi, Amburgo, Cooper, Gibbs-White, Martin O'Neill, Navas, Collymore, Inghilterra ~ rosso
+Brentford: Toney, Londra, dati, Eriksen, Mbeumo, Danimarca, Thomas Frank, Watkins, Raya, Wissa, Benham, Griffin Park, Maupay, Nørgaard, Jansson, corner, Benrahma, Flekken, Midtjylland, rimesse laterali, Andrews, Henderson, Inghilterra
+Bournemouth: Howe, piccolo stadio, Solanke, rosso e nero, Iraola, pensionati, Defoe, Aké, Callum Wilson, Semenyo, Kluivert, Redknapp, Kerkez, Huijsen, Billing, Dean Court, Zabarnyi, Michael B. Jordan, O'Neil, Ramsdale, Fletcher, Tavernier, Inghilterra
+West Ham: Londra, Di Canio, Rice, Conference League, stadio olimpico, Bobby Moore, Lampard, Zola, Payet, Bowen, Moyes, Tévez, Scamacca, Praga 2023, Upton Park, Hurst, hooligan, Potter, Paquetá, Fiorentina, Lopetegui, Inghilterra
+Robin van Persie: Arsenal, Manchester United, colpo di testa in volo, Feyenoord, volée, venti, Wenger, Ferguson, Fàbregas, Van Gaal, Fenerbahçe, Rooney, Spagna, Rotterdam, Casillas, Brasile 2014, Heerenveen, capocannoniere, figlio Shaqueel, Walcott, Olanda ~ sinistro
+Jamie Vardy: Leicester City, operaio, Rebekah, energy drink, Cremonese, favola, provocatore, Ranieri, Mahrez, Kanté, Fleetwood, Sheffield, Rooney, wrestling, Halifax, Coleen, Maddison, capocannoniere, Euro 2016, Rodgers, Skittles, Inghilterra
+Son Heung-min: Corea del Sud, Tottenham, servizio militare, Los Angeles, Premio Puskás, fotografia, Kane, Pochettino, Mourinho, Leverkusen, Amburgo, Madrid 2019, Bilbao 2025, Burnley, padre, Scarpa d'oro, maschera, Conte, Postecoglou, Lloris, Asia ~ sorriso
+David Beckham: sette, Manchester United, Los Angeles, Miami, mutande, Ferguson, Real Madrid, Simeone, Giggs, Milan, Zidane, Grecia, Capello, Messi, Barcellona 1999, Paris Saint-Germain, scarpino, api, Leytonstone, Neville, Netflix, Inghilterra ~ tatuaggio, punizione
+Michael Owen: Liverpool, gol all'Argentina, Pallone d'oro 2001, baby fenomeno, muscoli, cavalli, Real Madrid, Gerrard, Newcastle, Germania 5-1, Houllier, Beckham, Mondiale 1998, elicottero, Ferguson, Cardiff, Germania 2006, Hoddle, Shearer, Inghilterra ~ commentatore, crociato
+Bobby Charlton: Manchester United, Monaco 1958, 1966, riporto, fratello Jack, sir, cannone, Best, Busby, Wembley 1968, Portogallo, Denis Law, Nobby Stiles, Beckenbauer, Benfica, Rooney, Pallone d'oro 1966, incidente aereo, Moore, Ferguson, Ashington, Inghilterra
+Gary Lineker: patatine, BBC, Messico 1986, undici contro undici, Barcellona, mai ammonito, mutande in tv, Cruyff, Leicester City, Everton, Tottenham, Giappone, Maradona, Shearer, Polonia, Gascoigne, Italia 1990, podcast, Walkers, Venables, Twitter, Inghilterra
+John Terry: Chelsea, scivolone di Mosca, divisa completa, Bridge, scandalo, Lampard, Mourinho, Čech, Carvalho, Drogba, Monaco 2012, Aston Villa, Makélélé, Ancelotti, Capello, Arsenal, Barking, Ferdinand, Barcellona, Inghilterra ~ rigore, capitano
+Gary Neville: Manchester United, Sky Sports, fratello Phil, Carragher, Valencia, hotel, classe '92, Ferguson, Beckham, Scholes, Salford, Barcellona 1999, Giggs, bacio di Scholes, Keane, Liverpool, Bury, Mourinho, Roy Keane, Southgate, Inghilterra ~ terzino, commentatore
+Peter Shilton: mano de Dios, record di presenze, Nottingham Forest, Italia 1990, capelli ricci, mille partite, due Coppe dei Campioni, Maradona, Clough, Leicester City, Messico 1986, Southampton, Banks, Derby County, Malmö, Plymouth, scommesse, Germania Ovest, Clemence, Stoke, ballo, Inghilterra ~ portiere
+Sol Campbell: Arsenal, Tottenham, tradimento, Giuda, invincibili, Parigi 2006, colosso, Wenger, Portsmouth, FA Cup, Vieira, Barcellona, Portogallo, Notts County, Highbury, Redknapp, Macclesfield, Francia 1998, Euro 2004, Newcastle, Terry, Inghilterra
+Bukayo Saka: Arsenal, rigore di Wembley, unicorno gonfiabile, sette, Arteta, Donnarumma, Ealing, Rashford, Ødegaard, Southgate, Nigeria, Svizzera, Real Madrid, Henry, White, Rice, Euro 2024, Martinelli, Inghilterra ~ giovane, sinistro
+Phil Foden: Manchester City, Stockport, pesca, capelli biondi, Guardiola, De Bruyne, Istanbul 2023, Gascoigne, Haaland, Kyle Walker, Mondiale Under 17, Southgate, Porto 2021, Islanda, Bernardo Silva, Mahrez, trebbia, Palmer, derby, Inghilterra ~ giovane, sinistro
+Declan Rice: Arsenal, riso, West Ham, Irlanda, punizioni al Real Madrid, 105 milioni, scarpe, Arteta, Ødegaard, Praga 2023, Moyes, Keane, Chelsea, Saka, Noble, corner, Mount, Kingston, Southgate, Danimarca, Wembley 2021, Inghilterra
+Cole Palmer: Chelsea, brividi, Manchester City, quattro gol, Wythenshawe, Guardiola, Pochettino, Maresca, Everton, Foden, Spagna, Conference League, Saint Kitts, Mondiale per Club, Enzo Fernández, Jackson, Southgate, Berlino 2024, Trump, Inghilterra ~ rigore
+Marcus Rashford: Manchester United, mense scolastiche, Barcellona, Aston Villa, murales, dito alla tempia, Wembley, Mourinho, Van Gaal, Solskjær, Amorim, Flick, Wythenshawe, Boris Johnson, Emery, Yamal, Belfast, Saka, Ibrahimović, ten Hag, Europa League, Inghilterra
+Jack Grealish: polpacci, Aston Villa, Manchester City, cento milioni, calzettoni bassi, feste, Gucci, Guardiola, Everton, Istanbul 2023, Birmingham, Irlanda, Dean Smith, Moyes, Kane, Ibiza, Wembley 2021, Mahrez, De Bruyne, fascetta, Inghilterra ~ capitano
+Jordan Pickford: Everton, borraccia, braccia corte, Colombia, Sunderland, smorfie, Ancelotti, Moyes, Southgate, Van Dijk, Russia 2018, Liverpool, Dyche, Euro 2020, Donnarumma, Washington, Calvert-Lewin, Bacca, Svezia, Inghilterra ~ portiere, rigore, sinistro
+Kyle Walker: Manchester City, scandalo, Milan, Burnley, Tottenham, Sheffield, Guardiola, Pochettino, Istanbul 2023, Mbappé, Theo Hernández, Conceição, Vinícius, Southgate, Sterling, Kompany, Bale, moglie Annie, Inghilterra ~ terzino, capitano, portiere, velocità
+John Stones: Manchester City, Everton, Barnsley, salvataggio sulla linea, Guardiola, Istanbul 2023, Kompany, Moyes, Chelsea, Maguire, Panama, Southgate, Rodri, Martínez, Liverpool, Tunisia, Dias, coscia, Inghilterra ~ infortunio, centrocampo, piedi
+Luke Shaw: Manchester United, gol a Wembley, gamba rotta, Mourinho, Southampton, Ferguson, Van Gaal, Eindhoven, Rashford, Kane, Italia, Wembley 2021, Euro 2024, Roberto Carlos, Pochettino, Solskjær, ten Hag, Maguire, Amorim, Inghilterra ~ terzino, sinistro, infortunio
+Harry Maguire: Manchester United, testa grande, meme, Leicester City, Mykonos, ottanta milioni, frigorifero, Mourinho, Hull, Sheffield, Solskjær, Russia 2018, ten Hag, Lione, Van Dijk, Southgate, De Gea, Ghana, Svezia, Inghilterra ~ capitano
 #fr
-Nantes @club @l1: canarino, giallo e verde, Beaujoire, Emiliano Sala, elefante meccanico, Deschamps, Loira, Coppa 2022
-Bordeaux @club @l1: vino, Girondins, Zidane, Gourcuff, blu, V bianca, fallimento, Giresse
-Montpellier @club @l1: Nicollin, Giroud, 2012, La Paillade, arancione, Mediterraneo, Blanc, Mosson
-Strasbourg @club @l1: Alsazia, cicogna, Parlamento europeo, Meinau, blu, cattedrale, BlueCo, crauti
-Toulouse @club @l1: Airbus, violetto, rugby, Gignac, Coppa 2023, mattoni rosa, Ben Yedder, Garonna
-Lens @club @l1: miniera, Bollaert, sangue e oro, Varane, 1998, nord, Haise, Les Corons
-Reims @club @l1: champagne, Kopa, Fontaine, cattedrale, anni Cinquanta, Will Still, biancorosso, Batlles
-Brest @club @l1: Bretagna, pirata, pioggia, Ribéry, Champions League 2024, Roy, porto, marina
-Angers @club @l1: bianco e nero, castello, Pépé, Loira, Moulin, Raymond Kopa, Cointreau, arazzo
-Auxerre @club @l1: Guy Roux, Cantona, Borgogna, Cissé, berretto, 1996, bianco e blu, vivaio
-Just Fontaine @p @att @FRA: tredici gol, Svezia 1958, record, Marocco, Reims, scarpe in prestito, anni Cinquanta
-Raymond Kopa @p @att @FRA: Real Madrid, Reims, Pallone d'oro 1958, minatore, Polonia, Angers, dribbling
-Éric Cantona|Eric Cantona|Éric Cantona|Eric Cantona @p @att @FRA: Manchester United, colletto alzato, kung-fu, gabbiani, King, cinema, barba, sette
-Didier Deschamps @p @cen @FRA: capitano 1998, Juventus, portatore d'acqua, allenatore, Russia 2018, Marsiglia, denti
-Laurent Blanc @p @dif @FRA: bacio a Barthez, 1998, golden gol, Inter, Paris Saint-Germain, presidente, elegante
-Fabien Barthez @p @por @FRA: testa baciata, calvo, 1998, Manchester United, Marsiglia, maniche corte, automobilismo
-Marcel Desailly @p @dif @FRA: Milan, Chelsea, the Rock, Ghana, rosso in finale 1998, Marsiglia, gol in finale
-Lilian Thuram @p @dif @FRA: doppietta alla Croazia, Juventus, Parma, antirazzismo, figlio Marcus, Guadalupa, occhiali
-Bixente Lizarazu @p @ter @FRA: Baschi, surf, Bayern Monaco, 1998, 69, Bordeaux, Mannaudou
-David Trezeguet @p @att @FRA: golden gol 2000, Juventus, traversa di Berlino, Argentina, Monaco, 17, opportunista
-Jean-Pierre Papin @p @att @FRA: papinade, Marsiglia, Milan, Pallone d'oro 1991, volée, Bayern Monaco, JPP
-Olivier Giroud @p @att @FRA: Milan, Arsenal, bello, scorpione, Montpellier, portiere per un giorno, Formula 1
-Wissam Ben Yedder @p @att @FRA: Monaco, futsal, Siviglia, Tolosa, tribunale, piccolo, Manchester United eliminato
-Alexandre Lacazette @p @att @FRA: Lione, Arsenal, saluto con Aubameyang, capitano, Arabia Saudita, L invertita, rigorista
-André-Pierre Gignac @p @att @FRA: Tigres, Messico, Marsiglia, palo in finale 2016, pancia, Tolosa, hamburger
-Antoine Griezmann @p @att @FRA: Atlético Madrid, Fortnite, Barcellona, La Decisión, mate, Russia 2018, capelli lunghi
-Hugo Lloris @p @por @FRA: Tottenham, capitano 2018, Nizza, papera in finale, Los Angeles, Lione, discreto
-Raphaël Varane @p @dif @FRA: Real Madrid, Lens, Manchester United, quattro Champions, ritiro precoce, Como, bacio alla coppa
-Aurélien Tchouaméni @p @cen @FRA: Real Madrid, Monaco, gol all'Inghilterra, Bordeaux, rigore sbagliato, cento milioni, Rouen
-Eduardo Camavinga @p @cen @FRA: Real Madrid, Rennes, casa bruciata, Angola, terzino, trecce, giovane
-Ousmane Dembélé @p @att @FRA: Paris Saint-Germain, Pallone d'oro 2025, ambidestro, infortunio, videogiochi, Barcellona, ritardo
-Mike Maignan @p @por @FRA: Milan, Magic Mike, Lilla, aquila, scudetto 2022, Guyana, lancio lungo
-Jules Koundé @p @dif @FRA: Barcellona, moda, Siviglia, borsetta, terzino, gol al Real Madrid, piccolo
+Nantes: giallo e verde, Beaujoire, Emiliano Sala, Deschamps, Loira, Coppa 2022, Makélélé, Suaudeau, Denoueix, Kita, Desailly, Karembeu, Ranieri, Kombouaré, Kolo Muani, Halilhodžić, Loko, Pedros, Cardiff, Diego Carlos, scudetto 1995, Juventus, Francia
+Bordeaux: Zidane, Gourcuff, V bianca, fallimento, Giresse, Blanc, Lizarazu, Dugarry, Chamakh, Tigana, scudetto 2009, Malcom, Tchouaméni, Milan, Pauleta, Bez, Lopez, Koundé, Jussiê, Ricardo, Papin, Francia ~ blu
+Montpellier: Nicollin, Giroud, 2012, La Paillade, arancione, Mediterraneo, Blanc, Mosson, Cabella, Girard, Belhanda, Valderrama, Cantona, Laborde, Der Zakarian, Delort, Hilton, Savanier, Yanga-Mbiwa, Mollo, Courbis, Coppa di Francia 1990, Carotti, Francia
+Strasbourg: Meinau, cattedrale, BlueCo, crauti, Wenger, Gress, Rosenior, Leboeuf, Vieira, Laurey, Emegha, Keller, scudetto 1979, Djorkaeff, Sels, Chelsea, Mostovoi, Diallo, Gameiro, Francia ~ blu
+Toulouse: rugby, Gignac, Coppa 2023, Ben Yedder, Garonna, Barthez, Capoue, Sissoko, Damien Comolli, RedBird, Montanier, Napoli 1986, Dallinga, Casanova, Martínez Novell, Braithwaite, Cissokho, Sidibé, Liverpool, Aboukhlal, Kombouaré, Francia
+Lens: sangue e oro, Varane, 1998, Haise, Les Corons, Openda, Fofana, Gervais Martel, Leclercq, Wembley, Kondogbia, Sikora, Arsenal, Drobjak, Smicer, Warmuz, Khusanov, Will Still, Francia ~ nord
+Reims: Kopa, Fontaine, cattedrale, anni Cinquanta, Will Still, biancorosso, Batlles, Ekitike, Balogun, Real Madrid, Diawara, Albert Batteux, Piantoni, Bianchi, Mendy, Parigi 1956, Glasgow 1959, Nakamura, Ito, David Guion, Caillot, Stadio Delaune, Francia
+Brest: Bretagna, pirata, pioggia, Ribéry, Champions League 2024, Roy, porto, marina, Ginola, Le Guen, Makélélé, Del Castillo, Mounié, Grougi, Cardona, Le Saint, Lees-Melou, Francis-Le Blé, Der Zakarian, Real Madrid, Roberto Cabañas, Yvinec, Guingamp, Francia
+Angers: bianco e nero, Pépé, Loira, Moulin, Raymond Kopa, Boufal, Toko Ekambi, Capelle, Chabane, Coppa di Francia 2017, Ounahi, Dujeux, Aït-Nouri, Mangani, Bamba, Fulgini, Lepaul, Diony, Santamaria, Francia
+Auxerre: Guy Roux, Cantona, Borgogna, Cissé, berretto, 1996, bianco e blu, vivaio, Boli, Mexès, Blanc, Martini, Pelissier, Coppa di Francia, Kapo, Fernandez, Diomède, Lamouchi, Sagna, Laslandes, Sinayoko, Borussia Dortmund, Fadiga, Jelen, Francia
+Just Fontaine: Svezia 1958, record, Marocco, Reims, scarpe in prestito, anni Cinquanta, Kopa, Marrakech, Nizza, Piantoni, Pelé, Brasile, Paris Saint-Germain, Tolosa, gamba rotta, Germania Ovest, Real Madrid, Mbappé, Casablanca, Messi, Francia ~ allenatore
+Raymond Kopa: Real Madrid, Reims, Pallone d'oro 1958, minatore, Polonia, Angers, dribbling, Di Stéfano, Fontaine, Puskás, Svezia 1958, Nœux-les-Mines, Batteux, Piantoni, Gento, Platini, Glasgow, Coppa dei Campioni, dito amputato, Kopaszewski, Pelé, Francia
+Éric Cantona|Eric Cantona|Éric Cantona|Eric Cantona: Manchester United, King, cinema, sette, Ferguson, Leeds United, Marsiglia, Beckham, Auxerre, Ken Loach, calcio da spiaggia, Crystal Palace, Giggs, Deschamps, Keane, Bulgaria, Nike, Guy Roux, squalifica, Francia ~ barba
+Didier Deschamps: capitano 1998, Juventus, portatore d'acqua, Russia 2018, Marsiglia, denti, Lippi, Zidane, Monaco, Mbappé, Griezmann, Chelsea, Nantes, Bayonne, Benzema, Roma 1996, Serie B, Jacquet, Qatar 2022, Desailly, Euro 2000, Francia ~ allenatore
+Laurent Blanc: bacio a Barthez, 1998, golden gol, Inter, Paris Saint-Germain, presidente, Paraguay, Zidane, Montpellier, Napoli, Ibrahimović, Barcellona, Marsiglia, Ferguson, Bordeaux, Croazia, Thiago Silva, Lione, Domenech, Bilić, Cavani, Francia ~ elegante
+Fabien Barthez: testa baciata, calvo, 1998, Manchester United, Marsiglia, maniche corte, automobilismo, Blanc, Ronaldo, Ferguson, Zidane, Linda Evangelista, Monaco 1993, Euro 2000, Lavelanet, Le Mans, Di Canio, sputo, Tolosa, Germania 2006, Trezeguet, Francia ~ portiere
+Marcel Desailly: Milan, Chelsea, the Rock, Ghana, rosso in finale 1998, Marsiglia, gol in finale, Capello, Maldini, Barcellona, Zola, Nantes, Deschamps, Atene 1994, Zidane, Accra, Vialli, Euro 2000, Monaco 1993, Thuram, Qatar, Francia
+Lilian Thuram: doppietta alla Croazia, Juventus, Parma, antirazzismo, figlio Marcus, Guadalupa, occhiali, Cannavaro, Buffon, Barcellona, Lippi, Mondiale 1998, Monaco, Ancelotti, Zidane, Blanc, cuore, Šuker, Fontainebleau, figlio Khéphren, libri, Francia
+Bixente Lizarazu: Baschi, surf, Bayern Monaco, 1998, 69, Bordeaux, Mannaudou, Zidane, Kahn, Hitzfeld, Dugarry, Milano 2001, Athletic Bilbao, jujitsu, Élodie Gossuin, Euro 2000, Thuram, Sagnol, L'Équipe, Matthäus, Francia ~ terzino, commentatore
+David Trezeguet: golden gol 2000, Juventus, traversa di Berlino, Argentina, Monaco, 17, opportunista, Del Piero, Barthez, Henry, River Plate, Ibrahimović, Toldo, Serie B, Rouen, Lippi, Nedvěd, Berlino 2006, India, Pires, Alicante, Francia
+Jean-Pierre Papin: papinade, Marsiglia, Milan, Pallone d'oro 1991, volée, Bayern Monaco, JPP, Tapie, Van Basten, Bari 1991, Waddle, Boli, Bordeaux, Brugge, Boulogne, Berlusconi, Monaco 1993, Cantona, capocannoniere, Capello, Guingamp, Francia
+Olivier Giroud: Milan, Arsenal, scorpione, Montpellier, portiere per un giorno, Formula 1, Wenger, Griezmann, Pioli, Chelsea, Leão, Grenoble, Genoa, Henry, Los Angeles, scudetto 2022, Porto 2021, Deschamps, Russia 2018, Lilla, Francia ~ bello
+Wissam Ben Yedder: Monaco, futsal, Siviglia, Tolosa, tribunale, Manchester United eliminato, Mbappé, Mourinho, Sampaoli, Sarcelles, Kovač, Montella, Old Trafford, Jovetić, capocannoniere, Tunisia, Deschamps, Minamino, Sefrou, Golovin, Francia ~ piccolo
+Alexandre Lacazette: Lione, Arsenal, saluto con Aubameyang, Arabia Saudita, L invertita, rigorista, Benzema, Wenger, Fekir, Emery, Depay, Arteta, Neom, Guadalupa, Tolisso, Parigi 2024, Garcia, Henry, Europa League, Griezmann, Francia ~ capitano
+André-Pierre Gignac: Tigres, Messico, Marsiglia, palo in finale 2016, pancia, Tolosa, hamburger, Bielsa, Payet, Deschamps, Euro 2016, Martigues, Monterrey, Tokyo 2020, Portogallo, Mondiale per Club, Lorient, capocannoniere, rom, Bayern Monaco, Valbuena, Francia
+Antoine Griezmann: Atlético Madrid, Fortnite, Barcellona, La Decisión, mate, Russia 2018, Simeone, Real Sociedad, Mâcon, Messi, Drake, NBA, Euro 2016, Milano 2016, Giroud, Beckham, Deschamps, Mbappé, Portogallo, Lisbona, Francia ~ capelli lunghi
+Hugo Lloris: Tottenham, capitano 2018, Nizza, papera in finale, Los Angeles, Lione, discreto, Pochettino, Kane, Mandžukić, Deschamps, Buffon, Messi, Conte, Mourinho, Madrid 2019, Euro 2016, Martínez, tennis, Vicario, Varane, Francia ~ portiere
+Raphaël Varane: Real Madrid, Lens, Manchester United, quattro Champions, ritiro precoce, Como, bacio alla coppa, Mourinho, Sergio Ramos, Ancelotti, Zidane, Fàbregas, Griezmann, Mbappé, Ferguson, Croazia, Cardiff, Lisbona 2014, Deschamps, Kane, Umtiti, Francia
+Aurélien Tchouaméni: Real Madrid, Monaco, gol all'Inghilterra, Bordeaux, rigore sbagliato, cento milioni, Rouen, Ancelotti, Kane, Deschamps, Casemiro, Modrić, Kovač, Xabi Alonso, Qatar 2022, Camerun, Martínez, basket, Camavinga, Kroos, Wembley 2024, Francia
+Eduardo Camavinga: Real Madrid, Rennes, casa bruciata, Angola, trecce, Ancelotti, Modrić, Tchouaméni, Liverpool, Manchester City, Kroos, Fougères, Qatar 2022, Chelsea, Deschamps, menisco, Vinícius, judo, Parigi 2022, Francia ~ giovane, terzino
+Ousmane Dembélé: Paris Saint-Germain, Pallone d'oro 2025, ambidestro, videogiochi, Barcellona, ritardo, Luis Enrique, Borussia Dortmund, Messi, Rennes, Neymar, Tuchel, Monaco 2025, Griezmann, Mbappé, Xavi, Vernon, Kvaratskhelia, Arsenal, sciopero, Francia ~ infortunio
+Mike Maignan: Milan, Magic Mike, Lilla, aquila, scudetto 2022, Guyana, lancio lungo, Donnarumma, Pioli, Leão, Udine, Deschamps, Paris Saint-Germain, Galtier, Lloris, Theo Hernández, polpaccio, Allegri, Bologna, razzismo, Ibrahimović, Francia ~ portiere
+Jules Koundé: Barcellona, moda, Siviglia, borsetta, gol al Real Madrid, Flick, Bordeaux, Lopetegui, Yamal, Mbappé, Deschamps, Xavi, Europa League, Clásico, Araújo, Qatar 2022, Benin, Chelsea, Landiras, Francia ~ piccolo, terzino
 #es
-Real Betis @club @liga: Siviglia, verde, Joaquín, Isco, Villamarín, Denilson, Pellegrini, peluche in campo
-Celta de Vigo @club @liga: Galizia, Aspas, celeste, Balaídos, croce, Mostovoi, pesce, Oliveira dos Cen Anos
-Espanyol @club @liga: pappagallo, Barcellona, Jarque, Tamudo, bianco e azzurro, derby, Cornellà, Puado
-Getafe @club @liga: Bordalás, azzurro, periferia, Coliseum, falli, noia, Torres, Soria
-Osasuna @club @liga: Pamplona, San Fermín, tori, El Sadar, rosso, Budimir, Navarra, salute
-Rayo Vallecano @club @liga: Vallecas, fulmine, fascia rossa, quartiere operaio, Trejo, piccolo stadio, Falcao, Iraola, Madrid, pirata, bianco
-Mallorca @club @liga: Baleari, Eto'o, Son Moix, isola, tedeschi, Aguirre, Muriqi, Valerón
-Granada @club @liga: Alhambra, melagrana, Los Cármenes, biancorosso, Bryan Zaragoza, Europa League, Sierra Nevada, tapas, Andalusia, montagna, flamenco
-Levante @club @liga: rana, Valencia, rossoblù, Morales, Keylor Navas, 5-4 al Barcellona, Ciutat de València, Ballesteros
-Deportivo La Coruña @club @liga: Superdepor, Djalminha, Riazor, Makaay, Bebeto, Galizia, Valerón, rigore di Djukić
-Alavés @club @liga: Vitoria, finale 2001, Mendizorrotza, Baschi, 5-4 col Liverpool, volpe, Jordi Cruyff, rosa
-Girona @club @liga: Catalogna, Stuani, Míchel, City Group, Montilivi, sorpresa 2024, biancorosso, Dovbyk
-Raúl @p @att @ESP: Real Madrid, bacio all'anello, sette, Schalke 04, capitano, dito sulle labbra, capelli ricci
-Fernando Hierro @p @dif @ESP: Real Madrid, ferro, gol da difensore, capitano, Russia 2018, Málaga, rigore
-Emilio Butragueño @p @att @ESP: Buitre, Real Madrid, quattro gol alla Danimarca, Quinta, avvoltoio, dirigente, 1986
-Míchel @p @cen @ESP: Quinta del Buitre, Real Madrid, Valderrama, gol fantasma, otto, Getafe, destro
-Fernando Morientes @p @att @ESP: Real Madrid, Monaco, Raúl, Corea 2002, colpo di testa, Liverpool, Moro
-David Villa @p @att @ESP: Guaje, Valencia, Barcellona, Sudafrica 2010, Asturie, tibia, New York
-Fernando Torres @p @att @ESP: Niño, Atlético Madrid, Liverpool, Vienna 2008, biondo, Chelsea, lentiggini
-Álvaro Morata @p @att @ESP: Juventus, Alice Campello, capitano 2024, fuorigioco, Milan, fischi, Atlético Madrid
-Diego Costa @p @att @ESP: Chelsea, Brasile, rissa, Atlético Madrid, SMS di Conte, placenta, cattivo
-Iago Aspas @p @att @ESP: Celta de Vigo, Galizia, corner sbagliato, Liverpool, bandiera, Moaña, lacrime
-Fernando Llorente @p @att @ESP: Athletic Bilbao, Juventus, Re Leone, alto, gol di anca, Tottenham, biondo
-Rodri @p @cen @ESP: Manchester City, Pallone d'oro 2024, crociato, niente social, Istanbul 2023, stampelle, laurea
-Pedri @p @cen @ESP: Barcellona, Canarie, Golden Boy, giovane, Iniesta, Tenerife, polpaccio
-Gavi @p @cen @ESP: Barcellona, scarpe slacciate, grinta, Golden Boy, giovane, ginocchio, Andalusia
-Lamine Yamal @p @att @ESP: Barcellona, apparecchio, sedici anni, 304, bagnetto con Messi, Euro 2024, sinistro
-Nico Williams @p @att @ESP: Athletic Bilbao, fratello Iñaki, Euro 2024, Ghana, balletto con Yamal, trecce, velocità
-Dani Olmo @p @cen @ESP: Barcellona, RB Lipsia, tesseramento, Dinamo Zagabria, Euro 2024, orologio, Terrassa
-Mikel Merino @p @cen @ESP: Arsenal, giro della bandierina, Germania, Real Sociedad, centravanti improvvisato, colpo di testa, padre
-Fabián Ruiz @p @cen @ESP: Napoli, Paris Saint-Germain, sinistro, Betis, Euro 2024, mamma donna delle pulizie, alto
-Unai Simón @p @por @ESP: Athletic Bilbao, papera con la Croazia, Euro 2024, polso, Baschi, piedi, Vitoria
-Dani Carvajal @p @ter @ESP: Real Madrid, prima pietra, sei Champions, gol in finale 2024, crociato, Leganés, grinta
-Jordi Alba @p @ter @ESP: Barcellona, Messi, Miami, sinistro, piccolo, Euro 2012, velocità
-César Azpilicueta @p @dif @ESP: Chelsea, Dave, nome impronunciabile, capitano, Baschi, Marsiglia, tutte le coppe
-Aymeric Laporte @p @dif @ESP: Francia, Manchester City, naturalizzato, sinistro, Arabia Saudita, Athletic Bilbao, Agen
+Real Betis: Joaquín, Isco, Villamarín, Denilson, Pellegrini, peluche in campo, Antony, Rafael Gordillo, Lopera, Fekir, Conference League, Alfonso, Coppa del Re, Bellerín, Setién, Cardeñosa, Bravo, Assunção, Quique, Rubén Castro, Fornals, Ruiz de Lopera, Serra Ferrer, Spagna ~ verde
+Celta de Vigo: Aspas, celeste, Balaídos, croce, Mostovoi, pesce, Oliveira dos Cen Anos, Karpin, Makélélé, Giráldez, Berizzo, Liverpool, Rafinha, Mazinho, Luis Enrique, Brais Méndez, Bamba, Manchester United, Nolito, Penev, Larsen, Benítez, Coudet, Mallo, Spagna
+Espanyol: pappagallo, Barcellona, Jarque, Tamudo, bianco e azzurro, derby, Cornellà, Puado, Pochettino, Raúl de Tomás, De la Peña, Glasgow 2007, Kameni, Zamora, Clemente, Sarrià, Leverkusen, Luis García, Joselu, Chen, Siviglia, Wu Lei, Darder, Joan García, Spagna
+Getafe: Bordalás, azzurro, periferia, Coliseum, falli, noia, Torres, Soria, Michel, Laudrup, Bayern Monaco, Mata, Cucurella, Greenwood, Schuster, Messi, Djené, Soldado, Casquero, Madrid, Quique, Arambarri, Maksimović, Güiza, Spagna
+Osasuna: El Sadar, Budimir, Navarra, salute, Azpilicueta, Raúl García, Javi Martínez, Arrasate, Patxi Puñal, Aguirre, Webó, Oroz, Coppa del Re, Torró, Muñoz, Nacho Monreal, Kike, Lisci, Spagna ~ rosso
+Rayo Vallecano: fulmine, fascia rossa, quartiere operaio, Trejo, piccolo stadio, Falcao, Iraola, Míchel, Paco Jémez, De Tomás, Hugo Sánchez, Conference League, Íñigo Pérez, Bukaneros, Isi, James Rodríguez, Embarba, Bebé, Diego Costa, Ratiu, Polster, De Frutos, Ruiz-Mateos, Spagna ~ bianco
+Mallorca: Eto'o, Son Moix, tedeschi, Aguirre, Muriqi, Valerón, Cúper, Lazio, Güiza, Coppa del Re 2003, Luis Aragonés, Laudrup, Birmingham 1999, Asensio, Kang-in Lee, Arrasate, Nash, Larin, Ibagaza, Navarro, Maffeo, Raíllo, Dani García, Spagna
+Granada: melagrana, Los Cármenes, biancorosso, Bryan Zaragoza, Europa League, Sierra Nevada, Andalusia, Pozzo, Diego Martínez, Manchester United, Machís, Soldado, Rui Silva, Napoli, Mahrez, Brahimi, Karanka, Uzuni, Odion Ighalo, Yan Eteki, Herrera, Cárdenas, Abel, Siqueira, Spagna
+Levante: Valencia, rossoblù, Morales, Keylor Navas, 5-4 al Barcellona, Ciutat de València, Ballesteros, Caicedo, Paco López, Koné, Cruyff, Juanfran, Bardhi, Roger, Barkero, Iborra, Calero, Muñiz, Joaquín Caparrós, José Mari, Martins, Diego Mariño, Spagna
+Deportivo La Coruña: Djalminha, Makaay, Bebeto, Galizia, Valerón, rigore di Djukić, Irureta, Milan 4-0, scudetto 2000, Rivaldo, Mauro Silva, Tristán, Lucas Pérez, Fran, Centenariazo, Pandiani, Lendoiro, Molina, Capdevila, Naybet, Monaco 8-3, Spagna
+Alavés: Vitoria, finale 2001, Mendizorrotza, Baschi, 5-4 col Liverpool, volpe, Jordi Cruyff, rosa, Dortmund, Javi Moreno, Mané, Contra, Zidane, Theo Hernández, Coppa del Re 2017, Joselu, Luis García, Pellegrino, Coudet, Astudillo, Pacheco, Karmona, Samu, Garitano, Laguardia, Spagna
+Girona: Catalogna, Stuani, Míchel, City Group, Montilivi, sorpresa 2024, biancorosso, Dovbyk, Savinho, Aleix García, Artem, Blind, Tsygankov, Guardiola, Yan Couto, Real Madrid, Miguel Gutiérrez, Gazzaniga, Eric García, Krejčí, Portu, Machín, Pere, ter Stegen, Spagna
+Raúl: Real Madrid, sette, Schalke 04, dito sulle labbra, capelli ricci, Zidane, Valdano, Morientes, Casillas, Valencia, Parigi 2000, New York, Al-Sadd, Glasgow 2002, Castilla, Capello, Guti, Atlético Madrid, Francia, Spagna ~ capitano
+Fernando Hierro: Real Madrid, ferro, gol da difensore, Russia 2018, Málaga, Raúl, Lopetegui, Roberto Carlos, Capello, Bolton, Del Bosque, Clemente, Glasgow 2002, Qatar, Vélez, Valladolid, Figo, Danimarca, Spagna ~ rigore, capitano
+Emilio Butragueño: Real Madrid, quattro gol alla Danimarca, Quinta, 1986, Míchel, Hugo Sánchez, Messico, Querétaro, Florentino Pérez, Valdano, Martín Vázquez, Romário, Italia 1990, sette, Raúl, Maradona, Milan, Spagna ~ dirigente
+Míchel: Real Madrid, Valderrama, gol fantasma, otto, Getafe, Butragueño, Olympiacos, Marsiglia, Corea, Siviglia, Brasile, Messico 1986, Hugo Sánchez, Milan, Málaga, Italia 1990, figlio Adrián, Martín Vázquez, Celaya, Spagna ~ commentatore, destro
+Fernando Morientes: Real Madrid, Monaco, Raúl, Corea 2002, Liverpool, Moro, Zidane, Mourinho, Gelsenkirchen 2004, Valencia, Deschamps, Saragozza, Ronaldo, Al-Ghandour, Parigi 2000, Benítez, Marsiglia, Giuly, Del Bosque, Spagna ~ colpo di testa
+David Villa: Valencia, Barcellona, Sudafrica 2010, Asturie, tibia, New York, Messi, Fernando Torres, Wembley 2011, Luis Aragonés, Atlético Madrid, Saragozza, Euro 2008, Pirlo, Kobe, Sporting Gijón, Silva, Guardiola, Vienna 2008, scudetto 2014, Spagna
+Fernando Torres: Atlético Madrid, Liverpool, Vienna 2008, Chelsea, lentiggini, Simeone, Gerrard, Monaco 2012, Milan, Lahm, Benítez, Fuenlabrada, Ancelotti, Giappone, David Villa, Sudafrica 2010, cinquanta milioni, Euro 2012, Barcellona, Vidić, Spagna ~ biondo
+Álvaro Morata: Juventus, Alice Campello, capitano 2024, fuorigioco, Milan, fischi, Atlético Madrid, Allegri, Conte, Berlino 2015, Simeone, Euro 2024, Croazia, Galatasaray, Real Madrid, Dybala, Como, Pirlo, De la Fuente, Fabregas, depressione, Bayern Monaco, Spagna
+Diego Costa: Chelsea, Brasile, rissa, Atlético Madrid, SMS di Conte, placenta, cattivo, Simeone, Mourinho, Lisbona 2014, Sergio Ramos, Lagarto, Hazard, scudetto 2014, Wolverhampton, Portogallo, Russia 2018, Rayo Vallecano, Martin Škrtel, Botafogo, Fàbregas, Spagna
+Iago Aspas: Celta de Vigo, Galizia, corner sbagliato, Liverpool, Moaña, lacrime, Russia, Siviglia, Berizzo, Coudet, Barcellona, Suárez, Russia 2018, Rodgers, Trofeo Zarra, Chelsea, Benítez, retrocessione, Luis Enrique, Spagna ~ capitano, bandiera
+Fernando Llorente: Athletic Bilbao, Juventus, Re Leone, gol di anca, Tottenham, Bielsa, Conte, Ajax, Napoli, Siviglia, Pochettino, Tévez, Allegri, Udinese, Swansea, Sudafrica 2010, Ancelotti, Pirlo, Madrid 2019, Rioja, Spagna ~ biondo, alto
+Rodri: Manchester City, Pallone d'oro 2024, niente social, Istanbul 2023, stampelle, laurea, Guardiola, Villarreal, Vinícius, Haaland, Simeone, Inter, Arsenal, Euro 2024, De Bruyne, Berlino 2024, Busquets, Bernardo Silva, Castellón, Spagna ~ capitano, crociato
+Pedri: Barcellona, Canarie, Golden Boy, Iniesta, Tenerife, polpaccio, Las Palmas, Messi, Flick, Gavi, Yamal, Xavi, Koeman, Tokyo 2020, Euro 2024, Kroos, Tegueste, coscia, Euro 2020, Spagna ~ tifoso, giovane
+Gavi: Barcellona, scarpe slacciate, Golden Boy, Andalusia, Xavi, Pedri, Flick, Siviglia, Betis, Luis Enrique, Yamal, Los Palacios, Qatar 2022, Ceballos, Costa Rica, Nations League, Clásico, Spagna ~ crociato, ginocchio, giovane, grinta
+Lamine Yamal: Barcellona, apparecchio, sedici anni, bagnetto con Messi, Euro 2024, Flick, Messi, Raphinha, Rocafonda, Mbappé, Francia, Marocco, Guinea Equatoriale, Nico Williams, Pallone d'oro sfiorato, Golden Boy, Inter, Xavi, Lewandowski, Spagna ~ sinistro
+Nico Williams: Athletic Bilbao, fratello Iñaki, Euro 2024, Ghana, balletto con Yamal, trecce, Valverde, Yamal, Pamplona, Barcellona, Berlino 2024, Coppa del Re, Inghilterra, Osasuna, De la Fuente, Muniain, Bilbao, murales, deserto, Georgia, Spagna ~ velocità
+Dani Olmo: Barcellona, RB Lipsia, tesseramento, Dinamo Zagabria, Euro 2024, orologio, Terrassa, Nagelsmann, Flick, Francia, Inghilterra, Kroos, De la Fuente, Croazia, padre, Laporta, Supercoppa, Masia, Rangnick, Bayern Monaco, Berlino 2024, Spagna
+Mikel Merino: Arsenal, giro della bandierina, Germania, Real Sociedad, centravanti improvvisato, padre, Arteta, Real Madrid, Stoccarda, Borussia Dortmund, Newcastle, Euro 2024, Osasuna, Pamplona, Coppa del Re, De la Fuente, Havertz, Rice, Zubimendi, Benítez, Spagna ~ colpo di testa
+Fabián Ruiz: Napoli, Paris Saint-Germain, Betis, Euro 2024, mamma donna delle pulizie, Ancelotti, Luis Enrique, Vitinha, Gattuso, Spalletti, Monaco 2025, Croazia, Los Palacios, Insigne, Setién, Berlino 2024, Real Madrid, De la Fuente, Mbappé, Spagna ~ alto, sinistro
+Unai Simón: Athletic Bilbao, papera con la Croazia, Euro 2024, polso, Baschi, Vitoria, Valverde, Luis Enrique, Kepa, Coppa del Re, De la Fuente, Berlino 2024, Pedri, Marocco, Donnarumma, Murgia, Raya, Tokyo 2020, Bilbao, Svizzera, Spagna ~ portiere, piedi
+Dani Carvajal: Real Madrid, prima pietra, sei Champions, gol in finale 2024, Leganés, Zidane, Leverkusen, Di Stéfano, Ancelotti, Borussia Dortmund, Sergio Ramos, Nacho, Euro 2024, Mourinho, Lisbona 2014, Cardiff, Hakimi, Alexander-Arnold, padre poliziotto, Spagna ~ terzino, grinta, crociato
+Jordi Alba: Barcellona, Messi, Miami, Euro 2012, Valencia, Guardiola, Busquets, Luis Enrique, Italia, Berlino 2015, Emery, Beckham, Liverpool, Neymar, L'Hospitalet, Suárez, Flick, Xavi, Spagna ~ terzino, ritiro, velocità, piccolo, sinistro
+César Azpilicueta: Chelsea, Dave, nome impronunciabile, Baschi, Marsiglia, tutte le coppe, Mourinho, Conte, Monaco 2012, Tuchel, Osasuna, Porto 2021, Simeone, Pamplona, Hazard, Deschamps, Siviglia, Terry, Morata, Benítez, Spagna ~ capitano
+Aymeric Laporte: Francia, Manchester City, naturalizzato, Arabia Saudita, Athletic Bilbao, Agen, Guardiola, Deschamps, Kompany, Cristiano Ronaldo, Euro 2024, Rúben Dias, Luis Enrique, Al-Nassr, De la Fuente, Bielsa, Berlino 2024, Valverde, Stones, Bayonne, Spagna ~ sinistro
 `,
 
 sports: `
-@s: sport, atleta, campione, medaglia, record
-@nba: basket, NBA, canestro, schiacciata, parquet, canottiera, America
-@f1: Formula 1, casco, pole position, gran premio, circuito, sorpasso, pit stop
-@ten: tennis, racchetta, Wimbledon, Roland Garros, ace, rovescio, tie-break
-@nuo: nuoto, piscina, cuffia, occhialini, cloro, Olimpiadi, corsia
-@atl: atletica, pista, Olimpiadi, scarpe chiodate, stadio, cronometro
-@box: pugilato, guantoni, ring, KO, cintura, paradenti, peso
-@mot: MotoGP, moto, casco, curva, piega, ginocchio a terra, tuta
-@cic: ciclismo, bicicletta, Tour de France, salita, maglia gialla, borraccia, sellino
-@vol: pallavolo, rete, schiacciata, muro, battuta, nazionale, palazzetto
-@sci: sci, neve, slalom, montagna, scarponi, Olimpiadi, discesa
-@jud: judo, kimono, tatami, cintura nera, Olimpiadi, ippon, Giappone
-@snk: tavolo verde, pub, birra, precisione, televisione, silenzio, Sheffield
-@cri: cricket, mazza, tè, Australia, bianco, noia, wicket
-@rug: rugby, palla ovale, mischia, meta, Sei Nazioni, fango, placcaggio
-@ITA: Italia, tricolore
-@FRA: Francia, Marsigliese
-@ESP: Spagna, Furie Rosse
-@GBR: Gran Bretagna, Union Jack
-@USA: Stati Uniti, stelle e strisce
 #base
-Michael Jordan @s @nba: Chicago Bulls, 23, Space Jam, Air, lingua fuori, Nike, baseball, The Last Dance
-Kobe Bryant @s @nba: Los Angeles Lakers, Mamba, elicottero, 24, Reggio Emilia, 81 punti, Shaq, figlia
-LeBron James @s @nba: Los Angeles Lakers, Cleveland, King, Miami Heat, Space Jam, figlio Bronny, talco, 40000 punti
-Shaquille O'Neal @s @nba: Los Angeles Lakers, gigante, tiri liberi, tabellone rotto, Kobe, Orlando Magic, Superman, piede 57
-Tim Duncan @s @nba: San Antonio Spurs, Isole Vergini, Popovich, tabellone, noioso, Ginóbili, 21, nuoto
-Magic Johnson @s @nba: Los Angeles Lakers, Showtime, HIV, sorriso, Bird, 32, assist, Dream Team
-Larry Bird @s @nba: Boston Celtics, uccello, bianco, Indiana, Magic, 33, tiro da tre, baffi
-Stephen Curry @s @nba: Golden State Warriors, tiro da tre, spezia, paradenti, notte notte, 30, San Francisco, riscaldamento
-Kevin Durant @s @nba: Golden State Warriors, magro, serpente, Brooklyn Nets, 35, Oklahoma City, tiro in sospensione, account falso
-Giannis Antetokounmpo @s @nba: Grecia, Milwaukee Bucks, Greek Freak, Nigeria, venditore ambulante, mani enormi, barzellette, cinquanta punti
-Nikola Jokić @s @nba: Serbia, Denver Nuggets, cavalli, Joker, grasso, assist, tre volte MVP, fratelli
-Luka Dončić @s @nba: Slovenia, Dallas Mavericks, Los Angeles Lakers, step back, arbitri, Real Madrid, birra, scambio clamoroso
-James Harden @s @nba: barba, Houston Rockets, step back, tiri liberi, locali notturni, Philadelphia, mancino, 13
-Ayrton Senna @s @f1: Brasile, Imola, McLaren, casco giallo, Prost, pioggia, Montecarlo, 1994
-Alain Prost @s @f1: Francia, professore, Senna, McLaren, naso, Suzuka, quattro titoli, Renault
-Michael Schumacher @s @f1: Ferrari, Germania, sette titoli, incidente di sci, Benetton, mento, figlio Mick, rosso
-Niki Lauda @s @f1: Austria, cappellino rosso, incidente al Nürburgring, Rush, Hunt, Ferrari, orecchio, compagnia aerea
-Juan Manuel Fangio @s @f1: Argentina, cinque titoli, anni Cinquanta, Maserati, rapimento a Cuba, Mercedes, Balcarce, bianco e nero
-Nigel Mansell @s @f1 @GBR: baffi, Williams, Leone, Ferrari, 1992, gomma scoppiata, IndyCar
-Lewis Hamilton @s @f1 @GBR: Mercedes, Ferrari, sette titoli, vegano, Roscoe, moda, 44, trecce
-Max Verstappen @s @f1: Olanda, Red Bull, 33, Abu Dhabi 2021, padre Jos, arancione, simulatore, aggressivo
-Sebastian Vettel @s @f1: Germania, Red Bull, Ferrari, quattro titoli, dito, api, Hockenheim, ecologia
-Fernando Alonso @s @f1 @ESP: Renault, Asturie, 14, Aston Martin, Taylor Swift, Crashgate, magia, quarantenne
-Kimi Räikkönen @s @f1: Finlandia, Ice Man, gelato, Ferrari, 2007, vodka, sette, poche parole
-Jenson Button @s @f1 @GBR: Brawn GP, 2009, bottone, McLaren, triathlon, Giappone, pioggia
-Nico Rosberg @s @f1: Germania, Hamilton, Mercedes, 2016, ritiro, padre Keke, YouTube, cappellino in faccia
-Charles Leclerc @s @f1: Monaco, Ferrari, pianoforte, 16, Jules Bianchi, predestinato, gelato, sfortuna
-Lando Norris @s @f1 @GBR: McLaren, papaya, videogiochi, milkshake, trofeo rotto, 4, 2025
-George Russell @s @f1 @GBR: Mercedes, a torso nudo, 63, T-pose, Williams, eliminazione, elegante
-Carlos Sainz @s @f1 @ESP: Ferrari, Smooth Operator, Williams, padre rally, peperoncino, 55, appendicite
-Daniel Ricciardo @s @f1: Australia, sorriso, scarpa di champagne, Red Bull, Monza 2021, tasso, Netflix, cowboy
-Felipe Massa @s @f1: Brasile, Ferrari, 2008, molla in testa, Interlagos, Glock, Williams, lacrime
-Mark Webber @s @f1: Australia, Red Bull, Vettel, Multi 21, volo a Valencia, canguro, Porsche, Alonso
-Roger Federer @s @ten: Svizzera, orologio, elegante, venti Slam, Nadal, quattro gemelli, erba, lacrime
-Rafael Nadal @s @ten @ESP: terra rossa, Maiorca, mancino, quattordici, bottigliette, mutande, pirata, muscoli
-Novak Djokovic @s @ten: Serbia, vaccino, senza glutine, 24 Slam, erba mangiata, Australia, imitazioni, robot
-Andy Murray @s @ten @GBR: Scozia, anca di metallo, mamma Judy, Wimbledon 2013, 2012, smorfie, sir
-Pete Sampras @s @ten @USA: quattordici Slam, Agassi, servizio, erba, vomito, anni Novanta, Pistol Pete
-André Agassi|Andre Agassi|André Agassi|Andre Agassi @s @ten @USA: parrucca, Steffi Graf, Open, calvo, Las Vegas, jeans corti, risposta
-Carlos Alcaraz @s @ten @ESP: Murcia, Ferrero, smorzata, giovane, Sinner, numero uno, sorriso, canotta
-Jannik Sinner @s @ten @ITA: carota, rosso di capelli, Alto Adige, sci, San Candido, clostebol, Australia, Gucci
-Daniil Medvedev @s @ten: Russia, polpo, lontano dalla riga, US Open 2021, scacchi, pubblico, Montecarlo, strano
-Alexander Zverev @s @ten: Germania, zero Slam, diabete, caviglia, doppio fallo, alto, collane, Olimpiadi
-Stefanos Tsitsipas @s @ten: Grecia, capelli lunghi, filosofo, bagno, Badosa, padre, vlog, rovescio a una mano
-Stan Wawrinka @s @ten: Svizzera, pantaloncini a scacchi, rovescio a una mano, tatuaggio, Beckett, Federer, tre Slam, Stan the Man
-Juan Martín del Potro @s @ten: Argentina, polso, dritto, torre di Tandil, US Open 2009, gigante, ginocchio, abbracci
-Serena Williams @s @ten @USA: sorella, 23 Slam, potenza, Compton, tutù, gravidanza, Una famiglia vincente
-Venus Williams @s @ten @USA: sorella, pianeta, Wimbledon, padre Richard, perline, alta, sindrome di Sjögren
-Maria Sharapova @s @ten: Russia, urlo, meldonium, caramelle, bionda, Siberia, Porsche, diciassette anni
-Simona Halep @s @ten: Romania, squalifica, piccola, Costanza, Wimbledon 2019, Parigi 2018, finale persa, gambe
-Naomi Osaka @s @ten: Giappone, cuffie, depressione, Haiti, US Open, mascherine, manga, timida
-Iga Świątek @s @ten: Polonia, terra rossa, cappellino, libri, Taylor Swift, psicologa, numero uno, Parigi
-Michael Phelps @s @nuo @USA: 23 ori, squalo, delfino, Pechino 2008, coppettazione, braccia lunghe, 12000 calorie, Baltimora
-Katie Ledecky @s @nuo @USA: stile libero, 1500 metri, bicchiere di latte, Stanford, nove ori, resistenza, Washington
-Caeleb Dressel @s @nuo @USA: farfalla, tatuaggio, bandana, Tokyo 2020, velocità, Florida, muscoli
-Adam Peaty @s @nuo @GBR: rana, tatuaggio, leone, Ballando, Tokyo 2020, Gordon Ramsay, paura dell'acqua
-Ian Thorpe @s @nuo: Australia, Thorpedo, piede enorme, costume intero, Sydney 2000, stile libero, coming out, Pellegrini
-Alexander Popov @s @nuo: Russia, zar, coltellata, 50 metri, Barcellona 1992, anguria, stile libero, Atlanta 1996
-Usain Bolt @s @atl: Giamaica, fulmine, 9.58, arco, Pechino 2008, crocchette, reggae, Berlino
-Justin Gatlin @s @atl @USA: doping, squalifica, Bolt, Atene 2004, Londra 2017, fischi, cento metri
-Asafa Powell @s @atl: Giamaica, cento metri, eterno secondo, 9.74, Bolt, Rieti, staffetta, doping
-Marcell Jacobs @s @atl @ITA: Tokyo 2020, cento metri, Desenzano, tatuaggio, Texas, Tamberi, salto in lungo
-Carl Lewis @s @atl @USA: salto in lungo, figlio del vento, Los Angeles 1984, Ben Johnson, Pirelli, nove ori, tacchi a spillo
-Allyson Felix @s @atl @USA: maternità, Nike, undici medaglie, staffetta, duecento metri, scarpe proprie, Coldwell
-Simone Biles @s @USA: ginnastica, trave, piccola, twisties, body, capriola, Texas, Netflix, corpo libero, Rio 2016, salto mortale
-Nadia Comăneci|Nadia Comaneci|Nadia Comăneci|Nadia Comăneci @s: ginnastica, dieci perfetto, Romania, Montréal 1976, quattordici anni, tabellone, trave, Ceaușescu, fuga, body, parallele, fiocco nei capelli
-Muhammad Ali @s @box @USA: farfalla, ape, Vietnam, Kinshasa, Foreman, Parkinson, Cassius Clay, Will Smith
-Mike Tyson @s @box @USA: orecchio, tigre, tatuaggio in faccia, Holyfield, prigione, Una notte da leoni, piccioni, voce
-Floyd Mayweather @s @box @USA: Money, 50-0, McGregor, soldi, difesa, Las Vegas, imbattuto, Rolex
-Manny Pacquiao @s @box: Filippine, senatore, mancino, otto categorie, cantante, povertà, Mayweather, piccolo
-Tyson Fury @s @box @GBR: Gypsy King, gigante, Wilder, depressione, canzone sul ring, Usyk, pancia
-Anthony Joshua @s @box @GBR: Londra 2012, Wembley, Nigeria, Ruiz, muscoli, Klitschko, AJ
-Óscar De La Hoya @s @box: Golden Boy, Messico, Barcellona 1992, promoter, Los Angeles, Mayweather, bello, sinistro
-Valentino Rossi @s @mot @ITA: 46, Tavullia, giallo, Dottore, Yamaha, tasse, Marquez, Ranch
-Marc Márquez @s @mot @ESP: 93, Honda, Ducati, formica, braccio, Rossi, Cervera, gomito
-Jorge Lorenzo @s @mot @ESP: Maiorca, martello, lecca-lecca, 99, Yamaha, Ducati, precisione
-Casey Stoner @s @mot: Australia, Ducati, pesca, 27, Phillip Island, ritiro a ventisette anni, Honda, canguro
-Giacomo Agostini @s @mot @ITA: quindici titoli, MV Agusta, Mino, bello, anni Settanta, Bergamo, Tourist Trophy
-Eddy Merckx @s @cic: Belgio, Cannibale, cinque Tour, record dell'ora, Molteni, anni Settanta, Savona, Coppi
-Miguel Indurain @s @cic @ESP: Navarra, cinque Tour, cronometro, polmoni, gigante, anni Novanta, 28 battiti
-Marco Pantani @s @cic @ITA: Pirata, bandana, Cesenatico, Madonna di Campiglio, 1998, orecchino, Mortirolo, Rimini
-Alberto Contador @s @cic @ESP: Pistolero, bistecca, doping, Madrid, scatto, Giro d'Italia, Schleck
-Chris Froome @s @cic @GBR: Kenya, corsa a piedi, Sky, frullatore, quattro Tour, inalatore, Finestre
-Tadej Pogačar @s @cic: Slovenia, cannibale moderno, ciuffo, Vingegaard, giovane, Emirates, Lombardia, sorriso
+Michael Jordan: Chicago Bulls, lingua fuori, Nike, baseball, The Last Dance, Pippen, Rodman, Phil Jackson, Barcellona 1992, Washington, North Carolina, Chicago, Spike Lee, Utah, febbre, casinò, Netflix, sigaro ~ NBA, golf
+Kobe Bryant: Los Angeles Lakers, elicottero, 24, Reggio Emilia, 81 punti, Shaq, figlia, Pistoia, Phil Jackson, Philadelphia, Pau Gasol, Oscar, Italia, tendine, Pechino 2008, padre Joe, Milan, 8, Boston, Michael Jordan ~ NBA
+LeBron James: Los Angeles Lakers, Cleveland, Miami Heat, Space Jam, figlio Bronny, talco, 40000 punti, Akron, Wade, Kobe Bryant, Curry, Anthony Davis, Parigi 2024, Liverpool, 23, 2016, Nike, stoppata, vino, Ohio ~ NBA
+Shaquille O'Neal: Los Angeles Lakers, tiri liberi, tabellone rotto, Kobe, Orlando Magic, piede 57, Phil Jackson, Miami, Louisiana, poliziotto, DJ, rap, Dwyane Wade, 34, pizza, Atlanta 1996, Icy Hot ~ NBA, televisione, gigante
+Tim Duncan: San Antonio Spurs, Isole Vergini, Popovich, tabellone, noioso, Ginóbili, 21, nuoto, Parker, uragano, cinque anelli, Robinson, LeBron James, Wake Forest, Texas, silenzioso, Gregg, Belinelli, Atene 2004, maglia larga, giochi di ruolo ~ NBA
+Magic Johnson: Los Angeles Lakers, Showtime, HIV, Bird, 32, assist, Dream Team, Kareem, Pat Riley, Michigan, Barcellona 1992, Lansing, Los Angeles Dodgers, cinema, Jordan, Starbucks, 1980, palleggio, Hollywood, HBO, Pippen ~ NBA, sorriso
+Larry Bird: Boston Celtics, uccello, bianco, Indiana, Magic, 33, tiro da tre, Boston, French Lick, Barcellona 1992, schiena, Magic Johnson, Pacers, McHale, 1979, Converse, trash talking, McDonald's, spazzino, Parish ~ NBA, allenatore, baffi
+Stephen Curry: Golden State Warriors, tiro da tre, spezia, paradenti, notte notte, 30, San Francisco, riscaldamento, Klay Thompson, Durant, padre Dell, Parigi 2024, LeBron James, Davidson, caviglia, Ayesha, Oakland, Steve Kerr, Draymond Green, Akron, Batum ~ NBA, golf
+Kevin Durant: Golden State Warriors, magro, serpente, Brooklyn Nets, 35, Oklahoma City, tiro in sospensione, account falso, Westbrook, Curry, Phoenix, Texas, Parigi 2024, Twitter, Kyrie Irving, tendine, Houston, Seattle, mamma, Paris Saint-Germain, Harden, Washington ~ NBA
+Giannis Antetokounmpo: Grecia, Milwaukee Bucks, Greek Freak, Nigeria, venditore ambulante, mani enormi, barzellette, cinquanta punti, Atene, fratelli, Middleton, 34, frullato, Disney, Lillard, passaporto, 2021, tiri liberi, Olimpia, Phoenix, Kobe, eurostep ~ NBA
+Nikola Jokić: Serbia, Denver Nuggets, cavalli, Joker, grasso, assist, tre volte MVP, fratelli, Murray, Sombor, 2023, Coca-Cola, Mega Basket, Miami, scelta 41, Dončić, 15, Rio 2016, ippodromo, pallanuoto, passaggio, Parigi 2024 ~ NBA
+Luka Dončić: Slovenia, Dallas Mavericks, Los Angeles Lakers, step back, arbitri, Real Madrid, birra, scambio clamoroso, Lubiana, LeBron James, 77, Boston, Irving, Tokyo 2020, padre Saša, Eurolega, mamma modella, dieta, Dragić, Jordan, Nowitzki, triple doppie ~ NBA
+James Harden: Houston Rockets, step back, tiri liberi, locali notturni, Philadelphia, 13, Durant, Los Angeles, Oklahoma City, Arizona, Westbrook, Brooklyn, euro-step, MVP 2018, Adidas, vino, Londra 2012, Compton, D'Antoni, Morey ~ NBA, mancino, barba
+Ayrton Senna: Brasile, Imola, McLaren, Prost, pioggia, Montecarlo, 1994, Mansell, Interlagos, Honda, Lotus, Tamburello, Hamilton, kart, Donington, Netflix, Suzuka, Xuxa, Berger, Williams, San Paolo, San Marino ~ Formula 1
+Alain Prost: Francia, professore, Senna, McLaren, naso, Suzuka, quattro titoli, Renault, Lauda, Ferrari, Mansell, Williams, Honda, Montecarlo, camion, Ligier, pioggia, ciclismo, Le Castellet, 1993, Hill ~ Formula 1
+Michael Schumacher: Ferrari, Germania, sette titoli, incidente di sci, Benetton, mento, figlio Mick, rosso, Todt, Barrichello, Häkkinen, Hill, Jordan, Hamilton, Villeneuve, Mercedes, Jerez 1997, Kerpen, kart, Montezemolo, Maranello, Suzuka 2000, Spa, Brawn ~ Formula 1
+Niki Lauda: Austria, cappellino rosso, incidente al Nürburgring, Rush, Hunt, Ferrari, orecchio, compagnia aerea, Regazzoni, McLaren, Prost, Mercedes, Hamilton, Fuji, Montezemolo, Brabham, Vienna, pioggia, Enzo Ferrari, reni, trapianto, Daniel Brühl ~ Formula 1
+Juan Manuel Fangio: Argentina, cinque titoli, anni Cinquanta, Maserati, rapimento a Cuba, Mercedes, Balcarce, bianco e nero, Ascari, Alfa Romeo, Stirling Moss, Monza, Ferrari, Nürburgring, Le Mans 1955, Schumacher, meccanico, Farina, Hamilton, Fidel Castro, gambe storte, Buenos Aires ~ Formula 1
+Nigel Mansell: Williams, Leone, Ferrari, 1992, gomma scoppiata, IndyCar, Senna, Prost, Piquet, Adelaide 1986, Lotus, Imola, Montecarlo 1992, isola di Man, McLaren, svenimento, Honda, Silverstone, Birmingham, Gran Bretagna ~ Formula 1, golf, baffi
+Lewis Hamilton: Mercedes, Ferrari, sette titoli, vegano, Roscoe, moda, 44, trecce, Rosberg, Alonso, McLaren, Senna, Schumacher, Silverstone, Verstappen, Brad Pitt, Bottas, Stevenage, Glock, Lauda, Leclerc, Colorado, Nicole Scherzinger, cane, Gran Bretagna ~ Formula 1
+Max Verstappen: Olanda, Red Bull, 33, Abu Dhabi 2021, padre Jos, arancione, simulatore, aggressivo, Hamilton, Ricciardo, Horner, Norris, Toro Rosso, Zandvoort, Kelly Piquet, Barcellona 2016, Marko, Belgio, Silverstone, gatto, Masi, Pérez, Nürburgring ~ Formula 1
+Sebastian Vettel: Germania, Red Bull, Ferrari, quattro titoli, dito, api, Hockenheim, ecologia, Webber, Leclerc, Alonso, Toro Rosso, Monza 2008, Aston Martin, Räikkönen, Schumacher, Multi 21, Horner, India, Abu Dhabi 2010, pattumiera, Heppenheim ~ Formula 1, bicicletta
+Fernando Alonso: Renault, Asturie, 14, Aston Martin, Taylor Swift, Crashgate, magia, quarantenne, Hamilton, Schumacher, Briatore, Ferrari, Le Mans, McLaren, Indianapolis, Vettel, Abu Dhabi 2010, Oviedo, samurai, Dakar, Real Madrid, Massa, Honda, Spagna ~ Formula 1
+Kimi Räikkönen: Finlandia, Ice Man, gelato, Ferrari, 2007, vodka, sette, poche parole, McLaren, Massa, Alfa Romeo, rally, Lotus, Vettel, Hamilton, Häkkinen, yacht, Interlagos, Monza, Minttu, hockey, Leclerc, NASCAR, Montecarlo, sonno ~ Formula 1
+Jenson Button: Brawn GP, 2009, bottone, McLaren, triathlon, Giappone, pioggia, Hamilton, Barrichello, Ross Brawn, Honda, Canada 2011, papà John, Williams, Budapest 2006, Interlagos, Frome, Alonso, Renault, Le Mans, Sky, Schumacher, Gran Bretagna ~ Formula 1
+Nico Rosberg: Germania, Hamilton, Mercedes, 2016, ritiro, padre Keke, YouTube, cappellino in faccia, Schumacher, Lauda, Wolff, Williams, Barcellona 2016, Ibiza, Montecarlo, Abu Dhabi 2016, Finlandia, podcast, investitore, Vivian, kart, Sky, Spa 2014 ~ Formula 1
+Charles Leclerc: Monaco, Ferrari, pianoforte, 16, Jules Bianchi, predestinato, gelato, sfortuna, Vettel, Hamilton, Sainz, Monza 2019, Montecarlo, Binotto, Elkann, Spa, fratello Arthur, Alfa Romeo, cane Leo, Vasseur, Bahrein, tuta bianca, Alexandra ~ Formula 1
+Lando Norris: McLaren, papaya, videogiochi, milkshake, trofeo rotto, 4, 2025, Piastri, Verstappen, Sainz, Bristol, Monza, Twitch, Belgio, Miami, Quadrant, Abu Dhabi 2025, Max Fewtrell, Brown, pioggia di Sochi, Montecarlo, Ricciardo, Gran Bretagna ~ Formula 1, golf
+George Russell: Mercedes, a torso nudo, 63, T-pose, Williams, eliminazione, Hamilton, Wolff, Antonelli, Verstappen, Sakhir 2020, Imola, Bottas, Spa 2024, San Paolo, Norris, King's Lynn, powerpoint, Leclerc, Silverstone, Carmen, Gran Bretagna ~ Formula 1, elegante
+Carlos Sainz: Ferrari, Smooth Operator, Williams, padre rally, peperoncino, 55, appendicite, Leclerc, Norris, McLaren, Silverstone 2022, Singapore, Toro Rosso, Verstappen, Real Madrid, Dakar, Renault, Hamilton, Melbourne, Albon, Madrid, Baku, Spagna ~ Formula 1, golf
+Daniel Ricciardo: Australia, scarpa di champagne, Red Bull, Monza 2021, tasso, Netflix, cowboy, Verstappen, Vettel, McLaren, Renault, Montecarlo, Perth, Norris, Toro Rosso, vino, calabrese, Gasly, Texas, Singapore, Webber, polso, AlphaTauri ~ Formula 1, sorriso
+Felipe Massa: Brasile, Ferrari, 2008, molla in testa, Interlagos, Glock, Williams, lacrime, Schumacher, Alonso, Hamilton, Räikkönen, Sauber, San Paolo, Hockenheim 2010, Rob Smedley, Budapest 2009, Singapore, tribunale, Todt, Barrichello, Formula E ~ Formula 1
+Mark Webber: Australia, Red Bull, Vettel, Multi 21, volo a Valencia, canguro, Porsche, Alonso, Piastri, Jaguar, Horner, Minardi, Le Mans, Silverstone, Nürburgring, Montecarlo, Abu Dhabi 2010, Williams, ala anteriore, manager, Queanbeyan, Ricciardo ~ Formula 1, bicicletta
+Roger Federer: Svizzera, orologio, venti Slam, Nadal, quattro gemelli, erba, lacrime, Djokovic, Basilea, Mirka, Wawrinka, RF, Sampras, Laver Cup, Dubai, 2009, Uniqlo, Lindt, Barilla, On, raccattapalle, rovescio, Halle, Edberg, Murray ~ tennis, elegante
+Rafael Nadal: Maiorca, quattordici, bottigliette, mutande, pirata, Djokovic, Federer, zio Toni, Parigi, Alcaraz, Manacor, piede, Real Madrid, Montecarlo, Málaga, yacht, Kia, ciuffo, granchio, Australia 2022, Pechino 2008, accademia, Spagna ~ tennis, muscoli, mancino
+Novak Djokovic: Serbia, vaccino, senza glutine, 24 Slam, erba mangiata, Australia, imitazioni, robot, Nadal, Federer, Belgrado, Ivanišević, Murray, Sinner, Alcaraz, Montecarlo, Parigi 2024, guerra, Jelena, Becker, Kosovo, giudice di linea, polsino, Wimbledon 2019, lupo, Vajda ~ tennis
+Andy Murray: Scozia, anca di metallo, mamma Judy, 2012, smorfie, Djokovic, Federer, Lendl, Dunblane, Londra 2012, Rio 2016, fratello Jamie, Hibernian, Mauresmo, del Potro, hotel, Coppa Davis, Nadal, asciugamano, Kim, Gran Bretagna ~ tennis, sir
+Pete Sampras: quattordici Slam, Agassi, servizio, erba, vomito, anni Novanta, Federer, Becker, Courier, US Open 2002, Grecia, volée, Chang, Rafter, Washington, Nike, Ivanišević, Gullikson, schiacciata in salto, Bridgette, sudore, Stati Uniti ~ tennis
+André Agassi|Andre Agassi|André Agassi|Andre Agassi: Steffi Graf, Open, calvo, Las Vegas, jeans corti, risposta, Sampras, Brooke Shields, Barbra Streisand, Becker, Bollettieri, padre Mike, Iran, Barcellona, Wimbledon 1992, orecchino, Courier, Nike, Atlanta 1996, Parigi 1999, Stati Uniti ~ tennis
+Carlos Alcaraz: Murcia, Ferrero, smorzata, Sinner, canotta, Nadal, Djokovic, El Palmar, Real Madrid, Wimbledon, Parigi 2025, US Open 2022, Zverev, Ibiza, Netflix, crampi, capelli rasati, Medvedev, Louis Vuitton, Spagna ~ tennis, golf, tatuaggio, sorriso, numero uno, giovane
+Jannik Sinner: carota, Alto Adige, sci, San Candido, clostebol, Australia, Gucci, Alcaraz, Cahill, Vagnozzi, Coppa Davis, Piatti, Montecarlo, Djokovic, Milan, Torino, Wimbledon 2025, Medvedev, Sesto, volpe, Kalinskaya, sciatore, Parigi 2025, Lavazza, Bocelli, cameriera ~ tennis
+Daniil Medvedev: Russia, polpo, lontano dalla riga, US Open 2021, scacchi, pubblico, Montecarlo, strano, Djokovic, Sinner, Mosca, Nadal, francese, Lacoste, Australia, Cervara, Rublev, videogiochi, Zverev, racchetta spaccata, Bayern Monaco, Melbourne 2022, pesce, piccione ~ tennis
+Alexander Zverev: Germania, zero Slam, diabete, caviglia, doppio fallo, collane, Olimpiadi, Tokyo 2020, Thiem, Nadal, Sinner, fratello Mischa, Amburgo, Djokovic, Parigi 2024, Lendl, Torino, Alcaraz, Montecarlo, Parigi 2022, Adidas ~ tennis, padre, alto
+Stefanos Tsitsipas: Grecia, capelli lunghi, filosofo, bagno, Badosa, vlog, rovescio a una mano, Djokovic, Montecarlo, Atene, Parigi 2021, Medvedev, Kyrgios, Australia 2023, mamma russa, telefono, Ivanišević, Philippoussis, surf, fotografia, fascia, Torino, YouTube ~ tennis, padre
+Stan Wawrinka: Svizzera, pantaloncini a scacchi, rovescio a una mano, Beckett, Federer, tre Slam, Stan the Man, Djokovic, Parigi 2015, Losanna, Pechino 2008, Nadal, US Open 2016, Coppa Davis, Kyrgios, vino, Norman, Vekić, quarantenne, Australia 2014, contadino ~ tennis, ginocchio, tatuaggio
+Juan Martín del Potro: Argentina, polso, dritto, torre di Tandil, US Open 2009, abbracci, Federer, Djokovic, Murray, Londra 2012, Rio 2016, Coppa Davis, Nadal, Indian Wells, Boca Juniors, Cilić, fazzoletto, Franco Davín, Buenos Aires ~ tennis, operazione, addio, ginocchio, gigante
+Serena Williams: sorella, 23 Slam, Compton, tutù, gravidanza, Una famiglia vincente, Osaka, Venus, Mouratoglou, Sharapova, Wimbledon, Alexis Ohanian, Will Smith, Indian Wells, Oscar, Beyoncé, Australia 2017, giudice di sedia, Graf, Vogue, Florida, Super Bowl, Raducanu, Stati Uniti ~ tennis, potenza
+Venus Williams: sorella, pianeta, Wimbledon, padre Richard, perline, sindrome di Sjögren, Serena, Compton, Hingis, Davenport, Sydney 2000, cinque volte, quarantenne, design, Florida, moda, vegana, Will Smith, Indian Wells, parità dei premi, Sharapova, Berrettini, Stati Uniti ~ tennis, alta
+Maria Sharapova: Russia, meldonium, caramelle, bionda, Siberia, Porsche, diciassette anni, Serena Williams, Wimbledon 2004, Florida, Bollettieri, Chernobyl, Parigi 2012, Vujačić, Dimitrov, spalla, Nike, padre Yuri, Sochi, Canon, Henin, modella ~ tennis, squalifica, urlo
+Simona Halep: Romania, Costanza, Wimbledon 2019, Parigi 2018, finale persa, gambe, Serena Williams, Cahill, Kerber, Stephens, Ostapenko, Nadia Comăneci, Mouratoglou, Wozniacki, Hagi, Steaua, Melbourne 2018, Bucarest, Ion Țiriac ~ tennis, numero uno, piccola, squalifica
+Naomi Osaka: Giappone, cuffie, Haiti, US Open, mascherine, manga, timida, Serena Williams, Tokyo 2020, braciere, New York, Osaka, Louis Vuitton, Melbourne, conferenza stampa, Parigi 2021, Florida, rapper, Kobe Bryant, figlia Shai, Azarenka, Barbie, farfalla ~ tennis
+Iga Świątek: Polonia, terra rossa, cappellino, Taylor Swift, psicologa, Parigi, Sabalenka, Varsavia, Wimbledon 2025, Nadal, Gauff, canottiere, Lego, lacrime, pasta con le fragole, melatonina, Roma, US Open 2022, Fissette, Halep, matematica, AC/DC ~ tennis, numero uno, libri
+Michael Phelps: 23 ori, squalo, delfino, Pechino 2008, coppettazione, braccia lunghe, 12000 calorie, Baltimora, Atene 2004, Bob Bowman, Spitz, Thorpe, Rio 2016, Lochte, Londra 2012, Čavić, orecchie, pipa, cuffie, Marchand, Subway, depressione, costume intero, Stati Uniti ~ piscina, golf
+Katie Ledecky: 1500 metri, bicchiere di latte, Stanford, nove ori, Washington, Londra 2012, Rio 2016, Pellegrini, Phelps, Titmus, Parigi 2024, 800 metri, Florida, cioccolato, quindicenne, Bethesda, hockey, McIntosh, cattolica, Stati Uniti ~ piscina, resistenza, stile libero
+Caeleb Dressel: farfalla, bandana, Tokyo 2020, Florida, Phelps, Budapest 2017, Parigi 2024, pausa, Gainesville, sette ori, cento metri, aquila, 49.45, staffetta, Lochte, Meghan, Milák, Stati Uniti ~ piscina, muscoli, velocità, tatuaggio
+Adam Peaty: rana, leone, Ballando, Tokyo 2020, Gordon Ramsay, paura dell'acqua, Martinenghi, Parigi 2024, Rio 2016, Uttoxeter, Londra, van der Burgh, Derby, Gloucester, Covid, Holly Ramsay, cento metri, Birmingham, Strictly, Gran Bretagna ~ piscina, record, tatuaggio
+Ian Thorpe: Australia, Thorpedo, piede enorme, costume intero, Sydney 2000, coming out, Pellegrini, Phelps, van den Hoogenband, Atene 2004, Milano, Hackett, allergia al cloro, Adidas, Rosolino, gioielli, commentatore, adolescente, Armani, 400 metri, falsa partenza ~ piscina, stile libero
+Alexander Popov: Russia, zar, coltellata, 50 metri, Barcellona 1992, anguria, Atlanta 1996, Biondi, Gary Hall, van den Hoogenband, Canberra, Touretski, Magnini, Mosca, Sydney 2000, tecnica, dirigente, Barcellona 2003, bracciata, Volgograd ~ piscina, stile libero
+Usain Bolt: Giamaica, fulmine, 9.58, arco, Pechino 2008, crocchette, reggae, Berlino, Gatlin, Londra 2012, Rio 2016, Blake, 19.19, Manchester United, Tyson Gay, scoliosi, Puma, Powell, falsa partenza, Daegu, DJ, Gemelli, patata dolce, calcio, segway ~ atletica
+Justin Gatlin: doping, Bolt, Atene 2004, Londra 2017, fischi, cento metri, Greene, Tyson Gay, Usain Bolt, Rio 2016, Pechino 2015, Coleman, quarantenne, Brooklyn, Florida, Pensacola, Stati Uniti ~ atletica, squalifica
+Asafa Powell: Giamaica, cento metri, eterno secondo, 9.74, Bolt, Rieti, staffetta, doping, Atene 2005, Gatlin, Londra 2012, Pechino 2008, Lignano, Kingston, pastore, Osaka 2007, Rio 2016, Tyson Gay ~ atletica, muscoli
+Marcell Jacobs: Tokyo 2020, cento metri, Desenzano, Texas, Tamberi, salto in lungo, Paolo Camossi, El Paso, Bolt, staffetta, Kerley, Parigi 2024, Florida, Tortu, Sanremo, Roma 2024, Eugene, Nicole, Manerba, 9.80, Coleman, Belgrado ~ atletica, tatuaggio
+Carl Lewis: salto in lungo, Los Angeles 1984, Ben Johnson, Pirelli, nove ori, tacchi a spillo, Seul 1988, Mike Powell, Jesse Owens, Houston, Atlanta 1996, inno nazionale, Tokyo 1991, politica, staffetta, Leroy Burrell, Barcellona 1992, vegano, Alabama, 9.86, Bob Beamon, Stati Uniti ~ atletica
+Allyson Felix: maternità, Nike, undici medaglie, staffetta, duecento metri, scarpe proprie, Coldwell, Londra 2012, Tokyo 2020, Los Angeles, Rio 2016, Fraser-Pryce, Pechino 2008, figlia Camryn, Bolt, tuffo sul traguardo, Atene 2004, quattrocento metri, prematura, Mondiali, Chicken Legs, Veronica Campbell, Stati Uniti ~ atletica
+Simone Biles: ginnastica, trave, twisties, body, capriola, Texas, Netflix, corpo libero, Rio 2016, salto mortale, Tokyo 2020, Parigi 2024, Andrade, collanina con capra, nonni, Zac Efron, Jonathan Owens, Yurchenko, D'Amato, 142 centimetri, Ohio, Football americano, Houston, Stati Uniti ~ piccola
+Nadia Comăneci|Nadia Comaneci|Nadia Comăneci|Nadia Comăneci: ginnastica, dieci perfetto, Romania, Montréal 1976, quattordici anni, tabellone, trave, Ceaușescu, fuga, body, parallele, fiocco nei capelli, Károlyi, Mosca 1980, Bart Conner, Oklahoma, sette medaglie, Korbut, Biles, Dracula, 1989, Onești, Madison Square Garden, Los Angeles 1984
+Muhammad Ali: farfalla, ape, Vietnam, Kinshasa, Foreman, Parkinson, Cassius Clay, Will Smith, Frazier, Malcolm X, Roma 1960, Liston, Atlanta 1996, bicicletta rubata, Manila, Louisville, Islam, figlia Laila, Superman, Ken Norton, Martin Luther King, poesia, Kentucky, Beatles, Stati Uniti ~ ring
+Mike Tyson: orecchio, tigre, tatuaggio in faccia, Holyfield, Una notte da leoni, piccioni, voce, Cus D'Amato, Buster Douglas, Tokyo, Don King, Brooklyn, Jake Paul, Las Vegas, Lennox Lewis, Robin Givens, Broadway, Maori, Trump, videogioco Nintendo, Ali, denti d'oro, Stati Uniti ~ ring
+Floyd Mayweather: Money, 50-0, McGregor, soldi, difesa, Las Vegas, imbattuto, Rolex, Pacquiao, Canelo, De La Hoya, Michigan, zio Roger, Ricky Hatton, jet privato, wrestling, Justin Bieber, Logan Paul, contanti, Burger King, cinquanta vittorie, Stati Uniti ~ ring
+Manny Pacquiao: Filippine, senatore, otto categorie, cantante, povertà, Mayweather, Marquez, De La Hoya, Freddie Roach, Las Vegas, Hatton, presidente, basket, Barrios, General Santos, Cotto, Bibbia, quarantaseienne, Los Angeles, Morales ~ ring, piccolo, mancino
+Tyson Fury: Gypsy King, Wilder, canzone sul ring, Usyk, pancia, Klitschko, Joshua, Ngannou, Las Vegas, Netflix, Riad, Batman, Manchester, irlandese, sette figli, John, Morecambe, Mike Tyson, Paris, Whyte, Gran Bretagna ~ ring, gigante
+Anthony Joshua: Londra 2012, Wembley, Nigeria, Ruiz, Klitschko, AJ, Usyk, Fury, Dubois, Ngannou, Watford, Jake Paul, Riad, muratore, New York, Povetkin, oro olimpico, Madison Square Garden, Parker, Hearn, Whyte, Gran Bretagna ~ ring, muscoli
+Óscar De La Hoya: Messico, Barcellona 1992, promoter, Los Angeles, Mayweather, sinistro, Pacquiao, Trinidad, Chávez, Hopkins, Canelo, mamma, Las Vegas, cantante, Grammy, Mosley, sei categorie ~ ring, golf, bello
+Valentino Rossi: giallo, Yamaha, tasse, Marquez, Ranch, Biaggi, Stoner, Lorenzo, Honda, Ducati, padre Graziano, Laguna Seca, Bagnaia, Sepang 2015, gallina, Welkom, Mugello, Osvaldo, Inter, bambola gonfiabile, Le Mans, Meda, Urbino, rally ~ MotoGP
+Marc Márquez: 93, Honda, Ducati, formica, braccio, Rossi, Cervera, gomito, Lorenzo, Pedrosa, Jerez 2020, fratello Álex, Gresini, Sepang 2015, Bagnaia, Austin, Sachsenring, Alzamora, Moto2, Repsol, diplopia, Aragon, Mandalika, bowling, Stoner, Spagna ~ MotoGP
+Jorge Lorenzo: Maiorca, martello, lecca-lecca, 99, Yamaha, Ducati, precisione, Rossi, Márquez, Honda, Pedrosa, Valencia 2015, gladiatore, Mugello, Laguna Seca, padre Chicho, Assen 2013, astronauta, Nieto, clavicola, Dovizioso, Lamborghini, Biaggi, Lugano, Spagna ~ MotoGP
+Casey Stoner: Australia, Ducati, pesca, 27, Phillip Island, ritiro a ventisette anni, Honda, canguro, Rossi, Laguna Seca, Lorenzo, Bridgestone, Dovizioso, stanchezza, Adriana, Preziosi, 2007, Pedrosa, Southport, intolleranza al lattosio, Simoncelli, elettronica, Jerez 2011, Bagnaia, automobile ~ MotoGP
+Giacomo Agostini: quindici titoli, MV Agusta, Mino, anni Settanta, Bergamo, Tourist Trophy, Rossi, Hailwood, Yamaha, Lovere, attore, Pasolini, Daytona, 122 vittorie, conte Agusta, Imola, Assen, Isola di Man, fotoromanzo, Saarinen, Read, Brescia ~ MotoGP, bello
+Eddy Merckx: Belgio, cinque Tour, record dell'ora, Molteni, anni Settanta, Savona, Coppi, Gimondi, Pogačar, Milano-Sanremo, Hinault, biciclette, figlio Axel, Tre Cime di Lavaredo, Parigi-Roubaix, De Vlaeminck, Ocaña, Mourenx, cinque Giri, Thévenet, metropolitana, Città del Messico ~ bicicletta
+Miguel Indurain: Navarra, cinque Tour, cronometro, polmoni, anni Novanta, 28 battiti, Banesto, Chiappucci, Pantani, Rominger, Delgado, Bugno, Riis, Atlanta 1996, Villava, Hautacam, Echávarri, silenzioso, contadino, Mortirolo, Lussemburgo, Luz Ardiden, fratello Prudencio, Spagna ~ bicicletta, gigante
+Marco Pantani: Madonna di Campiglio, 1998, orecchino, Mortirolo, Rimini, Armstrong, Ullrich, Mont Ventoux, Mercatone Uno, Tonkov, Alpe d'Huez, Galibier, Oropa, Les Deux Alpes, Tonina, piadina, Indurain, elefantino, Montecampione, Gimondi, Carrera ~ bicicletta
+Alberto Contador: bistecca, doping, Madrid, scatto, Giro d'Italia, Schleck, Armstrong, Nibali, Froome, Astana, Fuente Dé, catena, Angliru, Aru, Colle delle Finestre, Bruyneel, Pinto, Riis, Verbier, Aprica, Eurosport, canarini, Spagna ~ bicicletta
+Chris Froome: Kenya, corsa a piedi, Sky, frullatore, quattro Tour, inalatore, Finestre, Wiggins, Nairobi, Nibali, Contador, Mont Ventoux, Quintana, Thomas, Yates, salbutamolo, Brailsford, Michelle, Israele, Jafferau, cavalcavia, corona ovale, Dumoulin, Sudafrica, Gran Bretagna ~ bicicletta
+Tadej Pogačar: Slovenia, cannibale moderno, ciuffo, Vingegaard, Emirates, Lombardia, Roglič, Van der Poel, Merckx, Zurigo 2024, Strade Bianche, Planche des Belles Filles, Urška, Fiandre, Oropa, Komenda, Evenepoel, Van Aert, Gianetti, Kigali, Roubaix, Mont Ventoux ~ bicicletta, sorriso, giovane
 #it
-Ivan Zaytsev @s @vol @ITA: Zar, cresta, Spoleto, Russia, opposto, Rio 2016, tatuaggio
-Simone Giannelli @s @vol @ITA: palleggiatore, Bolzano, Trento, Perugia, capitano, Polonia 2022, MVP
-Osmany Juantorena @s @vol @ITA: Cuba, Civitanova, doping, schiacciatore, Rio 2016, Pantera, naturalizzato
-Simone Anzani @s @vol @ITA: centrale, Como, cuore, Civitanova, muro, Mondiale 2022, alto
-Alessandro Michieletto @s @vol @ITA: Trento, mancino, giovane, padre Riccardo, schiacciatore, alto, Desenzano
-Daniele Lavia @s @vol @ITA: Calabria, Trento, schiacciatore, Mondiale 2022, Cariati, dito, Europeo 2021
-Andrea Lucchetta @s @vol @ITA: capelli dritti, Rai, Treviso, commentatore, Mondiale 1990, Spike Team, Crazy Lucky
-Andrea Giani @s @vol @ITA: Modena, Napoli, tre Mondiali, allenatore, Francia, generazione di fenomeni, Velasco
-Lorenzo Bernardi @s @vol @ITA: Mister Secolo, Treviso, Trento, ultimo punto, generazione di fenomeni, allenatore, 1994
-Samuele Papi @s @vol @ITA: Treviso, quattro medaglie olimpiche, Ancona, Piacenza, Velasco, longevità, ricezione
-Julio Velasco @s @vol @ITA: Argentina, occhi della tigre, allenatore, Parigi 2024, filosofia, alibi, baffi
-Paola Egonu @s @vol @ITA: Cittadella, opposto, Sanremo, Nigeria, razzismo, Parigi 2024, Conegliano
-Miriam Sylla @s @vol @ITA: Palermo, Costa d'Avorio, capitana, Conegliano, grinta, Parigi 2024, schiacciatrice
-Alessia Orro @s @vol @ITA: palleggiatrice, Sardegna, stalker, Monza, Parigi 2024, MVP, Oristano
-Anna Danesi @s @vol @ITA: centrale, capitana, Brescia, muro, Parigi 2024, Monza, Novara
-Monica De Gennaro @s @vol @ITA: libero, Moky, Conegliano, Sorrento, piccola, ricezione, Parigi 2024
-Alberto Tomba @s @sci @ITA: la Bomba, Bologna, Sanremo, Alex l'ariete, Calgary 1988, donne, carabiniere, pasta
-Sofia Goggia @s @sci @ITA: Bergamo, ginocchio, discesa libera, oro 2018, coraggio, cadute, Vonn
-Deborah Compagnoni @s @sci @ITA: Santa Caterina Valfurva, tre ori, ginocchio, Benetton, gigante, Lillehammer, urlo
-Federica Brignone @s @sci @ITA: tigre sul casco, Valle d'Aosta, mamma Ninna, Coppa del Mondo, oceano, gamba rotta, 2025
-Federica Pellegrini @s @nuo @ITA: Divina, duecento stile libero, Magnini, fenice, Italia's Got Talent, Giunta, Spinea
-Gregorio Paltrinieri @s @nuo @ITA: Carpi, 1500 metri, mononucleosi, mare aperto, Rio 2016, resistenza, Fiamingo
-Tania Cagnotto @s @ITA: tuffi, trampolino, piscina, Bolzano, padre Giorgio, Dallapé, Rio 2016, costume, acqua, sincronizzato, bionda
-Massimiliano Rosolino @s @nuo @ITA: Napoli, Sydney 2000, Natalia Titova, Ballando con le stelle, misti, Australia, sorriso
-Filippo Magnini @s @nuo @ITA: Pesaro, cento stile libero, Pellegrini, Montréal 2005, re Magno, doping, reality
-Gianmarco Tamberi @s @atl @ITA: salto in alto, mezza barba, Tokyo 2020, Barshim, gesso, Ancona, calcoli renali, fede nuziale
-Pietro Mennea @s @atl @ITA: Freccia del Sud, 19.72, Barletta, Mosca 1980, duecento metri, Città del Messico, quattro lauree
-Valentina Vezzali @s @ITA: scherma, fioretto, Jesi, maschera, sei ori, politica, spada, urlo, pedana, porta a porta, Londra 2012
-Sara Simeoni @s @atl @ITA: salto in alto, 2.01, Mosca 1980, Verona, Azzaro, Rai, anni Settanta
-Matteo Berrettini @s @ten @ITA: Roma, servizio, martello, finale di Wimbledon, addominali, Melissa Satta, infortunio
-Adriano Panatta @s @ten @ITA: 1976, Cile, magliette rosse, Coppa Davis, Roma, veronica, La profezia dell'armadillo
-Lorenzo Musetti @s @ten @ITA: Carrara, rovescio a una mano, tatuaggio, bronzo a Parigi, papà giovane, talento, ciuffo
-Sara Errani @s @ten @ITA: Vinci, doppio, tortellini, piccola, battuta da sotto, Paolini, oro a Parigi
-Francesco Moser @s @cic @ITA: Trentino, record dell'ora, Saronni, vino, Città del Messico, Ignazio, 1984
-Fausto Coppi @s @cic @ITA: Campionissimo, Dama Bianca, Bartali, malaria, Castellania, naso, cinque Giri
-Gino Bartali @s @cic @ITA: Ginettaccio, Coppi, ebrei salvati, tutto sbagliato, Toscana, Togliatti, naso triste
-Vincenzo Nibali @s @cic @ITA: Squalo, Messina, Milano-Sanremo, Tour 2014, discesa, Astana, tutti e tre i Giri
+Ivan Zaytsev: cresta, Spoleto, Russia, Rio 2016, Juantorena, padre Vjačeslav, Civitanova, Perugia, Ashling Sirocchi, Blengini, Modena, Giannelli, Kemerovo, Londra 2012, beach volley, servizio, scarpe, vaccino ~ pallavolo, tatuaggio, opposto
+Simone Giannelli: palleggiatore, Bolzano, Trento, Perugia, Polonia 2022, MVP, Juantorena, De Giorgi, Rio 2016, Grbić, Zaytsev, Lorenzetti, Lavia, Champions League 2025, Filippine, Parigi 2024, Semeniuk, Tokyo 2020, Katowice ~ pallavolo, giovane, tennis, capitano
+Osmany Juantorena: Cuba, Civitanova, doping, Rio 2016, naturalizzato, Zaytsev, Trento, Lube, Santiago de Cuba, Verona, Blengini, zio Alberto, Champions League, Grbić, Kaziyski, Giannelli, Tokyo 2020, quarantenne, Turchia ~ pallavolo, schiacciatore
+Simone Anzani: Como, cuore, Civitanova, muro, Mondiale 2022, Lube, Modena, De Giorgi, Katowice, Giannelli, Perugia, Verona, Lavia, Juantorena, Tokyo 2020, Romanò, Europeo 2021, fast, Russo ~ pallavolo, operazione, alto, centrale
+Alessandro Michieletto: Trento, padre Riccardo, Desenzano, De Giorgi, Lavia, Lorenzetti, Giannelli, sorelle, Katowice, Filippine, MVP, Parigi 2024, Champions League, Tokyo 2020, Europeo 2021, 211 centimetri ~ pallavolo, ginocchio, alto, schiacciatore, giovane, mancino
+Daniele Lavia: Calabria, Trento, Mondiale 2022, Cariati, dito, Europeo 2021, Michieletto, De Giorgi, Ravenna, Modena, Giannelli, Katowice, Parigi 2024, Lorenzetti, segheria, Champions League, Rossano, Europeo 2023, Romanò, Tokyo 2020, ricezione ~ pallavolo, schiacciatore
+Andrea Lucchetta: capelli dritti, Rai, Treviso, commentatore, Mondiale 1990, Spike Team, Velasco, Modena, Zorzi, Bernardi, Rio de Janeiro, cartone animato, Cantagalli, Gardini, monster block, Seul 1988, sigla, Colantoni, Giani, 1989 ~ pallavolo, centrale
+Andrea Giani: Modena, Napoli, tre Mondiali, Francia, generazione di fenomeni, Velasco, Parma, Zorzi, Lucchetta, Slovenia, Parigi 2024, Germania, padre canottiere, Atlanta 1996, Atene 2004, 474 presenze, Ngapeth, Bernardi, Montali, Papi, Sabaudia ~ pallavolo, allenatore
+Lorenzo Bernardi: Mister Secolo, Treviso, Trento, ultimo punto, generazione di fenomeni, 1994, Velasco, Giani, Perugia, Atlanta 1996, Zorzi, Lucchetta, Turchia, Zaytsev, Novara, Rio de Janeiro, Olanda, Papi, Modena ~ pallavolo, allenatore
+Samuele Papi: Treviso, quattro medaglie olimpiche, Ancona, Piacenza, Velasco, longevità, ricezione, Falconara, Bernardi, Giani, Atlanta 1996, Londra 2012, Fei, Montali, Sydney 2000, Atene 2004, quarantenne, Trento, Zlatanov, Olanda, Tokyo 1998, Cisolla ~ pallavolo
+Julio Velasco: Argentina, occhi della tigre, Parigi 2024, filosofia, alibi, Egonu, Lucchetta, Modena, Inter, Olimpiadi, Zorzi, La Plata, Iran, Lazio, Rio de Janeiro, Bernardini, Atlanta 1996, Giani, Danesi, Jesi, Busto Arsizio ~ pallavolo, baffi, allenatore
+Paola Egonu: Cittadella, Sanremo, Nigeria, razzismo, Parigi 2024, Conegliano, Velasco, Fefè De Gennaro, Amadeus, Istanbul, Milano, Novara, Sylla, Antropova, Giorgia, Orro, murales, Tokyo 2020, portabandiera, Armani, Vakıfbank, Bangkok, passaporto ~ pallavolo, opposto
+Miriam Sylla: Palermo, Costa d'Avorio, Conegliano, Parigi 2024, schiacciatrice, Egonu, Bergamo, Milano, Monza, Velasco, Tokyo 2020, Danesi, Mazzanti, De Gennaro, Galatasaray, Lecco, Europeo 2021, nonna, Bangkok 2025 ~ pallavolo, grinta, capitana
+Alessia Orro: palleggiatrice, Sardegna, Monza, Parigi 2024, MVP, Oristano, Velasco, Egonu, Milano, Busto Arsizio, Narbolia, Istanbul, Bangkok, Cambi, De Gennaro, Fenerbahçe, Sylla, Danesi, Rio 2016, Club Italia, Antropova ~ pallavolo
+Anna Danesi: Brescia, muro, Parigi 2024, Monza, Novara, Velasco, Egonu, Milano, Orro, Fahr, Conegliano, Roncadelle, Bangkok, Sylla, De Gennaro, fast, Tokyo 2020, Mazzanti, Europeo 2021, Lubian ~ pallavolo, capitana, centrale
+Monica De Gennaro: libero, Conegliano, Sorrento, ricezione, Parigi 2024, Velasco, Egonu, Santarelli, Vicenza, Pesaro, Tokyo 2020, marito allenatore, Bangkok, Wolosz, Rio 2016, ritiro dalla nazionale, Mazzanti, Haak, Sant'Agnello ~ pallavolo, piccola
+Alberto Tomba: Bologna, Sanremo, Alex l'ariete, Calgary 1988, donne, carabiniere, pasta, Lillehammer 1994, Albertville, Girardelli, Compagnoni, Ferrari, Castel de' Britti, Martina Colombari, Sierra Nevada, Thoeni, Katarina Witt, Sestriere, tedoforo, Accola, Michelle Hunziker, Cortina, 1995 ~ neve
+Sofia Goggia: Bergamo, discesa libera, oro 2018, coraggio, cadute, Vonn, Brignone, Shiffrin, PyeongChang, Pechino 2022, Belle, Cortina, tibia, Milano-Cortina, Atomic, Bassino, crociato, Atalanta, Lake Louise, latino, Ponte di Legno ~ neve, ginocchio
+Deborah Compagnoni: Santa Caterina Valfurva, tre ori, Benetton, Lillehammer, Tomba, Albertville, Nagano, Sestriere, Alessandro Benetton, Valtellina, Lillehammer 1994, slalom, Treviso, Sierra Nevada, tedofora, Wiberg, Seizinger, albergo, tre figli, Goggia ~ neve, urlo, gigante, ginocchio
+Federica Brignone: tigre sul casco, Valle d'Aosta, mamma Ninna, Coppa del Mondo, oceano, gamba rotta, 2025, Goggia, Shiffrin, Milano-Cortina, La Salle, Pechino 2022, fratello Davide, Bassino, Milano, plastica, Gut-Behrami, Courmayeur, Saalbach, Alpe Lusia, PyeongChang, Sofia, Compagnoni ~ neve
+Federica Pellegrini: duecento stile libero, Magnini, fenice, Italia's Got Talent, Giunta, Spinea, Castagnetti, Manaudou, Atene 2004, Pechino 2008, Roma 2009, Ledecky, Verona, Ballando con le stelle, Tokyo 2020, Lucas, Mirano, tacchi, portabandiera, Luca Marin, Matilde, Budapest 2017 ~ piscina
+Gregorio Paltrinieri: Carpi, 1500 metri, mononucleosi, mare aperto, Rio 2016, Fiamingo, Detti, Morini, Ostia, Wellbrock, Parigi 2024, Tokyo 2020, Senna, Australia, 800 metri, Acerenza, Sun Yang, Romanchuk, Kazan, terremoto, portabandiera ~ piscina, libri, resistenza
+Tania Cagnotto: tuffi, trampolino, Bolzano, padre Giorgio, Dallapé, Rio 2016, costume, acqua, sincronizzato, bionda, Klaus Dibiasi, Londra 2012, mamma Carmen, Stefano Parolin, Barcellona 2013, Kazan 2015, tre metri, Batki, Cina, bronzo, Heymans, centesimi, Maya ~ piscina
+Massimiliano Rosolino: Napoli, Sydney 2000, Natalia Titova, Ballando con le stelle, misti, Australia, Thorpe, Fioravanti, Magnini, Brembilla, L'isola dei famosi, Pechino 2008, Atene 2004, mamma australiana, Phelps, 200 misti, Fukuoka 2001, linea verde, Sofia, Posillipo ~ piscina, sorriso
+Filippo Magnini: Pesaro, cento stile libero, Pellegrini, Montréal 2005, doping, reality, Melbourne 2007, Rosolino, Giorgia Palmas, Popov, Atene 2004, Pechino 2008, L'isola dei famosi, Brembilla, Vismara, Roma 2009, Torino, staffetta, van den Hoogenband ~ piscina
+Gianmarco Tamberi: salto in alto, mezza barba, Tokyo 2020, Barshim, gesso, Ancona, calcoli renali, fede nuziale, Jacobs, Mattarella, Parigi 2024, Roma 2024, basket, padre Marco, Rio 2016, Montecarlo, Chiara, Budapest 2023, Harlem, batteria, portabandiera, molle nelle scarpe, Sinner, Fassinotti, Offagna, caviglia ~ atletica
+Pietro Mennea: Barletta, Mosca 1980, duecento metri, Città del Messico, quattro lauree, Vittori, Formia, Borzov, Wells, avvocato, deputato, Monaco 1972, Puglia, Michael Johnson, Milano, Riccardi, Universiadi, Sara Simeoni ~ atletica
+Valentina Vezzali: scherma, fioretto, Jesi, maschera, sei ori, politica, spada, pedana, porta a porta, Londra 2012, Trillini, Di Francisca, Atene 2004, Berlusconi, Pechino 2008, Sydney 2000, polizia, Nam Hyun-hee, portabandiera, Triccoli, sottosegretaria, Granbassi, figlio Pietro, minuscola, Atlanta 1996 ~ urlo
+Sara Simeoni: salto in alto, 2.01, Mosca 1980, Verona, Azzaro, Rai, anni Settanta, Ackermann, Mennea, Brescia, Montréal 1976, Los Angeles 1984, Rivoli Veronese, Tamberi, ballerina, insegnante, Praga 1978, Monaco 1972, portabandiera, bionda, Formia, Il circolo degli anelli ~ atletica
+Matteo Berrettini: Roma, servizio, martello, finale di Wimbledon, addominali, Melissa Satta, Djokovic, Queen's, fratello Jacopo, Sinner, Ajla Tomljanović, Coppa Davis, Boss, Málaga 2024, polso, Santopadre, Florida, Stoccarda, Wimbledon 2021, Netflix, piede, Federer ~ tennis, infortunio
+Adriano Panatta: 1976, Cile, magliette rosse, Coppa Davis, Roma, veronica, La profezia dell'armadillo, Bertolucci, Pietrangeli, Borg, Barazzutti, Pinochet, Parigi, Vilas, Loredana Bertè, motonautica, Zugarelli, padre custode, Treviso, Solomon, Santiago del Cile ~ tennis
+Lorenzo Musetti: Carrara, rovescio a una mano, bronzo a Parigi, papà giovane, ciuffo, Sinner, Djokovic, Alcaraz, Tartarini, La Spezia, Montecarlo, Bottega Veneta, Parigi 2024, Veronica, Wimbledon 2024, figlio Ludovico, Auger-Aliassime, Fritz, crampi, marmo, Atene ~ tennis, talento, tatuaggio
+Sara Errani: Vinci, doppio, tortellini, battuta da sotto, Paolini, oro a Parigi, Sharapova, Parigi 2012, Bologna, Pennetta, US Open 2024, Vavassori, Roma, Massa Lombarda, Valencia, Billie Jean King Cup, Schiavone, David Ferrer, Golden Slam ~ tennis, piccola
+Francesco Moser: Trentino, record dell'ora, Saronni, vino, Città del Messico, Ignazio, 1984, Merckx, Fignon, Parigi-Roubaix, Palù di Giovo, Gimondi, Verona, San Cristóbal, ruote lenticolari, Hinault, fratelli, Milano-Sanremo, elicottero, 51.6 ~ bicicletta
+Fausto Coppi: Bartali, malaria, Castellania, naso, cinque Giri, Merckx, Cuneo-Pinerolo, borraccia, fratello Serse, Tour 1949, Alto Volta, Novi Ligure, Stelvio, Cavanna, garzone, Bianchi, Magni, Vigorelli, Tortona, prigioniero ~ bicicletta
+Gino Bartali: Coppi, ebrei salvati, tutto sbagliato, Toscana, Togliatti, naso triste, Tour 1948, Firenze, Giusto tra le Nazioni, Assisi, Magni, Ponte a Ema, borraccia, Tour 1938, Paolo Conte, De Gasperi, papa Pio XII, canna della bicicletta, cattolico, fratello Giulio, Bobet ~ bicicletta
+Vincenzo Nibali: Messina, Milano-Sanremo, Tour 2014, discesa, Astana, tutti e tre i Giri, Contador, Froome, Aru, Rio 2016, Lombardia, pavé, Sagan, Toscana, Slongo, Risoul, Val Martello, Tre Cime di Lavaredo, Pinot, Uran, Pantani, Lugano, La Vuelta 2010 ~ bicicletta
 #en
-Tim Henman @s @ten @GBR: Henman Hill, quattro semifinali, bravo ragazzo, anni Novanta, serve and volley, Sampras, eterno perdente
-Emma Raducanu @s @ten @GBR: US Open 2021, qualificazioni, Romania, Cina, diciotto anni, Dior, allenatori cambiati
-Virginia Wade @s @ten @GBR: 1977, regina Elisabetta, giubileo, cardigan rosa, tre Slam, ultima inglese, BBC
-Mo Farah @s @atl @GBR: Mobot, Somalia, diecimila metri, Londra 2012, falso nome, maratona, sir
-Jessica Ennis-Hill @s @atl @GBR: eptathlon, Londra 2012, Sheffield, Super Saturday, ostacoli, addominali, mamma
-Daley Thompson @s @atl @GBR: decathlon, baffi, Los Angeles 1984, fischiettare, Lucozade, Mosca 1980, Hingsen
-Sebastian Coe @s @atl @GBR: 1500 metri, Ovett, lord, Londra 2012, politica, presidente, Mosca 1980
-Linford Christie @s @atl @GBR: cento metri, Barcellona 1992, Giamaica, lunchbox, doping, falsa partenza, Gladiators
-Chris Hoy @s @cic @GBR: pista, sei ori, cosce, Scozia, velodromo, sir, keirin
-Bradley Wiggins @s @cic @GBR: basette, 2012, mod, Sky, cronometro, trono, bancarotta
-Mark Cavendish @s @cic @GBR: volata, 35 tappe, isola di Man, Merckx, missile, caduta, maglia verde
-Geraint Thomas @s @cic @GBR: Galles, Tour 2018, Sky, cadute, podcast, G, trofeo rubato
-Tom Daley @s @GBR: tuffi, uncinetto, Tokyo 2020, piscina, piattaforma, costume, Dustin Lance Black, Plymouth, trampolino, sincronizzato, cardigan
-Rebecca Adlington @s @nuo @GBR: Pechino 2008, 800 metri, Mansfield, scarpe, naso, BBC, giungla
-Duncan Goodhew @s @nuo @GBR: calvo, Mosca 1980, rana, dislessia, accappatoio, cento metri, bambino
-Lennox Lewis @s @box @GBR: Canada, Tyson, scacchi, massimi, trecce, Holyfield, leone
-Ricky Hatton @s @box @GBR: Manchester City, Hitman, birra, Pacquiao, Blue Moon, Mayweather, operaio
-Naseem Hamed @s @box @GBR: Prince, Yemen, leopardato, capriola sulle corde, Sheffield, Barrera, tappeto volante
-Ronnie O'Sullivan @s @snk @GBR: biliardo, snooker, Rocket, sette titoli, 147, corsa, ambidestro, bacchetta magica
-Phil Taylor @s @snk @GBR: freccette, The Power, sedici titoli, Stoke-on-Trent, 180, bersaglio, tatuaggio, triplo venti
-Steve Davis @s @snk @GBR: biliardo, snooker, anni Ottanta, noioso, 1985, ultima nera, sei titoli, DJ techno
-Stephen Hendry @s @snk @GBR: biliardo, snooker, Scozia, sette titoli, anni Novanta, giovane, 147, White
-Ben Stokes @s @cri @GBR: Headingley, Mondiale 2019, tatuaggio, Nuova Zelanda, rissa a Bristol, capitano, rosso di capelli
-Joe Root @s @cri @GBR: Yorkshire, radice, 13000 punti, viso da bambino, capitano, Sheffield, Lord's
-Ian Botham @s @cri @GBR: Beefy, 1981, Headingley, baffi, beneficenza, vino, lord
-Andrew Flintoff @s @cri @GBR: Freddie, Ashes 2005, Top Gear, pedalò, incidente, Lancashire, ubriaco
-Alastair Cook @s @cri @GBR: Chef, pecore, 12000 punti, fattoria, coro, capitano, Essex
-Jonny Wilkinson @s @rug @GBR: calcio di drop, Mondiale 2003, mani giunte, Tolone, sinistro, Newcastle, perfezionista
-Martin Johnson @s @rug @GBR: capitano 2003, Leicester, sopracciglia, gigante, tappeto rosso di Dublino, seconda linea, allenatore
-Owen Farrell @s @rug @GBR: Saracens, calci, padre Andy, placcaggio alto, sorriso alla Haka, Parigi, capitano
-Lawrence Dallaglio @s @rug @GBR: Wasps, Mondiale 2003, origini italiane, inno, numero otto, mento, beneficenza
+Tim Henman: Henman Hill, quattro semifinali, bravo ragazzo, anni Novanta, serve and volley, Sampras, eterno perdente, Murray, Ivanišević, Federer, pioggia, Oxford, BBC, Atlanta 1996, Agassi, Rusedski, Raducanu, cardigan, squalifica 1995, Parigi 2004, pallina, dirigente, Gran Bretagna ~ tennis, golf
+Emma Raducanu: US Open 2021, qualificazioni, Romania, Cina, diciotto anni, Dior, allenatori cambiati, Alcaraz, Fernandez, Toronto, Osaka, Wimbledon, Porsche, Tiffany, Bucarest, Evian, Świątek, matematica, Bromley, Murray, polso, motocross, Vodafone, Gran Bretagna ~ tennis
+Virginia Wade: 1977, regina Elisabetta, giubileo, cardigan rosa, tre Slam, ultima inglese, BBC, Betty Stöve, Billie Jean King, US Open 1968, Durban, Konta, Raducanu, Navrátilová, Bournemouth, Wimbledon, Australia 1972, trentunenne, commentatrice, Evert, Sussex, matematica, Gran Bretagna ~ tennis
+Mo Farah: Mobot, Somalia, diecimila metri, Londra 2012, falso nome, maratona, Rio 2016, Bekele, Arsenal, Salazar, Etiopia, Gebrselassie, cinquemila metri, Mogadiscio, caduta, Oregon, fratello gemello, Bolt, Super Saturday, Chicago, Quorn, I'm a Celebrity, Gran Bretagna ~ atletica, sir
+Jessica Ennis-Hill: eptathlon, Londra 2012, Sheffield, Super Saturday, ostacoli, addominali, mamma, Johnson-Thompson, Rio 2016, Farah, giavellotto, Berlino 2009, Nafissatou Thiam, Chernova, bassa, copertina, Sheffield United, Pechino 2008, 800 metri, Rutherford, caviglia, lentiggini, app, Gran Bretagna ~ atletica
+Daley Thompson: decathlon, Los Angeles 1984, fischiettare, Lucozade, Mosca 1980, Hingsen, Seul 1988, Coe, maglietta, Nigeria, Adidas, Crystal Palace, giavellotto, principessa Anna, Notting Hill, salto con l'asta, Stevenage, Carl Lewis, videogioco, Ovett, Montréal 1976, Gran Bretagna ~ atletica, baffi
+Sebastian Coe: 1500 metri, Ovett, lord, Londra 2012, politica, presidente, Mosca 1980, Los Angeles 1984, Cram, 800 metri, World Athletics, Sheffield, padre Peter, Thatcher, Chelsea, Firenze 1981, Blair, Momenti di gloria, Bach, Loughborough, Beckham, Semenya, CIO, Gran Bretagna ~ atletica
+Linford Christie: cento metri, Barcellona 1992, Giamaica, lunchbox, doping, falsa partenza, Gladiators, Carl Lewis, Atlanta 1996, Jackson, Ben Johnson, Puma, Stoccarda 1993, Gunnell, Burrell, Seul 1988, trentaduenne, nandrolone, Bailey, John Regis, Shepherd's Bush, Gran Bretagna ~ atletica, allenatore
+Chris Hoy: pista, sei ori, cosce, Scozia, velodromo, keirin, Pendleton, Pechino 2008, Edimburgo, Londra 2012, Kenny, E.T., Atene 2004, BMX, Le Mans, Glasgow, lacrime, Brailsford, cereali, portabandiera, chilometro, libri per bambini, Gran Bretagna ~ bicicletta, sir
+Bradley Wiggins: basette, 2012, mod, Sky, cronometro, trono, Froome, Londra 2012, Cavendish, Gand, padre australiano, Paul Weller, record dell'ora, Parigi, Nibali, canottaggio, Hampton Court, vespa, Brailsford, chitarra, Rio 2016, Gran Bretagna ~ bicicletta
+Mark Cavendish: volata, 35 tappe, isola di Man, Merckx, missile, caduta, maglia verde, Wiggins, Greipel, Champs-Élysées, Petacchi, Astana, Milano-Sanremo, Copenaghen, Kittel, Sagan, Lefevere, Peta, Rolex, banca, Saint-Vulbas, ballerino, Mondiale 2011, Gran Bretagna ~ bicicletta, sir
+Geraint Thomas: Galles, Tour 2018, Sky, cadute, podcast, G, trofeo rubato, Froome, Cardiff, Pechino 2008, Bernal, Roglič, Giro 2023, Alpe d'Huez, bacino, Whitchurch, Pogačar, pista, Dumoulin, borraccia, Etna, Bale, Londra 2012, milza, Gran Bretagna ~ bicicletta, rugby
+Tom Daley: uncinetto, Tokyo 2020, piattaforma, costume, Dustin Lance Black, Plymouth, trampolino, sincronizzato, cardigan, Matty Lee, Rio 2016, Londra 2012, Parigi 2024, padre Rob, quattordicenne, Pechino 2008, YouTube, coming out, Cina, Goodfellow, sceneggiatore, portabandiera, Commonwealth, Gran Bretagna ~ piscina
+Rebecca Adlington: Pechino 2008, 800 metri, Mansfield, scarpe, naso, BBC, giungla, Ledecky, Londra 2012, Pellegrini, Jackson, Louboutin, Roma 2009, Phelps, 400 metri, Janet Evans, Nottingham, Bill Furniss, dorso, commentatrice, Barcellona 2013, Gran Bretagna ~ piscina
+Duncan Goodhew: calvo, Mosca 1980, rana, dislessia, accappatoio, cento metri, bambino, Wilkie, Coe, Miskarov, albero, Londra, beneficenza, boicottaggio, Ohio, bob, vestaglia, Carolina del Nord, Thatcher, conferenziere, Millfield, Ovett, McDonald's, Gran Bretagna ~ piscina
+Lennox Lewis: Canada, Tyson, scacchi, massimi, trecce, Holyfield, leone, Klitschko, Seul 1988, Rahman, Riddick Bowe, Ocean's Eleven, Don King, Giamaica, McCall, Las Vegas, Bruno, Emanuel Steward, Memphis, mamma Violet, West Ham, Ontario, Madison Square Garden, Gran Bretagna ~ ring
+Ricky Hatton: Manchester City, birra, Pacquiao, Blue Moon, Mayweather, operaio, Tszyu, Las Vegas, Oasis, De La Hoya, Castillo, freccette, Mancunian, Guinness, Hyde, fish and chips, Senchenko, Maradona, Fury, Gran Bretagna ~ ring
+Naseem Hamed: Prince, Yemen, leopardato, capriola sulle corde, Sheffield, Barrera, tappeto volante, Brendan Ingle, New York, Kevin Kelley, Adidas, Pulp, Galles, McCullough, Pierce Brosnan, 1995, Las Vegas, guerriero, Thriller, piuma, Sanchez, Steve Robinson, Islam, Gran Bretagna ~ ring
+Ronnie O'Sullivan: biliardo, snooker, Rocket, sette titoli, 147, corsa, ambidestro, bacchetta magica, Hendry, Selby, Trump, Essex, cucina, Hirst, Hong Kong, Milliband, Higgins, romanzi, 1997, Crucible, Williams, Arsenal, quarantenne, Gran Bretagna ~ pub
+Phil Taylor: freccette, sedici titoli, Stoke-on-Trent, 180, bersaglio, triplo venti, van Gerwen, Bristow, Barneveld, Alexandra Palace, birra, Blackpool, Priestley, ceramica, Littler, Robbie Williams, Sid Waddell, nove frecce, Port Vale, Circus Tavern, Gran Bretagna ~ pub, tatuaggio
+Steve Davis: biliardo, snooker, anni Ottanta, noioso, 1985, ultima nera, sei titoli, DJ techno, Taylor, Hendry, Hearn, Plumstead, rosso di capelli, Hurricane Higgins, Crucible, Chas & Dave, scacchi, Glastonbury, White, Spitting Image, BBC, poker, soul, Gran Bretagna ~ pub
+Stephen Hendry: biliardo, snooker, Scozia, sette titoli, anni Novanta, 147, White, O'Sullivan, Davis, Edimburgo, Crucible, Doherty, Taylor, yips, Cina, Maguire, Cue Tips, freddo, Higgins, 1990, gomito, Il cantante mascherato, stecca rotta, Gran Bretagna ~ pub, giovane
+Ben Stokes: Headingley, Mondiale 2019, Nuova Zelanda, rissa a Bristol, rosso di capelli, Root, Leach, Lord's, Christchurch, McCullum, padre Ged, Durham, India, Ashes, Buttler, Archer, Pakistan, Broad, Calcutta, Amazon, Gran Bretagna ~ cricket, ginocchio, capitano, tatuaggio
+Joe Root: Yorkshire, radice, 13000 punti, viso da bambino, Sheffield, Lord's, Stokes, Tendulkar, Ashes, ukulele, fratello Billy, Boycott, Kohli, Warner, Brisbane, Vaughan, India, McCullum, Cook, Sheffield Collegiate, Anderson, Pakistan, reverse scoop, Gran Bretagna ~ cricket, capitano
+Ian Botham: 1981, Headingley, beneficenza, vino, lord, Willis, Viv Richards, Durham, Gower, elefante, Scunthorpe, Somerset, Shredded Wheat, Boycott, Nuova Zelanda, Ashes, Land's End, Lillee, Brexit, Perth, Gran Bretagna ~ cricket, baffi
+Andrew Flintoff: Ashes 2005, Top Gear, pedalò, incidente, Lancashire, Pietersen, Brett Lee, Preston, Ponting, wrestling, Warne, Lord's, pugilato, Downing Street, Saint Lucia, Vaughan, Durham, Elvis, giovani di Preston, James Corden, Gran Bretagna ~ cricket
+Alastair Cook: Chef, pecore, 12000 punti, fattoria, coro, Essex, Root, Ashes, Anderson, Pietersen, Bedford, cervo, Strauss, St Paul's Cathedral, Nagpur, Brisbane, Oval, India, trattore, Gooch, clarinetto, Broad, Bedfordshire, Gran Bretagna ~ cricket, capitano
+Jonny Wilkinson: calcio di drop, Mondiale 2003, mani giunte, Tolone, sinistro, Newcastle, perfezionista, Johnson, Sydney, Australia, Dallaglio, spalla, Parigi 2007, chitarra, Woodward, Carter, meditazione, kombucha, O'Gara, Robinson, Lomu, Heineken Cup, Gran Bretagna ~ rugby
+Martin Johnson: capitano 2003, Leicester, sopracciglia, tappeto rosso di Dublino, seconda linea, Wilkinson, Dallaglio, Woodward, Sydney, Nuova Zelanda, Sudafrica 1997, sci di fondo, tunnel, Tindall, Football americano, Market Harborough, Mary McAleese, Solihull, Lions, O'Driscoll, banca, San Francisco 49ers, Gran Bretagna ~ rugby, allenatore, gigante
+Owen Farrell: Saracens, calci, padre Andy, placcaggio alto, sorriso alla Haka, Parigi, Ford, Itoje, Eddie Jones, Smith, Wigan, Yokohama 2019, Racing 92, Lions, rugby a 13, Sexton, Wilkinson, Galles, Nuova Zelanda, Twickenham, Gran Bretagna ~ rugby, capitano
+Lawrence Dallaglio: Wasps, Mondiale 2003, origini italiane, inno, numero otto, mento, beneficenza, Wilkinson, Johnson, Woodward, Sydney, Hill, Back, Ampleforth, Sting, Barnes, caviglia, Lions, Galles 1999, ciclismo, pizza, Parigi 2007, Gran Bretagna ~ rugby
 #fr
-Earvin Ngapeth @s @vol @FRA: Modena, schiacciatore, rap, Tokyo 2020, genio, padre Éric, colpi spettacolari
-Benjamin Toniutti @s @vol @FRA: palleggiatore, capitano, Mulhouse, Polonia, Tokyo 2020, piccolo, regia
-Antoine Brizard @s @vol @FRA: palleggiatore, Piacenza, Parigi 2024, Poitiers, giornalista, finta, Tokyo 2020
-Trévor Clévenot @s @vol @FRA: schiacciatore, Piacenza, Polonia, Tokyo 2020, Parigi 2024, ricezione, Royan
-Jean Patry @s @vol @FRA: opposto, Milano, Montpellier, mancino, Parigi 2024, Tokyo 2020, padre
-Nicolas Le Goff @s @vol @FRA: centrale, muro, Montpellier, Berlino, alto, Parigi 2024, Tokyo 2020
-Teddy Riner @s @jud @FRA: Guadalupa, gigante, Parigi 2024, mongolfiera, imbattuto, dieci anni, Paris Saint-Germain
-David Douillet @s @jud @FRA: Atlanta 1996, Sydney 2000, ministro, Chirac, monetine gialle, incidente in moto, gigante
-Clarisse Agbegnenou @s @jud @FRA: portabandiera, Tokyo 2020, Togo, prematura, sei Mondiali, mamma, Rennes
-Lucie Décosse @s @jud @FRA: Guyana, Londra 2012, settanta chili, tre Mondiali, Pechino 2008, discreta, allenatrice
-Tony Parker @s @nba @FRA: San Antonio Spurs, Eva Longoria, rap, Villeurbanne, nove, velocità, Belgio
-Boris Diaw @s @nba @FRA: San Antonio Spurs, barca a vela, caffè, capitano, Phoenix, pancia, fotografia
-Rudy Gobert @s @nba @FRA: Utah Jazz, Covid, stoppata, Minnesota, Saint-Quentin, difensore, microfoni
-Victor Wembanyama @s @nba @FRA: San Antonio Spurs, alieno, 2.24, Star Wars, scacchi, Le Chesnay, tiro da tre
-Nicolas Batum @s @nba @FRA: Normandia, Los Angeles Clippers, Portland, stoppata alla Slovenia, Lisieux, tiro da tre, pugno a Navarro
-Renaud Lavillenie @s @atl @FRA: salto con l'asta, 6.16, Donetsk, fischi a Rio, Bubka, Londra 2012, Clermont-Ferrand
-Marie-José Pérec @s @atl @FRA: gazzella, quattrocento metri, Atlanta 1996, Guadalupa, fuga da Sydney, braciere di Parigi, tre ori
-Christine Arron @s @atl @FRA: cento metri, 10.73, Guadalupa, Budapest 1998, staffetta, Parigi 2003, ultima frazione
-Kevin Mayer @s @atl @FRA: decathlon, 9126, Talence, barba, capelli lunghi, infortunio, giavellotto
-Martin Fourcade @s @sci @FRA: biathlon, carabina, sci di fondo, Pirenei, cinque ori, Bø, fotofinish
-Jean-Claude Killy @s @sci @FRA: Grenoble 1968, Val-d'Isère, tre ori, Coca-Cola, Albertville, bello, anni Sessanta
-Luc Alphand @s @sci @FRA: Dakar, Coppa del Mondo 1997, automobilismo, Serre Chevalier, discesa libera, Lucho, vela
-Alexis Pinturault @s @sci @FRA: Courchevel, combinata, Coppa del Mondo 2021, hotel, Norvegia, gigante, crociato
-Laure Manaudou @s @nuo @FRA: Atene 2004, 400 metri, Luca Marin, fratello Florent, Pellegrini, anello lanciato, Lucas
-Alain Bernard @s @nuo @FRA: cento stile libero, Pechino 2008, Lezak, muscoli, gigante, Antibes, staffetta persa
-Léon Marchand @s @nuo @FRA: Parigi 2024, quattro ori, Tolosa, Bob Bowman, misti, farfalla, giovane
-Camille Lacourt @s @nuo @FRA: dorso, Valérie Bègue, modello, occhi azzurri, Budapest 2010, Narbona, Danse avec les stars
-Yannick Noah @s @ten @FRA: 1983, Saga Africa, cantante, trecce, Camerun, piedi nudi, padre di Joakim
-Amélie Mauresmo @s @ten @FRA: Wimbledon 2006, Australia 2006, Murray, direttrice, coming out, vino, rovescio
-Jo-Wilfried Tsonga @s @ten @FRA: Muhammad Ali, Le Mans, Kinder Bueno, balletto, finale in Australia, potenza, ginocchio
-Gaël Monfils @s @ten @FRA: spettacolo, Svitolina, spaccata, Twitch, ballo, tuffo, showman
-Marion Bartoli @s @ten @FRA: Wimbledon 2013, due mani, saltelli, padre medico, ritiro immediato, dieta, televisione
-Jeannie Longo @s @cic @FRA: record, quarant'anni di carriera, Atlanta 1996, doping del marito, Grenoble, bio, 59 titoli
-Bernard Hinault @s @cic @FRA: Tasso, Bretagna, cinque Tour, LeMond, pugno ai manifestanti, neve a Liegi, fascia
-Laurent Jalabert @s @cic @FRA: Mazamet, maglia a pois, Jaja, France 2, ONCE, Vuelta 1995, caduta ad Armentières
-Richard Virenque @s @cic @FRA: Festina, maglia a pois, doping, a sua insaputa, Eurosport, pianto, sette
-Thibaut Pinot @s @cic @FRA: capre, lacrime, Vosgi, Alpe d'Huez, 2019, fattoria, coscia
+Earvin Ngapeth: Modena, rap, Tokyo 2020, genio, padre Éric, colpi spettacolari, Grebennikov, Parigi 2024, Giani, Tours, Kazan, Rio 2016, Tillie, Poitiers, Milano, Zaytsev, Bruno, Cuneo, Russia, Turchia, ritardo, Francia ~ pallavolo, tatuaggio, schiacciatore
+Benjamin Toniutti: palleggiatore, Mulhouse, Polonia, Tokyo 2020, regia, Tillie, Ngapeth, Parigi 2024, Giani, Friedrichshafen, Jastrzębie, Ravenna, Brizard, Varsavia, Le Goff, Alsazia, Zaksa, Brasile, Rio 2016, Europeo 2015, Francia ~ pallavolo, piccolo, capitano
+Antoine Brizard: palleggiatore, Piacenza, Parigi 2024, Poitiers, giornalista, finta, Tokyo 2020, Toniutti, Giani, Ngapeth, Varsavia, San Pietroburgo, Polonia, Le Goff, Parigi, Clévenot, ace, Patry, Heynen, Simon, Francia ~ pallavolo, barba
+Trévor Clévenot: Piacenza, Polonia, Tokyo 2020, Parigi 2024, ricezione, Royan, Ngapeth, Giani, Tolosa, Milano, Jastrzębie, Toniutti, Brizard, Le Goff, Tillie, Varsavia, Rio 2016, Zawiercie, muro, Patry, Louati, Francia ~ pallavolo, barba, schiacciatore
+Jean Patry: Milano, Montpellier, Parigi 2024, Tokyo 2020, Giani, Ngapeth, Latina, Cisterna, Jastrzębie, Brizard, Toniutti, Boyer, Tillie, Turchia, Chinenyeze, ace, padre Christophe, Europeo, Le Goff, Polonia, Francia ~ pallavolo, padre, mancino, opposto
+Nicolas Le Goff: muro, Montpellier, Berlino, Parigi 2024, Tokyo 2020, Ngapeth, Toniutti, Giani, Tillie, Chinenyeze, Istres, San Pietroburgo, Europeo 2015, Parigi, Turchia, fast, Brizard, Patry, Rio 2016, Tolone, Francia ~ pallavolo, alto, centrale
+Teddy Riner: Guadalupa, Parigi 2024, mongolfiera, imbattuto, dieci anni, Paris Saint-Germain, Douillet, Pérec, braciere, Tashkent, Rio 2016, Tokyo 2020, Londra 2012, Marocco, Shinohara, cinque ori, Pointe-à-Pitre, Tušišvili, statuetta, Lego, dieta, Krpálek, Djokovic, cioccolato, Francia ~ judo, gigante
+David Douillet: Atlanta 1996, Sydney 2000, ministro, Chirac, monetine gialle, incidente in moto, Riner, Shinohara, Bernadette, Rouen, Barcellona 1992, Neufchâtel-en-Bray, deputato, Canal+, rally, Parigi 1997, Sarkozy, marionetta, Normandia, Chiba 1995, Thierry Rey, Francia ~ judo, gigante
+Clarisse Agbegnenou: portabandiera, Tokyo 2020, Togo, prematura, sei Mondiali, mamma, Rennes, Riner, Trstenjak, Rio 2016, Parigi 2024, figlia Athéna, allattamento, Londra, Budapest 2021, 63 chili, Doha 2023, gendarmeria, Samir Ait Saïd, Adidas, Asnières, Francia ~ judo
+Lucie Décosse: Guyana, Londra 2012, settanta chili, tre Mondiali, Pechino 2008, discreta, allenatrice, Agbegnenou, Riner, Ueno, Cayenne, Thiele, Parigi 2011, Il Cairo 2005, Tokyo 2010, Atene 2004, bronzo, Sainte-Geneviève-des-Bois, uchi-mata, INSEP, 63 chili, Francia ~ judo
+Tony Parker: San Antonio Spurs, Eva Longoria, rap, Villeurbanne, nove, Belgio, Duncan, Popovich, LeBron James, Charlotte, Ginóbili, MVP 2007, penetrazione, Batum, Diaw, Bruges, Desperate Housewives, cavalli, sci, INSEP, occhio, Drake, Francia ~ NBA, padre, velocità
+Boris Diaw: San Antonio Spurs, barca a vela, caffè, Phoenix, pancia, fotografia, Parker, Popovich, 2014, Nash, D'Antoni, Pau, Cormeilles-en-Parisis, mamma cestista, LeBron James, macchina da caffè, Batum, safari, Senegal, Atlanta, Belinelli, espresso, Francia ~ NBA, capitano
+Rudy Gobert: Utah Jazz, Covid, stoppata, Minnesota, Saint-Quentin, difensore, microfoni, Mitchell, Wembanyama, Edwards, Parigi 2024, Batum, pugilato, Cholet, Green, Tokyo 2020, New York, mamma parrucchiera, Miglior difensore, 27, buio, Jokić, Towns, Francia ~ NBA
+Victor Wembanyama: San Antonio Spurs, alieno, 2.24, Star Wars, scacchi, Le Chesnay, tiro da tre, Parker, Popovich, Curry, Parigi 2024, Gobert, Levallois, Lego, New York, Shaolin, disegno, LeBron James, Britney Spears, Chris Paul, stoppata, Francia ~ NBA
+Nicolas Batum: Normandia, Los Angeles Clippers, Portland, stoppata alla Slovenia, Lisieux, tiro da tre, pugno a Navarro, Parker, Diaw, Tokyo 2020, Parigi 2024, Curry, Le Mans, Charlotte, Lillard, padre camerunese, Wembanyama, Dončić, Leonard, Villeurbanne, Londra 2012, Philadelphia, difensore, Francia ~ NBA
+Renaud Lavillenie: salto con l'asta, 6.16, Donetsk, fischi a Rio, Bubka, Londra 2012, Clermont-Ferrand, Duplantis, Thiago Braz, Rio 2016, fratello Valentin, moto, Pechino 2008, Mondo, Zurigo, Cognac, 24 ore di Le Mans, tendine, caviglia, Bercy, equitazione, Galfione, Francia ~ atletica
+Marie-José Pérec: gazzella, quattrocento metri, Atlanta 1996, Guadalupa, fuga da Sydney, braciere di Parigi, tre ori, Freeman, Riner, Barcellona 1992, Sydney 2000, duecento metri, valigia, John Smith, Wolfgang Meier, Basse-Terre, Los Angeles, Michael Johnson, modella, Tokyo 1991, Reebok, Francia ~ atletica
+Christine Arron: cento metri, 10.73, Guadalupa, Budapest 1998, staffetta, Parigi 2003, ultima frazione, Marion Jones, Pérec, Atene 2004, Sydney 2000, Hurtis, Les Abymes, Osaka 2007, Helsinki 2005, Europei, partenza, Ladji Doucouré, Barber, Privalova, record di Francia, Francia ~ atletica
+Kevin Mayer: decathlon, 9126, Talence, capelli lunghi, giavellotto, Rio 2016, Eaton, Warner, Tokyo 2020, Londra 2017, Parigi 2024, Montpellier, salto con l'asta, Berlino 2018, Argenteuil, Eugene 2022, chitarra, tendine d'Achille, Lavillenie, Šebrle, 1500 metri, Drôme, Francia ~ atletica, infortunio, barba
+Martin Fourcade: biathlon, carabina, sci di fondo, Pirenei, cinque ori, Bø, fotofinish, fratello Simon, Sochi, PyeongChang, Vancouver, Bjørndalen, Dorin, portabandiera, Schempp, Font-Romeu, sette coppe, Kontiolahti, Shipulin, Parigi 2024, Villard-de-Lans, Francia ~ neve
+Jean-Claude Killy: Grenoble 1968, Val-d'Isère, tre ori, Coca-Cola, Albertville, anni Sessanta, Schranz, Marielle Goitschel, De Gaulle, Tour de France, Dakar, nebbia, Portillo, Rolex, Sochi, Porsche, CIO, attore, orologio, Danièle Gaubert, Sailer, Francia ~ neve, bello
+Luc Alphand: Dakar, Coppa del Mondo 1997, automobilismo, Serre Chevalier, discesa libera, Lucho, vela, Killy, Kitzbühel, Mitsubishi, Le Mans, Peterhansel, Tomba, Briançon, Ghedina, figlia Estelle, figlio Nils, Lillehammer, Val Gardena, superG, France Télévisions, Corvette, moto, Francia ~ neve
+Alexis Pinturault: Courchevel, combinata, Coppa del Mondo 2021, hotel, Norvegia, crociato, Hirscher, Killy, PyeongChang, Sochi, Kristoffersen, Head, Romane, Wengen, Annecy, Kilde, Åre 2019, Odermatt, Adelboden, Cortina 2021, Schladming, slalom, Alta Badia, Francia ~ neve, gigante
+Laure Manaudou: Atene 2004, 400 metri, Luca Marin, fratello Florent, Pellegrini, anello lanciato, Lucas, Philippe Lucas, Bousquet, Villeurbanne, Melbourne 2007, Ambérieu, Castagnetti, Pechino 2008, Torino, La Presse, bacio al fratello, Londra 2012, dorso, tedofora, Melun, Francia ~ piscina
+Alain Bernard: cento stile libero, Pechino 2008, Lezak, Antibes, staffetta persa, Sullivan, Phelps, Lucas, Popov, Eindhoven 2008, Leveaux, Aubagne, Roma 2009, Bousquet, Londra 2012, 47.21, Marsiglia, gendarme, Denis Auguin, Magnini, costume, Francia ~ piscina, gigante, muscoli
+Léon Marchand: Parigi 2024, quattro ori, Tolosa, Bob Bowman, misti, farfalla, Phelps, Arizona, Manaudou, Milák, 400 misti, Fukuoka 2023, padre Xavier, rana, Texas, Singapore 2025, Louis Vuitton, Australia, Macron, informatica, La Défense, Lochte, Francia ~ piscina, giovane
+Camille Lacourt: dorso, Valérie Bègue, modello, occhi azzurri, Budapest 2010, Narbona, Danse avec les stars, Stravius, Manaudou, Marsiglia, Londra 2012, Rio 2016, Irie, Font-Romeu, Shanghai 2011, bagnino, Sun Yang, Hajiba Fahmy, Bernard, Budapest 2017, 100 metri, Francia ~ piscina
+Yannick Noah: 1983, Saga Africa, cantante, trecce, Camerun, piedi nudi, padre di Joakim, Wilander, Parigi, Coppa Davis, Lione 1991, Leconte, Forget, Chicago Bulls, Sedan, Yaoundé, Arthur Ashe, Borotra, Lendl, Bob Marley, Sampras, bandana, New York, Francia ~ tennis
+Amélie Mauresmo: Wimbledon 2006, Australia 2006, Murray, direttrice, coming out, vino, rovescio, Henin, Hingis, Clijsters, Bartoli, Golovin, Fed Cup, Monfils, Saint-Germain-en-Laye, Parigi, Atene 2004, Davenport, Humbert, maratona, Sauternes, Llodra, Francia ~ tennis, muscoli
+Jo-Wilfried Tsonga: Muhammad Ali, Le Mans, Kinder Bueno, balletto, finale in Australia, Federer, Nadal, Djokovic, Monfils, Gasquet, Simon, Coppa Davis, Congo, Pouille, Londra 2012, Toronto 2014, handball, Bercy, Melbourne 2008, Lille 2017, Rolex, Francia ~ tennis, addio, ginocchio, potenza
+Gaël Monfils: spettacolo, Svitolina, spaccata, Twitch, ballo, tuffo, showman, Tsonga, Federer, Gasquet, Simon, padre Guadalupa, Nadal, Kyrgios, Parigi 2008, Skai, quarantenne, Bublik, Djokovic, Auckland, Washington, Artengo, hip hop, Francia ~ tennis, ginocchio
+Marion Bartoli: Wimbledon 2013, due mani, saltelli, padre medico, ritiro immediato, Henin, Lisicki, Pierce Brosnan, Mauresmo, Seles, virus, BBC, Parigi 2011, scarpe col tacco, Le Puy-en-Velay, 163, gioielli, Federer, Ostapenko, Wimbledon 2007, quoziente intellettivo, Francia ~ tennis, televisione
+Jeannie Longo: quarant'anni di carriera, Atlanta 1996, doping del marito, Grenoble, bio, 59 titoli, Canins, Seul 1984, Città del Messico, Pechino 2008, Tour femminile, Merckx, Los Angeles 1984, Hinault, sci, Ciprelli, Annecy, Colorado, caduta, Barcellona 1992, Saint-Gervais, Francia ~ bicicletta, record
+Bernard Hinault: Bretagna, cinque Tour, LeMond, pugno ai manifestanti, neve a Liegi, fascia, Merckx, Fignon, Tapie, Alpe d'Huez, Yffiniac, Guimard, mucche, Sallanches 1980, naso rotto, Moser, La Vie Claire, Parigi-Roubaix, podio, Stelvio, Pogačar, Anquetil, Zoetemelk, Francia ~ bicicletta, ginocchio
+Laurent Jalabert: Mazamet, maglia a pois, France 2, ONCE, Vuelta 1995, caduta ad Armentières, Virenque, Indurain, Mende, maglia verde, Milano-Sanremo, poliziotto, fratello Nicolas, CSC, Pantani, Riis, Lombardia, scala, triathlon, New York, Vuelta, RTL, Zülle, Montauban, Francia ~ bicicletta
+Richard Virenque: Festina, maglia a pois, doping, a sua insaputa, Eurosport, pianto, sette, Armstrong, Jalabert, Pantani, Ullrich, Mont Ventoux, Voet, Casablanca, Guignols, Parigi-Tours, Morzine 2003, L'isola dei famosi, Leblanc, Riis, Luz Ardiden, Dufaux, Tolone, Francia ~ bicicletta
+Thibaut Pinot: capre, lacrime, Vosgi, Alpe d'Huez, 2019, fattoria, coscia, Nibali, Froome, Alaphilippe, Tourmalet, Madiot, Porrentruy 2012, Lombardia, Bardet, Mélisey, Tignes, ultras, Angliru, Rolland, Crans-Montana, fratello Julien, Petit Ballon, asino, polmonite, Francia ~ bicicletta
 #es
-Juan Carlos Ferrero @s @ten @ESP: Mosquito, Parigi 2003, Alcaraz, allenatore, Onteniente, numero uno, accademia
-Arantxa Sánchez Vicario @s @ten @ESP: tre Parigi, palline nella schiena, genitori, fratello Emilio, Steffi Graf, anni Novanta, topo
-Garbiñe Muguruza @s @ten @ESP: Venezuela, Wimbledon 2017, Parigi 2016, Baschi, Conchita, selfie con un tifoso, alta
-Pau Gasol @s @nba @ESP: Los Angeles Lakers, Kobe, fratello, medicina, Barcellona, barba, 16
-Marc Gasol @s @nba @ESP: Toronto Raptors, Memphis, Girona, fratello, barba, Open Arms, difensore
-Juan Carlos Navarro @s @nba @ESP: Barcellona, La Bomba, Memphis, lacrima, piccolo, Gasol, undici
-Ricky Rubio @s @nba @ESP: Minnesota, salute mentale, passaggio no look, barba, baby fenomeno, Mondiale 2019, Joventut
-Sergio Llull @s @nba @ESP: Real Madrid, mandarina, Minorca, tiro da metà campo, no alla NBA, Kaunas 2023, buzzer beater
-Dani Pedrosa @s @mot @ESP: piccolo, Honda, 26, eterno secondo, clavicola, collaudatore, Sabadell
-Alejandro Valverde @s @cic @ESP: Murcia, Mondiale 2018, Bala, Liegi, doping, quarantenne, volata
-Pedro Delgado @s @cic @ESP: Perico, Segovia, Tour 1988, ritardo al prologo, televisione, Reynolds, commentatore
-Federico Bahamontes @s @cic @ESP: Aquila di Toledo, gelato in cima, 1959, scalatore, Franco, maglia a pois, Coppi
-Mireia Belmonte @s @nuo @ESP: farfalla, Badalona, Rio 2016, spalla, 200 metri, regina, portabandiera
-Carolina Marín @s @ESP: badminton, volano, Huelva, Rio 2016, ginocchio, urlo, Parigi 2024, mancina, racchetta, Asia, tre Mondiali
-Ruth Beitia @s @atl @ESP: salto in alto, Santander, Rio 2016, 37 anni, ritiro, politica, asticella
-Lydia Valentín @s @ESP: sollevamento pesi, bilanciere, cuore con le mani, trucco, Ponferrada, medaglie in ritardo, forza, magnesio, doping altrui, muscoli, palestra
-Sandra Sánchez @s @ESP: karate, kata, Tokyo 2020, Talavera, kimono, tatami, trentanove anni, cintura nera, mamma malata, Giappone, marito allenatore
-Rafael Pascual @s @vol @ESP: opposto, Madrid, 1998, Italia, mancino, Barcellona 1992, migliore al mondo
-Guillermo Falasca @s @vol @ESP: Argentina, Europeo 2007, fratello Miguel, Mendoza, opposto, Roma, Rusia
-Ibán Pérez @s @vol @ESP: Europeo 2007, schiacciatore, Alcobendas, Russia, Superlega, capitano, ricezione
-Manuel Sevillano @s @vol @ESP: Europeo 2007, Mosca, Teruel, schiacciatore, Soria, finale, Russia
+Juan Carlos Ferrero: Parigi 2003, Alcaraz, Onteniente, accademia, Costa, Coria, Villena, Nadal, Coppa Davis, Roddick, Moyá, Zverev, Verkerk, Barcellona 2000, Hewitt, rottura, US Open 2003, terra battuta, Safin, Agassi, Spagna ~ tennis, numero uno, allenatore
+Arantxa Sánchez Vicario: tre Parigi, palline nella schiena, genitori, fratello Emilio, Steffi Graf, anni Novanta, topo, Seles, Conchita Martínez, Barcellona, Atlanta 1996, Parigi 1989, Fed Cup, Novotná, US Open 1994, Bollettieri, Sánchez Casal, Navrátilová, autobiografia, Santacana, Tokyo, Andorra, Hingis, Spagna ~ tennis
+Garbiñe Muguruza: Venezuela, Wimbledon 2017, Parigi 2016, Baschi, Conchita, selfie con un tifoso, Serena Williams, Venus Williams, Caracas, Halep, Guadalajara 2021, Kenin, Ginevra, Kilimangiaro, Carla Suárez, Australia 2020, Kontaveit, New York, Laureus, Madrid, Bruguera, Arthur Borges, Barbie, Spagna ~ tennis, alta
+Pau Gasol: Los Angeles Lakers, Kobe, fratello, medicina, Barcellona, 16, Memphis, Phil Jackson, Pechino 2008, LeBron James, Chicago Bulls, Saitama 2006, Navarro, CIO, Kobe Bryant, Tokyo 2020, San Antonio Spurs, Unicef, Sant Boi, tedoforo, Rubio, pianoforte, Batum, Lille 2015, Spagna ~ NBA, barba
+Marc Gasol: Toronto Raptors, Memphis, Girona, fratello, Open Arms, difensore, Pau, Leonard, 2019, Los Angeles Lakers, Cina 2019, Randolph, vino, Pechino 2008, Rubio, LeBron James, Miglior difensore, mare, Drake, Saitama 2006, peso, Londra 2012, Conley, Scariolo, Spagna ~ NBA, barba
+Juan Carlos Navarro: Barcellona, Memphis, lacrima, Gasol, undici, Parigi 2010, Pau Gasol, Eurolega, Šarūnas Jasikevičius, Bodiroga, Lituania 2011, Lisbona 1999, Pechino 2008, Sant Feliu, Final Four, Rubio, Saitama 2006, Olympiacos, maglia ritirata, Rudy Fernández, Llull, Spagna ~ NBA, piccolo
+Ricky Rubio: Minnesota, passaggio no look, baby fenomeno, Mondiale 2019, Joventut, Pau Gasol, Utah, Pechino 2008, Phoenix, Cina, Cleveland, crociato, El Masnou, Kevin Love, diciassettenne, Barcellona, codino, MVP, Navarro, Scariolo, quattordicenne, Spagna ~ NBA, barba
+Sergio Llull: Real Madrid, mandarina, Minorca, tiro da metà campo, no alla NBA, Kaunas 2023, buzzer beater, Rudy Fernández, Dončić, Laso, Houston Rockets, Mahón, Olympiacos, Rodríguez, Barcellona, crociato, Final Four, Tavares, Manresa, Pau Gasol, Scariolo, Málaga 2014, Tokyo 2020, Eurolega, Navarro, Spagna ~ NBA
+Dani Pedrosa: Honda, 26, eterno secondo, clavicola, collaudatore, Sabadell, Stoner, Lorenzo, Rossi, Alberto Puig, Hayden, KTM, Estoril 2006, Simoncelli, Márquez, Repsol, Valencia, 250, Le Mans 2011, Jerez 2023, Castellar, modellismo, Spagna ~ MotoGP, piccolo
+Alejandro Valverde: Murcia, Mondiale 2018, Bala, Liegi, doping, quarantenne, volata, Innsbruck, Contador, Purito Rodríguez, Freccia Vallone, Movistar, Froome, Düsseldorf, Operación Puerto, Las Lumbreras, Alaphilippe, Quintana, Nibali, Vuelta 2009, gravel, Covatilla, Piti, Bardet, Spagna ~ bicicletta
+Pedro Delgado: Segovia, Tour 1988, ritardo al prologo, Reynolds, commentatore, Indurain, Roche, Lussemburgo, probenecid, Hinault, Banesto, Vuelta 1985, Alpe d'Huez, Millar, LeMond, Luz Ardiden, TVE, acquedotto, Arroyo, La Plagne, Robert, Navacerrada, Spagna ~ bicicletta, televisione
+Federico Bahamontes: gelato in cima, 1959, scalatore, Franco, maglia a pois, Coppi, Anquetil, Gaul, Galibier, Tour, Rivière, bicicletta vecchia, negozio, Romeyère, Loroño, statua, Van Looy, Puy de Dôme, Poulidor, novantenne, Contador, fruttivendolo, Spagna ~ bicicletta
+Mireia Belmonte: farfalla, Badalona, Rio 2016, spalla, 200 metri, regina, portabandiera, Londra 2012, Hosszú, Pellegrini, Ledecky, Barcellona 2013, Tokyo 2020, asma, Groves, Fred Vergnoux, vertigini, Budapest 2017, scoliosi, Craviotto, San Javier, Doha 2014, Sierra Nevada, Spagna ~ piscina, stile libero
+Carolina Marín: volano, Huelva, Rio 2016, Parigi 2024, racchetta, Asia, tre Mondiali, Sindhu, Tokyo 2020, Copenaghen, Giakarta, He Bingjiao, India, Rivas, crociato, flamenco, Nanchino, Basilea, Danimarca, Principessa delle Asturie, Madrid, Spagna ~ mancina, urlo, ginocchio
+Ruth Beitia: salto in alto, Santander, Rio 2016, 37 anni, ritiro, politica, asticella, Vlašić, Londra 2012, Čičerova, Amsterdam 2016, 2.02, Torrelavega, Ramón Torralbo, Barcellona, Zurigo 2014, fisioterapista, Partido Popular, Cantabria, bronzo, Helsinki 2012, psicologia, Spagna ~ atletica
+Lydia Valentín: bilanciere, cuore con le mani, trucco, Ponferrada, medaglie in ritardo, forza, magnesio, doping altrui, palestra, Londra 2012, Rio 2016, Pechino 2008, 75 chili, orecchini, Kazakistan, Camponaraya, Anaheim, León, fiocco, unghie, Tokyo 2020, Ucraina, Matías Fernández, Hello Kitty, Spagna ~ muscoli
+Sandra Sánchez: kata, Tokyo 2020, Talavera, kimono, tatami, trentanove anni, cintura nera, mamma malata, Giappone, marito allenatore, Shimizu, Quintero, Madrid, Jesús del Moral, Okinawa, Dubai, Guinness dei primati, 2018, Ryuichi, Australia, Kiyou, Principessa delle Asturie, insegnante, ultimo oro, Toledo, Spagna ~ addio
+Rafael Pascual: Madrid, 1998, Italia, Barcellona 1992, migliore al mondo, Velasco, Atene 1995, Sydney 2000, MVP, Olanda, Falasca, Cuneo, Mosca, Almería, Giappone, beach volley, Macerata, Atlanta 1996, Spagna ~ pallavolo, mancino, opposto
+Guillermo Falasca: Argentina, Europeo 2007, fratello Miguel, Mendoza, Roma, Pascual, Mosca, Andrea Anastasi, Soria, Almería, Monza, Ibán Pérez, finale con la Russia, Palma, Mosca 2007, Spagna ~ pallavolo, opposto
+Ibán Pérez: Europeo 2007, Alcobendas, Russia, Superlega, ricezione, Falasca, Anastasi, Mosca 2007, Pascual, Almería, Palma, finale con la Russia, Pechino 2008, Sevillano, beach volley, Moltó, Spagna ~ pallavolo, capitano, schiacciatore
+Manuel Sevillano: Europeo 2007, Mosca, Teruel, Soria, finale, Russia, Falasca, Anastasi, Mosca 2007, Pascual, Almería, Ibán Pérez, finale con la Russia, Moltó, Spagna ~ pallavolo, schiacciatore
 `,
 
 dict: `
@@ -5987,6 +5816,809 @@ treccia|braid|tresse|trenza
 identità|identity|identité|identidad
 Sud|the South|le Sud|el Sur
 Nord|the North|le Nord|el Norte
+asciugacapelli|hairdryer|sèche-cheveux|secador
+autogol|own goal|but contre son camp|gol en propia
+boutique|boutique|boutique|boutique
+bresaola|cured beef|bresaola|cecina
+broccoli|broccoli|brocoli|brócoli
+cachemire|cashmere|cachemire|cachemir
+calcio da spiaggia|beach soccer|beach soccer|fútbol playa
+capo delegazione|head of delegation|chef de délégation|jefe de delegación
+capocannoniere|top scorer|meilleur buteur|máximo goleador
+cesto della biancheria|laundry basket|panier à linge|cesto de la ropa
+chiatta|barge|péniche|gabarra
+falso nove|false nine|faux neuf|falso nueve
+fuso orario|time zone|fuseau horaire|huso horario
+laburista|Labour|travailliste|laborista
+lamiere|sheet metal|tôle|chapa
+matrimonio saltato|called-off wedding|mariage annulé|boda cancelada
+moglie detective|detective wife|femme détective|esposa detective
+monopattino|scooter|trottinette|patinete
+nandrolone|nandrolone|nandrolone|nandrolona
+organizzatore|organiser|organisateur|organizador
+ormone della crescita|growth hormone|hormone de croissance|hormona del crecimiento
+padre portiere|goalkeeper father|père gardien|padre portero
+presidente onorario|honorary president|président d'honneur|presidente de honor
+ricatto|blackmail|chantage|chantaje
+rigore di Danzica|Gdansk penalty|penalty de Gdansk|penalti de Gdansk
+rigore di Robben|Robben's penalty|penalty de Robben|penalti de Robben
+scudetto sfiorato|title near miss|titre manqué de peu|liga rozada
+scuola americana|American school|école américaine|colegio americano
+tripletta|hat-trick|triplé|triplete
+trofeo dei gol|goalscoring award|trophée du buteur|trofeo goleador
+Pallone d'oro mancato|missed Ballon d'Or|Ballon d'or manqué|Balón de Oro perdido
+Pallone d'oro africano|African Player of the Year|Ballon d'or africain|Balón de Oro africano
+bacio di Scholes|Scholes' kiss|baiser de Scholes|beso de Scholes
+fascetta|headband|bandeau|cinta
+incidente aereo|plane crash|accident d'avion|accidente aéreo
+moglie Annie|wife Annie|épouse Annie|esposa Annie
+rimesse laterali|throw-ins|touches|saques de banda
+scarpino|football boot|crampon|bota de fútbol
+trebbia|combine harvester|moissonneuse|cosechadora
+wrestling|wrestling|catch|lucha libre
+corner|corner kick|corner|córner
+hooligan|hooligan|hooligan|hooligan
+SMS di Conte|Conte's text message|SMS de Conte|SMS de Conte
+cinquanta milioni|fifty million|cinquante millions|cincuenta millones
+padre poliziotto|policeman father|père policier|padre policía
+retrocessione|relegation|relégation|descenso
+dito amputato|amputated finger|doigt amputé|dedo amputado
+jujitsu|ju-jitsu|ju-jitsu|jiu-jitsu
+rom|Romani|gitan|gitano
+cartellino giallo|yellow card|carton jaune|tarjeta amarilla
+coro sul Milan|Milan chant|chant sur Milan|cántico sobre el Milan
+curva Nord|north stand|virage nord|fondo norte
+monastero|monastery|monastère|monasterio
+numero 3|number 3|numéro 3|número 3
+orfano|orphan|orphelin|huérfano
+scudetto dei record|record title|titre des records|liga de los récords
+seconda stella|second star|deuxième étoile|segunda estrella
+testa rasata|shaved head|crâne rasé|cabeza rapada
+zigomo|cheekbone|pommette|pómulo
+Corea del Nord|North Korea|Corée du Nord|Corea del Norte
+Coppa d'Olanda|Dutch Cup|Coupe des Pays-Bas|Copa de Holanda
+Coppa dei Campioni|European Cup|Coupe des clubs champions|Copa de Europa
+Germania Ovest|West Germany|RFA|Alemania Federal
+Cecoslovacchia|Czechoslovakia|Tchécoslovaquie|Checoslovaquia
+Mondiale Under 17|U-17 World Cup|Mondial U17|Mundial Sub-17
+Mondiale per Club|Club World Cup|Coupe du monde des clubs|Mundial de Clubes
+Foresta Nera|Black Forest|Forêt-Noire|Selva Negra
+Supercoppa|Super Cup|Supercoupe|Supercopa
+Golden Boy|Golden Boy|Golden Boy|Golden Boy
+Alpe d'Huez|Alpe d'Huez|Alpe d'Huez|Alpe d'Huez
+Isola di Man|Isle of Man|île de Man|Isla de Man
+Tre Cime di Lavaredo|Tre Cime|Tre Cime|Tres Cimas
+ala anteriore|front wing|aileron avant|alerón delantero
+allergia al cloro|chlorine allergy|allergie au chlore|alergia al cloro
+bambola gonfiabile|inflatable doll|poupée gonflable|muñeca hinchable
+bicicletta rubata|stolen bike|vélo volé|bici robada
+biciclette|bicycles|vélos|bicicletas
+bracciata|stroke|mouvement de bras|brazada
+braciere|cauldron|vasque|pebetero
+calabrese|Calabrian|calabrais|calabrés
+cameriera|waitress|serveuse|camarera
+canarini|canaries|canaris|canarios
+cane Leo|dog Leo|chien Leo|perro Leo
+canottiere|rower|rameur|remero
+capelli rasati|shaved hair|cheveux rasés|pelo rapado
+cattolica|Catholic|catholique|católica
+cattolico|Catholic|catholique|católico
+cavalcavia|flyover|pont routier|paso elevado
+cinquanta vittorie|fifty wins|cinquante victoires|cincuenta victorias
+cinque anelli|five rings|cinq bagues|cinco anillos
+cinque volte|five times|cinq fois|cinco veces
+collanina con capra|goat necklace|collier chèvre|collar de cabra
+contanti|cash|argent liquide|dinero en efectivo
+corona ovale|oval chainring|plateau ovale|plato ovalado
+crampi|cramps|crampes|calambres
+denti d'oro|gold teeth|dents en or|dientes de oro
+diplopia|double vision|diplopie|visión doble
+elefantino|little elephant|petit éléphant|elefantito
+elettronica|electronics|électronique|electrónica
+fotoromanzo|photo story|roman-photo|fotonovela
+frullato|smoothie|smoothie|batido
+giochi di ruolo|role-playing games|jeux de rôle|juegos de rol
+giudice di linea|line judge|juge de ligne|juez de línea
+giudice di sedia|chair umpire|juge de chaise|juez de silla
+granchio|crab|crabe|cangrejo
+inno nazionale|national anthem|hymne national|himno nacional
+intolleranza al lattosio|lactose intolerance|intolérance au lactose|intolerancia a la lactosa
+investitore|investor|investisseur|inversor
+irlandese|Irish|irlandais|irlandés
+jet privato|private jet|jet privé|jet privado
+maglia larga|baggy shirt|maillot large|camiseta ancha
+mamma modella|model mother|mère mannequin|madre modelo
+mamma russa|Russian mother|mère russe|madre rusa
+melatonina|melatonin|mélatonine|melatonina
+nonni|grandparents|grands-parents|abuelos
+olimpiade di Pechino|Beijing Olympics|JO de Pékin|Juegos de Pekín
+oro olimpico|Olympic gold|or olympique|oro olímpico
+pallanuoto|water polo|water-polo|waterpolo
+palleggio|dribble|dribble|bote
+papà John|dad John|papa John|papá John
+parità dei premi|equal prize money|égalité des primes|igualdad de premios
+pasta con le fragole|pasta with strawberries|pâtes aux fraises|pasta con fresas
+patata dolce|sweet potato|patate douce|boniato
+pattumiera|dustbin|poubelle|cubo de basura
+piadina|flatbread|piadina|piadina
+pioggia di Sochi|rain in Sochi|pluie de Sotchi|lluvia de Sochi
+polsino|wristband|poignet|muñequera
+quarantaseienne|forty-six-year-old|quarante-six ans|cuarenta y seis años
+quindicenne|fifteen-year-old|quinze ans|quince años
+quattordicenne|fourteen-year-old|quatorze ans|catorce años
+diciassettenne|seventeen-year-old|dix-sept ans|diecisiete años
+trentaduenne|thirty-two-year-old|trente-deux ans|treinta y dos años
+trentunenne|thirty-one-year-old|trente et un ans|treinta y un años
+novantenne|ninety-year-old|nonagénaire|nonagenario
+raccattapalle|ball boy|ramasseur de balles|recogepelotas
+racchetta spaccata|smashed racket|raquette cassée|raqueta rota
+reni|kidneys|reins|riñones
+scelta 41|pick 41|41e choix|elección 41
+schiacciata in salto|jumping smash|smash sauté|remate en salto
+sciatore|skier|skieur|esquiador
+scoliosi|scoliosis|scoliose|escoliosis
+sei categorie|six divisions|six catégories|seis categorías
+sette figli|seven children|sept enfants|siete hijos
+sette medaglie|seven medals|sept médailles|siete medallas
+sette ori|seven golds|sept médailles d'or|siete oros
+spazzino|garbage collector|éboueur|basurero
+svenimento|fainting|évanouissement|desmayo
+tecnica|technique|technique|técnica
+trapianto|transplant|greffe|trasplante
+triple doppie|triple-doubles|triple-doubles|triples-dobles
+tuffo sul traguardo|dive at the line|plongeon sur la ligne|zambullida en la meta
+tuta bianca|white suit|combinaison blanche|mono blanco
+vegana|vegan|végane|vegana
+videogioco Nintendo|Nintendo game|jeu Nintendo|videojuego de Nintendo
+Carolina del Nord|North Carolina|Caroline du Nord|Carolina del Norte
+Momenti di gloria|Chariots of Fire|Les Chariots de feu|Carros de fuego
+bacino|pelvis|bassin|pelvis
+ballerino|dancer|danseur|bailarín
+bassa|short|petite|bajita
+bob|bobsleigh|bobsleigh|bobsleigh
+boicottaggio|boycott|boycott|boicot
+canottaggio|rowing|aviron|remo
+cervo|deer|cerf|ciervo
+cinquemila metri|5,000 metres|5 000 mètres|cinco mil metros
+clarinetto|clarinet|clarinette|clarinete
+commentatrice|commentator|commentatrice|comentarista
+conferenziere|public speaker|conférencier|conferenciante
+fratello gemello|twin brother|frère jumeau|hermano gemelo
+giovani di Preston|Preston lads|jeunes de Preston|chicos de Preston
+guerriero|warrior|guerrier|guerrero
+libri per bambini|children's books|livres pour enfants|libros infantiles
+milza|spleen|rate|bazo
+nove frecce|nine-darter|neuf fléchettes|nueve dardos
+padre australiano|Australian father|père australien|padre australiano
+pallina|ball|balle|pelota
+romanzi|novels|romans|novelas
+rugby a 13|rugby league|rugby à XIII|rugby league
+sceneggiatore|screenwriter|scénariste|guionista
+squalifica 1995|1995 disqualification|disqualification 1995|descalificación 1995
+stecca rotta|broken cue|queue cassée|taco roto
+vestaglia|dressing gown|robe de chambre|bata
+principessa Anna|Princess Anne|princesse Anne|princesa Ana
+Guinness dei primati|Guinness World Records|Livre Guinness|Récord Guinness
+acquedotto|aqueduct|aqueduc|acueducto
+autobiografia|autobiography|autobiographie|autobiografía
+bicicletta vecchia|old bicycle|vieux vélo|bicicleta vieja
+finale con la Russia|final against Russia|finale contre la Russie|final contra Rusia
+fisioterapista|physiotherapist|kinésithérapeute|fisioterapeuta
+maglia ritirata|retired jersey|maillot retiré|camiseta retirada
+modellismo|model making|modélisme|modelismo
+orecchini|earrings|boucles d'oreilles|pendientes
+psicologia|psychology|psychologie|psicología
+rottura|split|rupture|ruptura
+tedoforo|torchbearer|porteur de la flamme|portador de la antorcha
+tedofora|torchbearer|porteuse de la flamme|portadora de la antorcha
+terra battuta|clay|terre battue|tierra batida
+ultimo oro|last gold|dernier or|último oro
+unghie|nails|ongles|uñas
+24 ore di Le Mans|24 Hours of Le Mans|24 Heures du Mans|24 Horas de Le Mans
+L'isola dei famosi|Survivor|Koh-Lanta|Supervivientes
+allattamento|breastfeeding|allaitement|lactancia
+bacio al fratello|kiss for her brother|baiser à son frère|beso a su hermano
+deputato|member of parliament|député|diputado
+equitazione|horse riding|équitation|equitación
+espresso|espresso|expresso|expreso
+gendarme|gendarme|gendarme|gendarme
+gendarmeria|gendarmerie|gendarmerie|gendarmería
+handball|handball|handball|balonmano
+informatica|computer science|informatique|informática
+macchina da caffè|coffee machine|machine à café|cafetera
+mamma cestista|basketball-playing mother|mère basketteuse|madre baloncestista
+mamma parrucchiera|hairdresser mother|mère coiffeuse|madre peluquera
+mamma australiana|Australian mother|mère australienne|madre australiana
+marionetta|puppet|marionnette|marioneta
+mucche|cows|vaches|vacas
+padre Guadalupa|father from Guadeloupe|père guadeloupéen|padre de Guadalupe
+padre camerunese|Cameroonian father|père camerounais|padre camerunés
+padre canottiere|rower father|père rameur|padre remero
+padre custode|caretaker father|père gardien|padre conserje
+penetrazione|drive to the basket|pénétration|penetración
+polmonite|pneumonia|pneumonie|neumonía
+quoziente intellettivo|IQ|quotient intellectuel|cociente intelectual
+record di Francia|French record|record de France|récord de Francia
+scarpe col tacco|high heels|talons hauts|zapatos de tacón
+sette coppe|seven cups|sept coupes|siete copas
+statuetta|figurine|statuette|estatuilla
+tendine d'Achille|Achilles tendon|tendon d'Achille|tendón de Aquiles
+canna della bicicletta|bike frame|cadre du vélo|cuadro de la bici
+centesimi|hundredths|centièmes|centésimas
+garzone|errand boy|garçon de courses|recadero
+minuscola|tiny|minuscule|diminuta
+molle nelle scarpe|springs in shoes|ressorts dans les chaussures|muelles en las zapatillas
+motonautica|powerboating|motonautisme|motonáutica
+papa Pio XII|Pope Pius XII|pape Pie XII|papa Pío XII
+pavé|cobbles|pavés|adoquines
+ritiro dalla nazionale|international retirement|retraite internationale|retirada de la selección
+ruote lenticolari|disc wheels|roues lenticulaires|ruedas lenticulares
+segheria|sawmill|scierie|aserradero
+sorelle|sisters|sœurs|hermanas
+sottosegretaria|undersecretary|sous-secrétaire|subsecretaria
+tacchi|heels|talons|tacones
+tre figli|three children|trois enfants|tres hijos
+tre metri|three metres|trois mètres|tres metros
+100 metri|100 metres|100 mètres|100 metros
+142 centimetri|142 centimetres|142 centimètres|142 centímetros
+211 centimetri|211 centimetres|211 centimètres|211 centímetros
+63 chili|63 kilos|63 kilos|63 kilos
+75 chili|75 kilos|75 kilos|75 kilos
+122 vittorie|122 wins|122 victoires|122 victorias
+474 presenze|474 caps|474 sélections|474 partidos
+517 minuti|517 minutes|517 minutes|517 minutos
+90 miliardi|90 billion|90 milliards|90 mil millones
+200 misti|200 medley|200 quatre nages|200 estilos
+400 misti|400 medley|400 quatre nages|400 estilos
+10 agosto|August 10|10 août|10 de agosto
+2 febbraio|February 2|2 février|2 de febrero
+Principessa delle Asturie|Princess of Asturias|Princesse des Asturies|Princesa de Asturias
+50 volte il primo bacio|50 First Dates|Amour et Amnésie|50 primeras citas
+Porcellino di Firenze|Florence's Porcellino|Porcellino de Florence|Porcellino de Florencia
+Torre di Londra|Tower of London|Tour de Londres|Torre de Londres
+Trono di spade|Game of Thrones|Game of Thrones|Juego de Tronos
+Val d'Aosta|Aosta Valley|Vallée d'Aoste|Valle de Aosta
+La bussola d'oro|The Golden Compass|À la croisée des mondes|La brújula dorada
+Phineas e Ferb|Phineas and Ferb|Phinéas et Ferb|Phineas y Ferb
+Simon e Garfunkel|Simon & Garfunkel|Simon et Garfunkel|Simon y Garfunkel
+abissi|deep sea|abysses|abismos
+aborigeni|Aboriginals|aborigènes|aborígenes
+acacia|acacia|acacia|acacia
+accelerazione|acceleration|accélération|aceleración
+adesivo|sticky|adhésif|adhesivo
+alchimia|alchemy|alchimie|alquimia
+alghe|algae|algues|algas
+amuleto|amulet|amulette|amuleto
+antica Roma|ancient Rome|Rome antique|antigua Roma
+antilope|antelope|antilope|antílope
+astuzia|cunning|astuce|astucia
+bagnetto|bath time|bain|bañito
+bambini in spiaggia|kids at the beach|enfants à la plage|niños en la playa
+becco enorme|huge beak|bec énorme|pico enorme
+biada|fodder|avoine|avena
+boa|boa|boa|boa
+borsello|pouch|sacoche|bolso
+braccia|arms|bras|brazos
+caccia inglese|fox hunting|chasse à courre|caza inglesa
+calabrone|hornet|frelon|avispón
+calendario cinese|Chinese calendar|calendrier chinois|calendario chino
+canapé|canapé|canapé|canapé
+capricorno|Capricorn|capricorne|capricornio
+carabinieri|Italian police|carabiniers|carabineros
+carestia|famine|famine|hambruna
+carote|carrots|carottes|zanahorias
+carpentiere|carpenter|charpentier|carpintero
+carriola|wheelbarrow|brouette|carretilla
+cassonetto|dumpster|benne à ordures|contenedor
+castagne|chestnuts|châtaignes|castañas
+cavi|cables|câbles|cables
+cavolo|cabbage|chou|col
+citronella|citronella|citronnelle|citronela
+cocorita|budgie|perruche|periquito
+coda di paglia|guilty conscience|mauvaise conscience|cola de paja
+codardo|cowardly|lâche|cobarde
+colombe|doves|colombes|palomas
+comignolo|chimney|cheminée|chimenea
+confezionare|wrapping|emballer|envolver
+corna a spirale|spiral horns|cornes en spirale|cuernos en espiral
+corteggiamento|courtship|parade nuptiale|cortejo
+cozza|mussel|moule|mejillón
+crema per il viso|face cream|crème pour le visage|crema facial
+cuccioli|cubs|petits|cachorros
+cucina anni Sessanta|sixties kitchen|cuisine des années soixante|cocina de los sesenta
+cuore enorme|huge heart|cœur énorme|corazón enorme
+dama|lady|dame|dama
+davanzale|windowsill|rebord de fenêtre|alféizar
+dentino|milk tooth|dent de lait|diente de leche
+dentoni|big teeth|grandes dents|dientes grandes
+diluvio|flood|déluge|diluvio
+dittature|dictatorships|dictatures|dictaduras
+donnola|weasel|belette|comadreja
+duna|dune|dune|duna
+erede al trono|heir to the throne|héritier du trône|heredero al trono
+eschimese|Inuit|inuit|esquimal
+fagioli|beans|haricots|alubias
+falchi|hawks|faucons|halcones
+fava|fava bean|fève|haba
+fienile|barn|grange|granero
+filo della luce|power line|fil électrique|cable de la luz
+foglie|leaves|feuilles|hojas
+gas serra|greenhouse gas|gaz à effet de serre|gases invernadero
+giaguaro|jaguar|jaguar|jaguar
+ginnastica ritmica|rhythmic gymnastics|gymnastique rythmique|gimnasia rítmica
+gomitolo|ball of yarn|pelote de laine|ovillo
+guanti|gloves|gants|guantes
+immersione|scuba dive|plongée|buceo
+imperatore|emperor|empereur|emperador
+innamorato|in love|amoureux|enamorado
+laghetto|pond|petit lac|laguito
+legione romana|Roman legion|légion romaine|legión romana
+lente d'ingrandimento|magnifying glass|loupe|lupa
+lentezza|slowness|lenteur|lentitud
+linguaggio dei segni|sign language|langue des signes|lengua de signos
+locandina|poster|affiche|cartel
+lunedì mattina|Monday morning|lundi matin|lunes por la mañana
+mannaro|were-|garou|licántropo
+marsupio al contrario|backwards pouch|poche à l'envers|bolsa al revés
+matriarca|matriarch|matriarche|matriarca
+mattino|early morning|matin|mañana
+motorizzazione|DMV|service des permis|tráfico
+nazionale algerina|Algeria's team|équipe d'Algérie|selección argelina
+nocciola|hazelnut|noisette|avellana
+nocciolina|peanut|cacahuète|cacahuete
+ossa|bones|os|huesos
+padule|marshland|marécage|marisma
+pangolino|pangolin|pangolin|pangolín
+paranza|fried seafood|friture|fritura
+parole|words|mots|palabras
+pascolo|pasture|pâturage|pasto
+pattinaggio|skating|patinage|patinaje
+pecorino|sheep's cheese|fromage de brebis|queso de oveja
+pellegrini|pilgrims|pèlerins|peregrinos
+pompieri|firefighters|pompiers|bomberos
+porcellino|piggy|petit cochon|cerdito
+precipizio|cliff edge|précipice|precipicio
+prua|bow of a ship|proue|proa
+quintetto|quintet|quintette|quinteto
+ragazze|girls|filles|chicas
+recinzione lunghissima|very long fence|très longue clôture|valla larguísima
+regalo di compleanno|birthday present|cadeau d'anniversaire|regalo de cumpleaños
+repubblicani|Republicans|républicains|republicanos
+richiamo|decoy|appeau|reclamo
+riga bianca|white stripe|rayure blanche|raya blanca
+rimorso|remorse|remords|remordimiento
+rosmarino|rosemary|romarin|romero
+sacra|sacred|sacrée|sagrada
+scherzo della natura|freak of nature|caprice de la nature|capricho de la naturaleza
+sciame|swarm|essaim|enjambre
+secchiello|little bucket|petit seau|cubito
+seppia|cuttlefish|seiche|sepia
+siciliana|Sicilian|sicilienne|siciliana
+sistema operativo|operating system|système d'exploitation|sistema operativo
+spiedo|spit roast|broche|asador
+stelle|stars|étoiles|estrellas
+stemma|coat of arms|blason|escudo
+stivaletto|ankle boot|bottine|botín
+stivali da cowboy|cowboy boots|santiags|botas de vaquero
+struzzo|ostrich|autruche|avestruz
+stufa|stove|poêle|estufa
+tane sul fiume|riverside dens|terriers au bord de l'eau|madrigueras de río
+tartufo|truffle|truffe|trufa
+tibetana|Tibetan|tibétaine|tibetana
+tonno|tuna|thon|atún
+tosatura|shearing|tonte|esquileo
+trasformista|quick-change artist|transformiste|transformista
+tre cuori|three hearts|trois cœurs|tres corazones
+tre semitoni|interval|intervalle|intervalo
+tricheco|walrus|morse|morsa
+tridente|trident|trident|tridente
+tronco|tree trunk|tronc|tronco
+tubi|tubes|tubes|tubos
+turbante|turban|turban|turbante
+tè nel deserto|tea in the desert|thé au désert|té en el desierto
+ultimo canto|last song|dernier chant|último canto
+uova|eggs|œufs|huevos
+uova d'oro|golden eggs|œufs d'or|huevos de oro
+urina|urine|urine|orina
+vedetta|lookout|guetteur|vigía
+vibrisse|whiskers|vibrisses|bigotes
+vino bianco|white wine|vin blanc|vino blanco
+vitello|veal|veau|ternera
+zampa portafortuna|lucky foot|patte porte-bonheur|pata de la suerte
+zampe sottili|slender legs|pattes fines|patas finas
+zattera|raft|radeau|balsa
+Seconda guerra mondiale|Second World War|Seconde Guerre mondiale|Segunda Guerra Mundial
+Prima guerra mondiale|First World War|Première Guerre mondiale|Primera Guerra Mundial
+Spirito Santo|Holy Spirit|Saint-Esprit|Espíritu Santo
+Medio Oriente|Middle East|Moyen-Orient|Oriente Medio
+Il conte di Montecristo|The Count of Monte Cristo|Le Comte de Monte-Cristo|El conde de Montecristo
+Insonnia d'amore|Sleepless in Seattle|Nuits blanches à Seattle|Algo para recordar
+La Mecca|Mecca|La Mecque|La Meca
+La grande bellezza|The Great Beauty|La Grande Bellezza|La gran belleza
+Le mille e una notte|Arabian Nights|Les Mille et Une Nuits|Las mil y una noches
+Mondiali di atletica|World Athletics Championships|Mondiaux d'athlétisme|Mundial de atletismo
+Pan di Zucchero|Sugarloaf|Pain de Sucre|Pan de Azúcar
+Piazza di Maggio|Plaza de Mayo|place de Mai|Plaza de Mayo
+Riccardo Cuor di Leone|Richard the Lionheart|Richard Cœur de Lion|Ricardo Corazón de León
+Sacco e Vanzetti|Sacco and Vanzetti|Sacco et Vanzetti|Sacco y Vanzetti
+aeroporto abbandonato|abandoned airport|aéroport abandonné|aeropuerto abandonado
+albero di Natale|Christmas tree|sapin de Noël|árbol de Navidad
+alchimista|alchemist|alchimiste|alquimista
+assenzio|absinthe|absinthe|absenta
+automobili|cars|voitures|coches
+badante|carer|aide à domicile|cuidadora
+bagni|baths|bains|baños
+balene|whales|baleines|ballenas
+balsamo nero|black balsam|baume noir|bálsamo negro
+base navale americana|US naval base|base navale américaine|base naval estadounidense
+biblioteca a diamante|diamond-shaped library|bibliothèque en diamant|biblioteca diamante
+birra Carlsberg|Carlsberg beer|bière Carlsberg|cerveza Carlsberg
+birra trappista|Trappist beer|bière trappiste|cerveza trapense
+bisanzio|Byzantium|Byzance|Bizancio
+bisonte|bison|bison|bisonte
+bulbo|bulb|bulbe|bulbo
+calciatore in vacanza|footballer on holiday|footballeur en vacances|futbolista de vacaciones
+canguri|kangaroos|kangourous|canguros
+cani randagi|stray dogs|chiens errants|perros callejeros
+capitale verde|green capital|capitale verte|capital verde
+cappello Panama|Panama hat|panama|sombrero panamá
+cattedrale a corona|crown-shaped cathedral|cathédrale en couronne|catedral corona
+chilometro zero|kilometre zero|kilomètre zéro|kilómetro cero
+chirurgia estetica|cosmetic surgery|chirurgie esthétique|cirugía estética
+chirurgo plastico|plastic surgeon|chirurgien plastique|cirujano plástico
+ciliegi|cherry trees|cerisiers|cerezos
+cocaina|cocaine|cocaïne|cocaína
+colibrì|hummingbird|colibri|colibrí
+colonia inglese|British colony|colonie anglaise|colonia inglesa
+comici|comedians|comiques|cómicos
+comunismo|communism|communisme|comunismo
+corrida|bullfight|corrida|corrida
+corsari|corsairs|corsaires|corsarios
+corso d'inglese|English course|cours d'anglais|curso de inglés
+crisi economica|economic crisis|crise économique|crisis económica
+cubani|Cubans|Cubains|cubanos
+daga|dagger|dague|daga
+diamanti|diamonds|diamants|diamantes
+evasori|tax evaders|évadés fiscaux|evasores
+falco|falcon|faucon|halcón
+folletto|leprechaun|lutin|duende
+fontane|fountains|fontaines|fuentes
+fritte|fries|frites|patatas fritas
+funivia|cable car|téléphérique|teleférico
+garofani|carnations|œillets|claveles
+golpe|coup|coup d'État|golpe de Estado
+grandi navi|cruise ships|paquebots|cruceros
+insurrezione|uprising|insurrection|insurrección
+kolchoz|collective farm|kolkhoze|koljós
+ladri|thieves|voleurs|ladrones
+lavandai|washermen|blanchisseurs|lavanderos
+marzapane|marzipan|massepain|mazapán
+massacro|massacre|massacre|masacre
+matrioska|matryoshka|matriochka|matrioska
+monte Vitosha|Mount Vitosha|mont Vitocha|monte Vitosha
+moschea bianca|white mosque|mosquée blanche|mezquita blanca
+nido d'uccello|bird's nest|nid d'oiseau|nido de pájaro
+nomadi digitali|digital nomads|nomades numériques|nómadas digitales
+orchidea|orchid|orchidée|orquídea
+orologio a figure|figurine clock|horloge à personnages|reloj de figuras
+pan di zenzero|gingerbread|pain d'épices|pan de jengibre
+papiro|papyrus|papyrus|papiro
+pinguini|penguins|manchots|pingüinos
+poliziotti a cavallo|mounted police|police montée|policía montada
+ponte Millennium|Millennium Bridge|pont du Millénaire|puente del Milenio
+ponte di pietra|stone bridge|pont de pierre|puente de piedra
+porto colorato|colourful harbour|port coloré|puerto de colores
+pozzi in fiamme|burning oil wells|puits en flammes|pozos en llamas
+primavera 1968|spring 1968|printemps 1968|primavera de 1968
+primavera araba|Arab Spring|printemps arabe|primavera árabe
+psicoanalisi|psychoanalysis|psychanalyse|psicoanálisis
+ragazzi della via Pál|Paul Street Boys|Garçons de la rue Paul|muchachos de la calle Pál
+ravioli|dumplings|raviolis|raviolis
+relatività|relativity|relativité|relatividad
+rifugiati|refugees|réfugiés|refugiados
+risciò|rickshaw|pousse-pousse|rickshaw
+russi|Russians|Russes|rusos
+saudita|Saudi|saoudien|saudí
+schiavi|slaves|esclaves|esclavos
+sci al coperto|indoor skiing|ski indoor|esquí bajo techo
+sciroppo d'acero|maple syrup|sirop d'érable|sirope de arce
+scogliera|cliffs|falaise|acantilado
+scorpione fritto|fried scorpion|scorpion frit|escorpión frito
+sirocco|sirocco|sirocco|siroco
+smeraldo|emerald|émeraude|esmeralda
+squalo fermentato|fermented shark|requin fermenté|tiburón fermentado
+statua che esce dal tombino|statue in a manhole|statue dans une bouche d'égout|estatua en la alcantarilla
+svizzero tedesco|Swiss German|suisse allemand|suizo alemán
+tartarughe|turtles|tortues|tortugas
+telenovela|telenovela|telenovela|telenovela
+terremoto 1906|1906 earthquake|séisme de 1906|terremoto de 1906
+traffico infernale|hellish traffic|circulation infernale|tráfico infernal
+tram blu|blue tram|tram bleu|tranvía azul
+tre lingue|three languages|trois langues|tres idiomas
+tulipani|tulips|tulipes|tulipanes
+tunica|tunic|tunique|túnica
+tè alla menta|mint tea|thé à la menthe|té de menta
+tè in mare|tea overboard|thé jeté à la mer|té al mar
+voto elettronico|online voting|vote électronique|voto electrónico
+zoccoli|clogs|sabots|zuecos
+Jack lo Squartatore|Jack the Ripper|Jack l'Éventreur|Jack el Destripador
+Marco Polo|Marco Polo|Marco Polo|Marco Polo
+Mamma ho perso l'aereo|Home Alone|Maman, j'ai raté l'avion|Solo en casa
+L'ultimo imperatore|The Last Emperor|Le Dernier Empereur|El último emperador
+Lo straniero|The Stranger|L'Étranger|El extranjero
+L'urlo|The Scream|Le Cri|El grito
+Gli intoccabili|The Untouchables|Les Incorruptibles|Los intocables
+Barriera corallina|coral reef|barrière de corail|arrecife de coral
+Rio delle Amazzoni|Amazon River|fleuve Amazone|río Amazonas
+Tartarughe Ninja|Ninja Turtles|Tortues Ninja|Tortugas Ninja
+Unione Sovietica|Soviet Union|Union soviétique|Unión Soviética
+Pantera Rosa|Pink Panther|Panthère rose|Pantera Rosa
+Pippi Calzelunghe|Pippi Longstocking|Fifi Brindacier|Pippi Calzaslargas
+Papa Wojtyła|Pope John Paul II|Jean-Paul II|Juan Pablo II
+Papa Francesco|Pope Francis|pape François|papa Francisco
+Il re leone|The Lion King|Le Roi lion|El rey león
+Il padrino|The Godfather|Le Parrain|El Padrino
+Il piccolo principe|The Little Prince|Le Petit Prince|El principito
+Il vento nei salici|The Wind in the Willows|Le Vent dans les saules|El viento en los sauces
+Vento nei salici|Wind in the Willows|Vent dans les saules|Viento en los sauces
+Bianconiglio|White Rabbit|Lapin blanc|Conejo Blanco
+Topo Gigio|Topo Gigio|Topo Gigio|Topo Gigio
+Puffi|Smurfs|Schtroumpfs|Pitufos
+Amleto|Hamlet|Hamlet|Hamlet
+Madre Teresa|Mother Teresa|Mère Teresa|Madre Teresa
+Miglior difensore|best defender|meilleur défenseur|mejor defensor
+Onu|UN|ONU|ONU
+Abruzzo|Abruzzo|Abruzzes|Abruzos
+Abu Dhabi 2021|Abu Dhabi 2021|Abu Dhabi 2021|Abu Dabi 2021
+Adriatico|Adriatic|Adriatique|Adriático
+Amburgo|Hamburg|Hambourg|Hamburgo
+Amburgo 2010|Hamburg 2010|Hambourg 2010|Hamburgo 2010
+Amsterdam|Amsterdam|Amsterdam|Ámsterdam
+Amsterdam 1962|Amsterdam 1962|Amsterdam 1962|Ámsterdam 1962
+Angola|Angola|Angola|Angola
+Aracne|Arachne|Arachné|Aracne
+Argentina|Argentina|Argentine|Argentina
+Argentina 1978|Argentina 1978|Argentine 1978|Argentina 1978
+Atene 1994|Athens 1994|Athènes 1994|Atenas 1994
+Atlante|Atlas|Atlas|Atlas
+Azzorre|Azores|Açores|Azores
+Barcellona 1989|Barcelona 1989|Barcelone 1989|Barcelona 1989
+Barcellona 1999|Barcelona 1999|Barcelone 1999|Barcelona 1999
+Barcellona 3-0|Barcelona 3-0|Barcelone 3-0|Barcelona 3-0
+Barcellona 4-0|Barcelona 4-0|Barcelone 4-0|Barcelona 4-0
+Basilea|Basel|Bâle|Basilea
+Berlino 2015|Berlin 2015|Berlin 2015|Berlín 2015
+Berlino 2024|Berlin 2024|Berlin 2024|Berlín 2024
+Birmania|Burma|Birmanie|Birmania
+Bolivia|Bolivia|Bolivie|Bolivia
+Botswana|Botswana|Botswana|Botsuana
+Brugge|Bruges|Bruges|Brujas
+Caligola|Caligula|Caligula|Calígula
+Caravaggio|Caravaggio|Le Caravage|Caravaggio
+Cicerone|Cicero|Cicéron|Cicerón
+Cile 1962|Chile 1962|Chili 1962|Chile 1962
+Circe|Circe|Circé|Circe
+Congo|Congo|Congo|Congo
+Coppa UEFA 1997|UEFA Cup 1997|Coupe UEFA 1997|Copa de la UEFA 1997
+Coppa UEFA 2002|UEFA Cup 2002|Coupe UEFA 2002|Copa de la UEFA 2002
+Coppa del Re|Copa del Rey|Coupe du Roi|Copa del Rey
+Coppa del Re 2003|Copa del Rey 2003|Coupe du Roi 2003|Copa del Rey 2003
+Coppa del Re 2017|Copa del Rey 2017|Coupe du Roi 2017|Copa del Rey 2017
+Coppa di Francia|Coupe de France|Coupe de France|Copa de Francia
+Coppa di Francia 1990|Coupe de France 1990|Coupe de France 1990|Copa de Francia 1990
+Coppa di Francia 2017|Coupe de France 2017|Coupe de France 2017|Copa de Francia 2017
+Coppa di Francia 2019|Coupe de France 2019|Coupe de France 2019|Copa de Francia 2019
+Creta|Crete|Crète|Creta
+Danzica|Gdansk|Gdansk|Gdansk
+Didone|Dido|Didon|Dido
+Dortmund|Dortmund|Dortmund|Dortmund
+Dublino 2011|Dublin 2011|Dublin 2011|Dublín 2011
+Dublino 2024|Dublin 2024|Dublin 2024|Dublín 2024
+Epifania|Epiphany|Épiphanie|Epifanía
+Esopo|Aesop|Ésope|Esopo
+Filadelfia|Philadelphia|Philadelphie|Filadelfia
+Francia 1998|France 1998|France 1998|Francia 1998
+Germania 5-1|Germany 5-1|Allemagne 5-1|Alemania 5-1
+Goteborg|Gothenburg|Göteborg|Gotemburgo
+Groenlandia|Greenland|Groenland|Groenlandia
+Hajduk Spalato|Hajduk Split|Hajduk Split|Hajduk Split
+Israele|Israel|Israël|Israel
+Kiev 2018|Kyiv 2018|Kiev 2018|Kiev 2018
+Kosovo|Kosovo|Kosovo|Kosovo
+Laocoonte|Laocoön|Laocoon|Laocoonte
+Leonardo|Leonardo|Léonard|Leonardo
+Lipsia|Leipzig|Leipzig|Leipzig
+Lisbona 2014|Lisbon 2014|Lisbonne 2014|Lisboa 2014
+Lisbona 2020|Lisbon 2020|Lisbonne 2020|Lisboa 2020
+Los Angeles|Los Angeles|Los Angeles|Los Ángeles
+Los Angeles 1984|Los Angeles 1984|Los Angeles 1984|Los Ángeles 1984
+Magonza|Mainz|Mayence|Maguncia
+Maldive|Maldives|Maldives|Maldivas
+Mali|Mali|Mali|Mali
+Marsiglia 1993|Marseille 1993|Marseille 1993|Marsella 1993
+Milano 2001|Milan 2001|Milan 2001|Milán 2001
+Milano 2016|Milan 2016|Milan 2016|Milán 2016
+Monaco|Munich|Munich|Múnich
+Monaco 1988|Munich 1988|Munich 1988|Múnich 1988
+Monaco 1993|Munich 1993|Munich 1993|Múnich 1993
+Monaco 1997|Munich 1997|Munich 1997|Múnich 1997
+Monaco 2025|Munich 2025|Munich 2025|Múnich 2025
+Monaco 8-3|Munich 8-3|Munich 8-3|Múnich 8-3
+Mondiale 1998|World Cup 1998|Coupe du monde 1998|Mundial 1998
+Mondiali 1954|World Cup 1954|Coupe du monde 1954|Mundial 1954
+Mondiali 2010|2010 World Cup|Mondial 2010|Mundial 2010
+Mondiali 2034|World Cup 2034|Coupe du monde 2034|Mundial 2034
+Mongolia|Mongolia|Mongolie|Mongolia
+Montréal|Montreal|Montréal|Montreal
+Montréal 1976|Montreal 1976|Montréal 1976|Montreal 1976
+Montréal 2005|Montreal 2005|Montréal 2005|Montreal 2005
+Namibia|Namibia|Namibie|Namibia
+Nerone|Nero|Néron|Nerón
+Odino|Odin|Odin|Odín
+Olimpiadi 1952|Olympics 1952|JO 1952|Olimpiadas 1952
+Olimpiadi 2006|Olympics 2006|JO 2006|Olimpiadas 2006
+Olimpiadi 2008|Olympics 2008|JO 2008|Olimpiadas 2008
+Oscar|Oscar|Oscar|Óscar
+Pallone d'oro 1957|Ballon d'Or 1957|Ballon d'or 1957|Balón de Oro 1957
+Pallone d'oro 1966|Ballon d'Or 1966|Ballon d'or 1966|Balón de Oro 1966
+Pallone d'oro 1968|Ballon d'Or 1968|Ballon d'or 1968|Balón de Oro 1968
+Pallone d'oro 1993|Ballon d'Or 1993|Ballon d'or 1993|Balón de Oro 1993
+Pallone d'oro 2005|Ballon d'Or 2005|Ballon d'or 2005|Balón de Oro 2005
+Paraguay|Paraguay|Paraguay|Paraguay
+Parigi 1956|Paris 1956|Paris 1956|París 1956
+Parigi 2000|Paris 2000|Paris 2000|París 2000
+Parigi 2022|Paris 2022|Paris 2022|París 2022
+Perseo|Perseus|Persée|Perseo
+Praga 2023|Prague 2023|Prague 2023|Praga 2023
+Roma 1996|Rome 1996|Rome 1996|Roma 1996
+Roma 2009|Rome 2009|Rome 2009|Roma 2009
+Ruanda|Rwanda|Rwanda|Ruanda
+Salisburgo|Salzburg|Salzbourg|Salzburgo
+Saragozza|Zaragoza|Saragosse|Zaragoza
+Siviglia 2022|Seville 2022|Séville 2022|Sevilla 2022
+Stoccarda|Stuttgart|Stuttgart|Stuttgart
+Stoccarda 1988|Stuttgart 1988|Stuttgart 1988|Stuttgart 1988
+Stoccolma 1998|Stockholm 1998|Stockholm 1998|Estocolmo 1998
+Strasburgo|Strasbourg|Strasbourg|Estrasburgo
+Sydney 2000|Sydney 2000|Sydney 2000|Sídney 2000
+Tanzania|Tanzania|Tanzanie|Tanzania
+Tokyo 2020|Tokyo 2020|Tokyo 2020|Tokio 2020
+Torino 2014|Turin 2014|Turin 2014|Turín 2014
+Uzbekistan|Uzbekistan|Ouzbékistan|Uzbekistán
+Vienna 1990|Vienna 1990|Vienne 1990|Viena 1990
+Vienna 1995|Vienna 1995|Vienne 1995|Viena 1995
+Zenone|Zeno|Zénon|Zenón
+Zeus|Zeus|Zeus|Zeus
+figlia Sara|daughter Sara|fille Sara|hija Sara
+figlio Adrián|son Adrián|fils Adrián|hijo Adrián
+figlio Daniel|son Daniel|fils Daniel|hijo Daniel
+figlio Davide|son Davide|fils Davide|hijo Davide
+figlio Enzo|son Enzo|fils Enzo|hijo Enzo
+figlio Jacopo|son Jacopo|fils Jacopo|hijo Jacopo
+figlio Jordi|son Jordi|fils Jordi|hijo Jordi
+figlio Khéphren|son Khéphren|fils Khéphren|hijo Khéphren
+figlio Shaqueel|son Shaqueel|fils Shaqueel|hijo Shaqueel
+fratello Anton|brother Anton|frère Anton|hermano Anton
+fratello Antonio|brother Antonio|frère Antonio|hermano Antonio
+fratello Beppe|brother Beppe|frère Beppe|hermano Beppe
+fratello Federico|brother Federico|frère Federico|hermano Federico
+fratello Felix|brother Felix|frère Felix|hermano Felix
+fratello Jobe|brother Jobe|frère Jobe|hermano Jobe
+fratello Paolo|brother Paolo|frère Paolo|hermano Paolo
+padre Enrico|father Enrico|père Enrico|padre Enrico
+scudetto 1970|league title 1970|titre 1970|liga 1970
+scudetto 1979|league title 1979|titre 1979|liga 1979
+scudetto 1995|league title 1995|titre 1995|liga 1995
+scudetto 2000|league title 2000|titre 2000|liga 2000
+scudetto 2001|league title 2001|titre 2001|liga 2001
+scudetto 2009|league title 2009|titre 2009|liga 2009
+scudetto 2010|league title 2010|titre 2010|liga 2010
+scudetto 2011|league title 2011|titre 2011|liga 2011
+scudetto 2014|league title 2014|titre 2014|liga 2014
+scudetto 2021|league title 2021|titre 2021|liga 2021
+scudetto 2025|league title 2025|titre 2025|liga 2025
+Atene 1995|Athens 1995|Athènes 1995|Atenas 1995
+Atene 2005|Athens 2005|Athènes 2005|Atenas 2005
+Barcellona|Barcelona|Barcelone|Barcelona
+Barcellona 2000|Barcelona 2000|Barcelone 2000|Barcelona 2000
+Barcellona 2003|Barcelona 2003|Barcelone 2003|Barcelona 2003
+Barcellona 2013|Barcelona 2013|Barcelone 2013|Barcelona 2013
+Barcellona 2016|Barcelona 2016|Barcelone 2016|Barcelona 2016
+Belgrado|Belgrade|Belgrade|Belgrado
+Berlino 2009|Berlin 2009|Berlin 2009|Berlín 2009
+Berlino 2018|Berlin 2018|Berlin 2018|Berlín 2018
+Cina 2019|China 2019|Chine 2019|China 2019
+Edimburgo|Edinburgh|Édimbourg|Edimburgo
+Europeo|European Championship|Euro|Europeo
+Europeo 2015|European Championship 2015|Euro 2015|Europeo 2015
+Europeo 2023|European Championship 2023|Euro 2023|Europeo 2023
+Fiandre|Flanders|Flandres|Flandes
+Firenze|Florence|Florence|Florencia
+Firenze 1981|Florence 1981|Florence 1981|Florencia 1981
+Giakarta|Jakarta|Jakarta|Yakarta
+Ginevra|Geneva|Genève|Ginebra
+Il Cairo 2005|Cairo 2005|Le Caire 2005|El Cairo 2005
+Kazakistan|Kazakhstan|Kazakhstan|Kazajistán
+Lione 1991|Lyon 1991|Lyon 1991|Lyon 1991
+Lisbona 1999|Lisbon 1999|Lisbonne 1999|Lisboa 1999
+Lituania 2011|Lithuania 2011|Lituanie 2011|Lituania 2011
+Losanna|Lausanne|Lausanne|Lausana
+Lussemburgo|Luxembourg|Luxembourg|Luxemburgo
+Monaco 1972|Munich 1972|Munich 1972|Múnich 1972
+Mosca 2007|Moscow 2007|Moscou 2007|Moscú 2007
+Nanchino|Nanjing|Nankin|Nankín
+Parigi 1989|Paris 1989|Paris 1989|París 1989
+Parigi 1997|Paris 1997|Paris 1997|París 1997
+Parigi 1999|Paris 1999|Paris 1999|París 1999
+Parigi 2004|Paris 2004|Paris 2004|París 2004
+Parigi 2007|Paris 2007|Paris 2007|París 2007
+Parigi 2008|Paris 2008|Paris 2008|París 2008
+Parigi 2010|Paris 2010|Paris 2010|París 2010
+Parigi 2011|Paris 2011|Paris 2011|París 2011
+Parigi 2012|Paris 2012|Paris 2012|París 2012
+Parigi 2015|Paris 2015|Paris 2015|París 2015
+Parigi 2021|Paris 2021|Paris 2021|París 2021
+Parigi 2025|Paris 2025|Paris 2025|París 2025
+Pechino 2015|Beijing 2015|Pékin 2015|Pekín 2015
+Pechino 2022|Beijing 2022|Pékin 2022|Pekín 2022
+Praga 1978|Prague 1978|Prague 1978|Praga 1978
+Roma 1960|Rome 1960|Rome 1960|Roma 1960
+Roma 2024|Rome 2024|Rome 2024|Roma 2024
+Seul 1984|Seoul 1984|Séoul 1984|Seúl 1984
+Seul 1988|Seoul 1988|Séoul 1988|Seúl 1988
+Stoccarda 1993|Stuttgart 1993|Stuttgart 1993|Stuttgart 1993
+Sydney|Sydney|Sydney|Sídney
+Tokyo|Tokyo|Tokyo|Tokio
+Tokyo 1991|Tokyo 1991|Tokyo 1991|Tokio 1991
+Tokyo 1998|Tokyo 1998|Tokyo 1998|Tokio 1998
+Tokyo 2010|Tokyo 2010|Tokyo 2010|Tokio 2010
+Torino|Turin|Turin|Turín
+Varsavia|Warsaw|Varsovie|Varsovia
+Zurigo|Zurich|Zurich|Zúrich
+Zurigo 2014|Zurich 2014|Zurich 2014|Zúrich 2014
+Zurigo 2024|Zurich 2024|Zurich 2024|Zúrich 2024
+figlia Athéna|daughter Athéna|fille Athéna|hija Athéna
+figlia Camryn|daughter Camryn|fille Camryn|hija Camryn
+figlia Estelle|daughter Estelle|fille Estelle|hija Estelle
+figlia Laila|daughter Laila|fille Laila|hija Laila
+figlia Shai|daughter Shai|fille Shai|hija Shai
+figlio Axel|son Axel|fils Axel|hijo Axel
+figlio Ludovico|son Ludovico|fils Ludovico|hijo Ludovico
+figlio Nils|son Nils|fils Nils|hijo Nils
+figlio Pietro|son Pietro|fils Pietro|hijo Pietro
+fratello Arthur|brother Arthur|frère Arthur|hermano Arthur
+fratello Billy|brother Billy|frère Billy|hermano Billy
+fratello Davide|brother Davide|frère Davide|hermano Davide
+fratello Giulio|brother Giulio|frère Giulio|hermano Giulio
+fratello Jacopo|brother Jacopo|frère Jacopo|hermano Jacopo
+fratello Jamie|brother Jamie|frère Jamie|hermano Jamie
+fratello Julien|brother Julien|frère Julien|hermano Julien
+fratello Mischa|brother Mischa|frère Mischa|hermano Mischa
+fratello Nicolas|brother Nicolas|frère Nicolas|hermano Nicolas
+fratello Prudencio|brother Prudencio|frère Prudencio|hermano Prudencio
+fratello Serse|brother Serse|frère Serse|hermano Serse
+fratello Simon|brother Simon|frère Simon|hermano Simon
+fratello Valentin|brother Valentin|frère Valentin|hermano Valentin
+fratello Álex|brother Álex|frère Álex|hermano Álex
+mamma Carmen|mum Carmen|maman Carmen|mamá Carmen
+mamma Violet|mum Violet|maman Violet|mamá Violet
+padre Chicho|father Chicho|père Chicho|padre Chicho
+padre Christophe|father Christophe|père Christophe|padre Christophe
+padre Dell|father Dell|père Dell|padre Dell
+padre Ged|father Ged|père Ged|padre Ged
+padre Graziano|father Graziano|père Graziano|padre Graziano
+padre Joe|father Joe|père Joe|padre Joe
+padre Marco|father Marco|père Marco|padre Marco
+padre Mike|father Mike|père Mike|padre Mike
+padre Peter|father Peter|père Peter|padre Peter
+padre Rob|father Rob|père Rob|padre Rob
+padre Saša|father Saša|père Saša|padre Saša
+padre Vjačeslav|father Vjačeslav|père Vjačeslav|padre Vjačeslav
+padre Xavier|father Xavier|père Xavier|padre Xavier
+padre Yuri|father Yuri|père Yuri|padre Yuri
+zio Alberto|uncle Alberto|oncle Alberto|tío Alberto
+zio Roger|uncle Roger|oncle Roger|tío Roger
+zio Toni|uncle Toni|oncle Toni|tío Toni
 `
 };
 
@@ -6011,42 +6643,21 @@ var BANK = (function () {
     dict[k[0]] = k;
   });
 
-  function add(cat, pool, labels, hints) {
+  /* gli indizi dopo la tilde sono di riserva: escono solo quando gli altri sono finiti */
+  function add(cat, pool, line) {
+    var i = line.indexOf(':'), labels = list(line.slice(0, i), '|'), parts = line.slice(i + 1).split('~');
     if (labels.length === 1) labels = [labels[0], labels[0], labels[0], labels[0]];
-    words.push({ cat: cat, pool: pool, labels: labels, hints: hints });
+    var weak = {}, spare = list(parts[1] || '', ',');
+    spare.forEach(function (h) { weak[h] = true; });
+    words.push({ cat: cat, pool: pool, labels: labels, hints: list(parts[0], ',').concat(spare), weak: weak });
+    if (!dict[labels[0]]) dict[labels[0]] = labels;
   }
 
-  var theme = [], byNoun = {};
-  lines(RAW.nouns).forEach(function (l) {
-    if (l[0] === '*') { theme = list(l.slice(1), ','); return; }
-    var i = l.indexOf(':');
-    add('nouns', 'base', list(l.slice(0, i), '|'), list(l.slice(i + 1), ',').concat(theme));
-    var w = words[words.length - 1];
-    byNoun[w.labels[0]] = w;
-    if (!dict[w.labels[0]]) dict[w.labels[0]] = w.labels;
-  });
-  /* i nomi comuni si richiamano a vicenda: se "tetto" è indizio di "casa",
-     anche "casa" lo diventa di "tetto" */
-  var own = {};
-  Object.keys(byNoun).forEach(function (k) { own[k] = byNoun[k].hints.slice(0, 8); });
-  Object.keys(own).forEach(function (k) {
-    own[k].forEach(function (h) { if (byNoun[h] && byNoun[h].hints.indexOf(k) < 0) byNoun[h].hints.push(k); });
-  });
-
-  ['animals', 'cities', 'football', 'sports'].forEach(function (cat) {
-    var packs = {}, pool = 'base', rows = lines(RAW[cat]);
-    rows.forEach(function (l) {
-      if (l[0] === '@') { var i = l.indexOf(':'); packs[l.slice(1, i).trim()] = list(l.slice(i + 1), ','); }
-    });
-    rows.forEach(function (l) {
-      if (l[0] === '@') return;
-      if (l[0] === '#') { pool = l.slice(1).trim(); return; }
-      var i = l.indexOf(':'), head = list(l.slice(0, i), ' @');
-      var hints = list(l.slice(i + 1), ',');
-      head.slice(1).forEach(function (p) { hints = hints.concat(packs[p] || []); });
-      add(cat, pool, list(head[0], '|'), hints);
-      var w = words[words.length - 1];
-      if (!dict[w.labels[0]]) dict[w.labels[0]] = w.labels;
+  CATEGORIES.forEach(function (cat) {
+    var pool = 'base';
+    lines(RAW[cat]).forEach(function (l) {
+      if (l[0] === '#') pool = l.slice(1).trim();
+      else add(cat, pool, l);
     });
   });
   return { dict: dict, itOnly: itOnly, words: words };
@@ -6093,6 +6704,9 @@ function hintsFor(word, lang) {
   });
 }
 
+/* gli indizi principali, senza quelli di riserva */
+function goodFor(word, lang) { return hintsFor(word, lang).filter(function (h) { return !word.weak[h]; }); }
+
 function wordKey(w) { return norm(w.labels[1]).replace(/ /g, '_') || 'x'; }
 
 var _pools = {};
@@ -6127,12 +6741,14 @@ function pickClues(word, langs, history) {
   (history || []).slice(-HINT_COOLDOWN).forEach(function (turn) { (turn || []).forEach(function (h) { blocked[h] = true; }); });
   /* quanti indizi diversi si possono dare in un giro senza restare a secco dopo */
   var room = Math.max(1, Math.min.apply(null, langs.map(function (l) {
-    return Math.floor(hintsFor(word, l).length / (HINT_COOLDOWN + 1));
+    return Math.floor(goodFor(word, l).length / (HINT_COOLDOWN + 1));
   })));
   var used = [];
   var clues = langs.map(function (lang) {
     var all = hintsFor(word, lang);
     var fresh = all.filter(function (h) { return !blocked[h]; });
+    var good = fresh.filter(function (h) { return !word.weak[h]; });
+    if (good.length) fresh = good;
     var unused = fresh.filter(function (h) { return used.indexOf(h) < 0; });
     var shared = fresh.filter(function (h) { return used.indexOf(h) >= 0; });
     var id = randomOf(used.length >= room && shared.length ? shared : unused.length ? unused : fresh.length ? fresh : all);
@@ -6143,6 +6759,6 @@ function pickClues(word, langs, history) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { BANK: BANK, CATEGORIES: CATEGORIES, LANGS: LANGS, poolFor: poolFor, hintsFor: hintsFor, hintLabel: hintLabel,
+  module.exports = { BANK: BANK, CATEGORIES: CATEGORIES, LANGS: LANGS, poolFor: poolFor, hintsFor: hintsFor, goodFor: goodFor, hintLabel: hintLabel,
     wordLabel: wordLabel, pickWord: pickWord, pickClues: pickClues, wordKey: wordKey, givesAway: givesAway };
 }
